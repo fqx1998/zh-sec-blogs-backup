@@ -500,19 +500,26 @@ def _extract_archive_and_pagination_links(
 def _is_listing_page_html(html_text: str) -> bool:
     """Return True if HTML is a Hugo/Hexo section or taxonomy listing page rather than a single post."""
     soup = BeautifulSoup(html_text, "lxml")
-    has_single_body = bool(
+    has_strict_single_body = bool(
         soup.select_one(
             "article.post-single, .post-single, .post-content, .post-body, "
-            ".article-entry, .entry-content, [itemprop='articleBody'], #article-container"
+            ".article-entry, [itemprop='articleBody'], #article-container"
         )
     )
-    if has_single_body:
+    if has_strict_single_body:
         return False
 
     body = soup.body
     body_classes = {str(c).lower() for c in (body.get("class") or [])} if body else set()
     if "list" in body_classes:
         return True
+
+    has_standalone_entry_content = any(
+        node.find_parent(class_=["post-entry", "archive-item", "post-card", "post-item", "archive-article"]) is None
+        for node in soup.select(".entry-content")
+    )
+    if has_standalone_entry_content:
+        return False
 
     listing_cards = soup.select(
         "article.post-entry, .post-entry, .archive-item, .post-card, .post-list .post-item, article.archive-article"

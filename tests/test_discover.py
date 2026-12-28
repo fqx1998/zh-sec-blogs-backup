@@ -304,6 +304,55 @@ class TestDiscoverArticles(unittest.TestCase):
         self.assertEqual(res_b.article_urls, [f"{base_b}/cve-2026-1234"])
         self.assertNotIn(f"{base_b}/javasec", res_b.article_urls)
 
+    def test_excludes_papermod_post_entry_cards_with_entry_content_and_keeps_single_entry_content(self) -> None:
+        base = "https://papermod-entry.example.top"
+        section_cards_html = """<!DOCTYPE html>
+<html><body class="list">
+  <main class="main">
+    <header class="page-header"><h1>JavaSec</h1></header>
+    <article class="post-entry">
+      <header class="entry-header"><h2>Java 反序列化利用链</h2></header>
+      <div class="entry-content"><p>摘要：分析 CommonsCollections 利用链构造思路...</p></div>
+      <a class="entry-link" href="/posts/cc-chain/"></a>
+    </article>
+    <article class="post-entry">
+      <header class="entry-header"><h2>Fastjson 漏洞复盘</h2></header>
+      <div class="entry-content"><p>摘要：梳理 Fastjson 1.2.24-1.2.80 绕过历程...</p></div>
+      <a class="entry-link" href="/posts/fastjson/"></a>
+    </article>
+  </main>
+</body></html>"""
+        single_entry_content_html = """<!DOCTYPE html>
+<html><body class="">
+  <main class="main">
+    <article class="post">
+      <header class="entry-header"><h1 class="entry-title">单篇独立安全文章</h1></header>
+      <div class="entry-content">
+        <p>这是一篇使用 entry-content 作为正文容器的真实单篇文章，包含完整漏洞成因与修复分析。</p>
+      </div>
+    </article>
+  </main>
+</body></html>"""
+        routes = {
+            f"{base}/": httpx.Response(200, text="<html><body class='list'><p>Blog</p></body></html>"),
+            f"{base}/sitemap.xml": httpx.Response(
+                200,
+                text=f"""<?xml version="1.0" encoding="UTF-8"?>
+                <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                  <url><loc>{base}/javasec/</loc></url>
+                  <url><loc>{base}/real-single-entry/</loc></url>
+                </urlset>""",
+                headers={"content-type": "application/xml"},
+            ),
+            f"{base}/javasec/": httpx.Response(200, text=section_cards_html),
+            f"{base}/real-single-entry/": httpx.Response(200, text=single_entry_content_html),
+        }
+        with _mock_client(routes) as client:
+            res = discover_blog_articles(f"{base}/", client=client, delay=0.0)
+
+        self.assertEqual(res.article_urls, [f"{base}/real-single-entry"])
+        self.assertNotIn(f"{base}/javasec", res.article_urls)
+
 
 class TestDiscoverFriendLinksAndEvaluate(unittest.TestCase):
     def test_discover_friend_links_filtering(self) -> None:
