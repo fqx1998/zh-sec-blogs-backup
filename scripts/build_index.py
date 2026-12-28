@@ -48,10 +48,10 @@ def _sort_key_newest(rec: ArticleRecord) -> tuple[str, str, str]:
 def _render_stats(records: list[ArticleRecord], update_date: str) -> str:
     authors = {str(r.meta.get("author") or "").strip() for r in records if r.meta.get("author")}
     tags = {
-        str(t).strip()
+        str(t).strip().lstrip("#").lower()
         for r in records
         for t in (r.meta.get("tags") or [])
-        if str(t).strip()
+        if str(t).strip().lstrip("#")
     }
     return (
         f"- **已归档文章**：{len(records)} 篇\n"

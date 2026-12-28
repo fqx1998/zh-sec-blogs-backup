@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass, field
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
 
 import httpx
 from bs4 import BeautifulSoup
@@ -85,7 +85,13 @@ _EXCLUDED_PATH_PATTERNS = [
     re.compile(r"^/(?:posts|post|blog)/?$", re.IGNORECASE),
     re.compile(r"^/(?:posts|post|blog)/page/\d+/?$", re.IGNORECASE),
     re.compile(
-        r"^/(?:tags?|categories|category|collections?|series?|about|friends?|links?|search|feed|rss)(?:/.*)?$",
+        r"^/(?:tags?|categories|category|collections?|series?|about|friends?|friendlinks?|links?|"
+        r"comments?|guestbook|games?|cinemas?|bangumis?|authors?|search|feed|rss)(?:/.*)?$",
+        re.IGNORECASE,
+    ),
+    re.compile(r"^/baidu[-_]verify[-_].*", re.IGNORECASE),
+    re.compile(
+        r"^/(?:友链|友情链接|留言板|图片墙|关于|归档|资源库|追番|追剧|游戏库)(?:\.html?|/page/\d+)?/?$",
         re.IGNORECASE,
     ),
     re.compile(r"^/(?:robots\.txt|sitemap[^/]*\.xml)$", re.IGNORECASE),
@@ -322,14 +328,15 @@ def _is_excluded_article_url(
     if blocked:
         return True
 
-    raw_path = re.sub(r"/{2,}", "/", parsed.path or "/")
+    raw_path = re.sub(r"/{2,}", "/", unquote(parsed.path or "/"))
     ext = Path(raw_path.lower()).suffix
     if ext in _EXCLUDED_EXTENSIONS:
         return True
 
     rel_path = raw_path
-    if blog_subpath and raw_path.startswith(blog_subpath):
-        tail = raw_path[len(blog_subpath):]
+    decoded_subpath = unquote(blog_subpath) if blog_subpath else ""
+    if decoded_subpath and raw_path.startswith(decoded_subpath):
+        tail = raw_path[len(decoded_subpath):]
         rel_path = tail if tail.startswith("/") else "/" + tail
 
     # Root URL is never an article unless it carries meaningful query parameters (e.g. ?p=123)

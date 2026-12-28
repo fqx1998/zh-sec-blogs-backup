@@ -28,6 +28,7 @@ from scripts.image_handler import (
     MAX_IMAGE_WIDTH,
     WEBP_QUALITY,
     recompress_articles_images,
+    rewrite_markdown_images,
 )
 from scripts.validate import validate_repo
 
@@ -109,12 +110,12 @@ class TestCollect(unittest.TestCase):
         self.assertIn("版权声明", content)
         self.assertNotIn("utm_source", content)
 
-        # Verify image was downscaled to <= 1920 width and saved as WEBP
+        # Verify image was downscaled to <= 1080 width and saved as WEBP
         webp_path = index_path.parent / "images" / "01.webp"
         self.assertTrue(webp_path.exists())
         with Image.open(webp_path) as im:
             self.assertEqual(im.format, "WEBP")
-            self.assertLessEqual(im.width, 1920)
+            self.assertLessEqual(im.width, 1080)
 
         # Second collection of equivalent URL (without utm_source) must be rejected as duplicate
         with self.assertRaises(CollectError) as dup_ctx:
@@ -621,6 +622,30 @@ class TestImageCompressionAndRecompress(unittest.TestCase):
         errors, warnings = validate_repo(self.tmp_dir)
         self.assertEqual(errors, [])
         self.assertEqual(warnings, [])
+
+    def test_rewrite_markdown_images_edge_cases(self) -> None:
+        url_map = {
+            "https://img.example.com/a/图片(1).png": "./images/01.webp",
+            "https://img.example.com/屏幕截图 2024-12-20 231606.png": "./images/02.webp",
+            "https://img.example.com/a/b(2).png": "./images/03.webp",
+            "https://img.example.com/titled.png": "./images/04.webp",
+            "https://img.example.com/hailuo.png": "./images/05.webp",
+        }
+        md = (
+            "![p1](https://img.example.com/a/图片(1).png)\n"
+            "![p2](https://img.example.com/屏幕截图 2024-12-20 231606.png)\n"
+            "![p3](<https://img.example.com/a/b(2).png>)\n"
+            '![p4](https://img.example.com/titled.png "my title")\n'
+            r"![\[海螺\] img](https://img.example.com/hailuo.png)" + "\n"
+            "![keep](https://img.example.com/keep.png)\n"
+        )
+        rewritten = rewrite_markdown_images(md, url_map)
+        self.assertIn("![p1](./images/01.webp)", rewritten)
+        self.assertIn("![p2](./images/02.webp)", rewritten)
+        self.assertIn("![p3](./images/03.webp)", rewritten)
+        self.assertIn('![p4](./images/04.webp "my title")', rewritten)
+        self.assertIn(r"![\[海螺\] img](./images/05.webp)", rewritten)
+        self.assertIn("![keep](https://img.example.com/keep.png)", rewritten)
 
 
 if __name__ == "__main__":

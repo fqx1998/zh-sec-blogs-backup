@@ -6,41 +6,487 @@
 
 blogs:
   - domain: goodlunatic.github.io
-    author: Lunatic
+    author: "Lunatic"
     blog_name: "Lunatic BLOG"
     blog_url: "https://goodlunatic.github.io/"
     rss: "https://goodlunatic.github.io/index.xml"
+    sitemap: "https://goodlunatic.github.io/sitemap.xml"
+    archives_url: "https://goodlunatic.github.io/archives/"
     framework: hugo-fixit
     focus: ["CTF", "Misc", "安全研究"]
     license: "版权归原作者所有"
     allow_archive: true
 
   - domain: infernity.top
-    author: Infernity
+    author: "Infernity"
     blog_name: "Infernity's Blog"
     blog_url: "https://infernity.top/"
     rss: ""
+    sitemap: ""
+    archives_url: "https://infernity.top/archives/"
     framework: hexo-fluid
     focus: ["Java安全", "代码审计", "Web安全", "Windows提权"]
     license: "版权归原作者所有"
     allow_archive: true
 
   - domain: wanth3f1ag.top
-    author: wanth3f1ag
+    author: "wanth3f1ag"
     blog_name: "root@wanth3f1ag"
     blog_url: "https://wanth3f1ag.top/"
-    rss: ""
+    rss: "https://wanth3f1ag.top/index.xml"
+    sitemap: "https://wanth3f1ag.top/sitemap.xml"
+    archives_url: "https://wanth3f1ag.top/archives/"
     framework: hugo-papermod
     focus: ["Java安全", "云原生安全", "Docker/K8s", "CTF"]
     license: "版权归原作者所有"
     allow_archive: true
 
   - domain: lamentxu.top
-    author: LamentXU
+    author: "LamentXU"
     blog_name: "LamentXU"
     blog_url: "https://lamentxu.top/"
     rss: "https://lamentxu.top/rss.xml"
+    sitemap: ""
+    archives_url: "https://lamentxu.top/archives/"
     framework: hexo-cactus
     focus: ["PHP内核", "Python安全", "供应链安全", "CTF"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: inkss.cn
+    author: "inkss"
+    blog_name: "inkss"
+    blog_url: "https://inkss.cn/"
+    rss: ""
+    sitemap: ""
+    archives_url: ""
+    framework: unknown
+    focus: ["技术", "安全"]
+    license: "禁止转载"
+    allow_archive: false
+    skip_reason: "首页包含禁止转载声明: meta robots noarchive"
+
+  - domain: leoblog.cc
+    author: "leoblog"
+    blog_name: "LEOBLOG"
+    blog_url: "https://leoblog.cc/"
+    rss: ""
+    sitemap: ""
+    archives_url: ""
+    framework: unknown
+    focus: ["技术", "安全"]
+    license: "禁止转载"
+    allow_archive: false
+    skip_reason: "首页包含禁止转载声明: meta robots noarchive"
+
+  - domain: 520691.xyz
+    author: "dujie"
+    blog_name: "渡劫博客"
+    blog_url: "https://www.520691.xyz/"
+    rss: ""
+    sitemap: ""
+    archives_url: ""
+    framework: unknown
+    focus: ["全栈开发", "安全"]
+    license: "禁止转载"
+    allow_archive: false
+    skip_reason: "文章页 (https://blog.dujie.cc/post/142.html) 包含禁止转载声明: 禁止转载"
+
+  - domain: blog.dujie.cc
+    author: "dujie (dujie.cc)"
+    blog_name: "渡劫博客"
+    blog_url: "https://blog.dujie.cc/"
+    rss: ""
+    sitemap: ""
+    archives_url: ""
+    framework: unknown
+    focus: ["全栈开发", "安全"]
+    license: "禁止转载"
+    allow_archive: false
+    skip_reason: "520691.xyz 别名域名，文章页包含禁止转载声明: 禁止转载"
+
+  - domain: blog.steesha.cn
+    author: "steesha"
+    blog_name: "blog.steesha.cn"
+    blog_url: "https://blog.steesha.cn/"
+    rss: ""
+    sitemap: ""
+    archives_url: ""
+    framework: unknown
+    focus: ["技术", "安全"]
+    license: "禁止转载"
+    allow_archive: false
+    skip_reason: "首页包含禁止转载声明: meta robots noarchive"
+
+  - domain: hin.cool
+    author: "hin"
+    blog_name: "前去学习"
+    blog_url: "https://www.hin.cool/"
+    rss: ""
+    sitemap: ""
+    archives_url: ""
+    framework: unknown
+    focus: ["技术", "安全"]
+    license: "禁止转载"
+    allow_archive: false
+    skip_reason: "文章页 (https://hin.cool/posts/letterfromchatgpt.html) 包含禁止转载声明: 未经允许禁止转载"
+
+  - domain: blog.bi0x.com
+    author: "Bi0x"
+    blog_name: "Bi0x"
+    blog_url: "https://blog.bi0x.com/"
+    rss: ""
+    sitemap: ""
+    archives_url: "https://blog.bi0x.com/archives/"
+    framework: hexo
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: yeepie.cn
+    author: "yeepie"
+    blog_name: "yeepie的小站"
+    blog_url: "https://yeepie.cn/"
+    rss: ""
+    sitemap: ""
+    archives_url: "https://yeepie.cn/archives/"
+    framework: hexo-next
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: xiaofuc.github.io
+    author: "B1ue_M00n"
+    blog_name: "xiaofuc's Blog"
+    blog_url: "https://xiaofuc.github.io/"
+    rss: ""
+    sitemap: ""
+    archives_url: "https://xiaofuc.github.io/archives/"
+    framework: hexo-butterfly
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: mashiro726.github.io
+    author: "Mash1r0"
+    blog_name: "Mash1r0'Blog"
+    blog_url: "https://mashiro726.github.io/"
+    rss: ""
+    sitemap: ""
+    archives_url: "https://mashiro726.github.io/archives/"
+    framework: hexo
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: w4ke.cn
+    author: "W4ke"
+    blog_name: "W4ke"
+    blog_url: "http://www.w4ke.cn/"
+    rss: "http://www.w4ke.cn/atom.xml"
+    sitemap: "http://www.w4ke.cn/sitemap.xml"
+    archives_url: "http://www.w4ke.cn/archives/"
+    framework: hexo-butterfly
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: enllus1on.github.io
+    author: "enllus1on"
+    blog_name: "enllus1on's blog"
+    blog_url: "https://enllus1on.github.io/"
+    rss: ""
+    sitemap: ""
+    archives_url: "https://enllus1on.github.io/archives/"
+    framework: hexo-next
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: c3ngh.top
+    author: "C3ngH"
+    blog_name: "C3ngH's B10g"
+    blog_url: "https://c3ngh.top/"
+    rss: "https://c3ngh.top/atom.xml"
+    sitemap: ""
+    archives_url: "https://c3ngh.top/archives/"
+    framework: hexo
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: le0n.top
+    author: "le0n"
+    blog_name: "le0n's blog"
+    blog_url: "https://le0n.top/"
+    rss: ""
+    sitemap: "https://le0n.top/sitemap.xml"
+    archives_url: "https://le0n.top/archives/"
+    framework: halo
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: droidkali.github.io
+    author: "droidkali"
+    blog_name: "纯真's Blog"
+    blog_url: "https://droidkali.github.io/"
+    rss: "https://droidkali.github.io/index.xml"
+    sitemap: "https://droidkali.github.io/sitemap.xml"
+    archives_url: ""
+    framework: hugo
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: carbo.ink
+    author: "carbofish"
+    blog_name: "Carbo"
+    blog_url: "https://carbo.ink/"
+    rss: ""
+    sitemap: ""
+    archives_url: "https://carbo.ink/archives/"
+    framework: hexo
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: blog.s1um4i.com
+    author: "S1uM4i"
+    blog_name: "S1uM4i"
+    blog_url: "https://blog.s1um4i.com/"
+    rss: ""
+    sitemap: ""
+    archives_url: "https://blog.s1um4i.com/archives/"
+    framework: hexo-next
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: blog.xinshi.fun
+    author: "LilRan"
+    blog_name: "LilRan 的博客"
+    blog_url: "https://blog.xinshi.fun/"
+    rss: "https://blog.xinshi.fun/rss.xml"
+    sitemap: ""
+    archives_url: "https://blog.xinshi.fun/archives/"
+    framework: custom
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: vstral.top
+    author: "vstral"
+    blog_name: "vstral's blog"
+    blog_url: "https://www.vstral.top/"
+    rss: ""
+    sitemap: ""
+    archives_url: "https://www.vstral.top/archives/"
+    framework: hexo
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: somokel.github.io
+    author: "Somokel"
+    blog_name: "温婳霂"
+    blog_url: "https://somokel.github.io/"
+    rss: ""
+    sitemap: ""
+    archives_url: "https://somokel.github.io/archives/"
+    framework: hexo-butterfly
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: n1ght.cn
+    author: "N1ght"
+    blog_name: "N1ght"
+    blog_url: "https://www.n1ght.cn/"
+    rss: "https://www.n1ght.cn/true"
+    sitemap: ""
+    archives_url: "https://www.n1ght.cn/archives/"
+    framework: hexo
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: snk0xheart.top
+    author: "snk0xheart"
+    blog_name: "Snk0xHeart"
+    blog_url: "https://snk0xheart.top/"
+    rss: ""
+    sitemap: "https://snk0xheart.top/wp-sitemap.xml"
+    archives_url: ""
+    framework: wordpress
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: blog.huanghunr.top
+    author: "huanghunr"
+    blog_name: "huanghunr's Blog"
+    blog_url: "https://blog.huanghunr.top/"
+    rss: ""
+    sitemap: ""
+    archives_url: "https://blog.huanghunr.top/archives/"
+    framework: hexo-butterfly
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: straw-233.github.io
+    author: "Straw"
+    blog_name: "Straw"
+    blog_url: "https://straw-233.github.io/"
+    rss: "https://straw-233.github.io/atom.xml"
+    sitemap: ""
+    archives_url: "https://straw-233.github.io/archives/"
+    framework: hexo-next
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: 1cepeak.cn
+    author: "1cePeak"
+    blog_name: "1cePeak"
+    blog_url: "https://1cepeak.cn/"
+    rss: "https://1cepeak.cn/index.xml"
+    sitemap: "https://1cepeak.cn/sitemap.xml"
+    archives_url: "https://1cepeak.cn/archives/"
+    framework: hugo-fixit
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: metaviii.github.io
+    author: "MetaVi"
+    blog_name: "MetaVi"
+    blog_url: "https://metaviii.github.io/"
+    rss: ""
+    sitemap: ""
+    archives_url: "https://metaviii.github.io/archives/"
+    framework: hexo-butterfly
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: leavesongs.com
+    author: "leavesongs"
+    blog_name: "首页 | 离别歌"
+    blog_url: "https://www.leavesongs.com/"
+    rss: "https://www.leavesongs.com/feed/"
+    sitemap: ""
+    archives_url: ""
+    framework: custom
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: niyah.cn
+    author: "niyah"
+    blog_name: "-NIYAH-"
+    blog_url: "http://niyah.cn/"
+    rss: "http://niyah.cn/atom.xml"
+    sitemap: "http://niyah.cn/sitemap.xml"
+    archives_url: "http://niyah.cn/archives/"
+    framework: hexo-next
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: pangbai.work
+    author: "pangbai"
+    blog_name: "PangBai's Blog = 𝕺𝖚𝖗 𝕷𝖎𝖋𝖊 = 旁白博客"
+    blog_url: "https://pangbai.work/"
+    rss: "https://pangbai.work/rss.xml"
+    sitemap: ""
+    archives_url: "https://pangbai.work/archives/"
+    framework: hexo-next
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: blog.s1rius.space
+    author: "s1rius"
+    blog_name: "s1rius' space"
+    blog_url: "https://blog.s1rius.space/"
+    rss: "https://blog.s1rius.space/atom.xml"
+    sitemap: "https://blog.s1rius.space/sitemap.xml"
+    archives_url: "https://blog.s1rius.space/archives/"
+    framework: custom
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: fup1p1.cn
+    author: "Fup1p1"
+    blog_name: "Fup1p1 's Blog-null"
+    blog_url: "https://www.fup1p1.cn/"
+    rss: ""
+    sitemap: "https://www.fup1p1.cn/sitemap.xml"
+    archives_url: ""
+    framework: halo
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: meizjm3i.github.io
+    author: "meizjm3i"
+    blog_name: "梅子酒の笔记本"
+    blog_url: "https://meizjm3i.github.io/"
+    rss: "https://meizjm3i.github.io/atom.xml"
+    sitemap: "https://meizjm3i.github.io/sitemap.xml"
+    archives_url: "https://meizjm3i.github.io/archives/"
+    framework: hexo-next
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: f0ng.github.io
+    author: "f0ng"
+    blog_name: "f0ng"
+    blog_url: "https://f0ng.github.io/"
+    rss: "https://f0ng.github.io/atom.xml"
+    sitemap: ""
+    archives_url: "https://f0ng.github.io/archives/"
+    framework: custom
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: 0n0.fun
+    author: "Li4n0"
+    blog_name: "Li4n0's NoteBook | 李安诺的学习笔记"
+    blog_url: "http://0n0.fun/"
+    rss: "http://0n0.fun/index.xml"
+    sitemap: "http://0n0.fun/sitemap.xml"
+    archives_url: ""
+    framework: hugo
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: b.cp0.win
+    author: "todaro"
+    blog_name: "todaro's blog"
+    blog_url: "https://b.cp0.win/"
+    rss: "https://b.cp0.win/feed.xml"
+    sitemap: ""
+    archives_url: ""
+    framework: jekyll
+    focus: ["网络安全"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: klaus.link
+    author: "klaus"
+    blog_name: "Klaus' blog"
+    blog_url: "http://klaus.link/articles/"
+    rss: "http://klaus.link/atom.xml"
+    sitemap: "http://klaus.link/sitemap.xml"
+    archives_url: ""
+    framework: hexo
+    focus: ["网络安全"]
     license: "版权归原作者所有"
     allow_archive: true

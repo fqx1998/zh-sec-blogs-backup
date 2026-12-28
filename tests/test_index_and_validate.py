@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 import tempfile
@@ -403,6 +404,50 @@ _No response_
 
         self.assertEqual(len(records), 1)
         self.assertEqual(records[0].meta.get("source_url"), "https://alice.example.top/valid")
+
+    def test_readme_tag_count_matches_by_tag_with_case_and_hash_variants(self) -> None:
+        self._create_article(
+            "01-web-security",
+            "2026-05-10_Alice_tag-case-1",
+            {
+                "title": "标签大小写测试 1",
+                "author": "Alice",
+                "source_url": "https://alice.example.top/tag-1",
+                "published_at": "2026-05-10",
+                "archived_at": "2026-12-28",
+                "category": "01-web-security",
+                "tags": ["Web", "Java"],
+            },
+            "正文 1\n",
+            create_img=False,
+        )
+        self._create_article(
+            "01-web-security",
+            "2026-05-11_Bob_tag-case-2",
+            {
+                "title": "标签大小写测试 2",
+                "author": "Bob",
+                "source_url": "https://bob.example.top/tag-2",
+                "published_at": "2026-05-11",
+                "archived_at": "2026-12-28",
+                "category": "01-web-security",
+                "tags": ["#web", "JAVA"],
+            },
+            "正文 2\n",
+            create_img=False,
+        )
+
+        build_all_indexes(self.tmp_dir)
+        readme = (self.tmp_dir / "README.md").read_text(encoding="utf-8")
+        by_tag = (self.tmp_dir / "indexes" / "by-tag.md").read_text(encoding="utf-8")
+
+        m_readme = re.search(r"覆盖技术标签\*\*：(\d+)\s*个", readme)
+        m_by_tag = re.search(r"共收录\s*\*\*(\d+)\*\*\s*个技术标签", by_tag)
+        self.assertIsNotNone(m_readme, readme)
+        self.assertIsNotNone(m_by_tag, by_tag)
+        self.assertEqual(int(m_readme.group(1)), 2)
+        self.assertEqual(int(m_by_tag.group(1)), 2)
+        self.assertEqual(m_readme.group(1), m_by_tag.group(1))
 
 
 if __name__ == "__main__":

@@ -221,6 +221,44 @@ class TestExtractor(unittest.TestCase):
             ],
         )
 
+    def test_title_rejects_site_name_og_title_and_extracts_ym_url_and_post_time(self) -> None:
+        html_ym = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>SecSite</title>
+  <meta property="og:site_name" content="SecSite">
+  <meta property="og:title" content="SecSite">
+</head>
+<body>
+  <article class="post-content">
+    <h1 class="post-title">真正的文章标题</h1>
+    <p>这是一篇用于验证 og:title 与 og:site_name 相同时回退到 h1.post-title，且从 URL 年月提取发布日期的测试文章。</p>
+  </article>
+</body>
+</html>
+"""
+        res_ym = extract_article(html_ym, "https://example.top/post/2018/07/my-article/")
+        self.assertEqual(res_ym.title, "真正的文章标题")
+        self.assertEqual(res_ym.published_at, "2018-07-01")
+
+        html_post_time = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>Post-Time 日期提取测试</title>
+</head>
+<body>
+  <header class="post-header">
+    <span class="post-time">2025-11-09</span>
+  </header>
+  <article class="post-content">
+    <p>这是一篇仅在可见 .post-time 元素中提供发布日期的安全文章，确保无 meta/JSON-LD/URL 日期时也能正确提取。</p>
+  </article>
+</body>
+</html>
+"""
+        res_pt = extract_article(html_post_time, "https://example.top/posts/post-time-demo/")
+        self.assertEqual(res_pt.published_at, "2025-11-09")
+
 
 if __name__ == "__main__":
     unittest.main()

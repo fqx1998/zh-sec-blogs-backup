@@ -10,7 +10,7 @@ import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import httpx
 from PIL import Image, ImageOps, ImageSequence
@@ -293,18 +293,137 @@ def rewrite_markdown_images(markdown_body: str, url_map: dict[str, str]) -> str:
     if not url_map:
         return markdown_body
 
-    def _repl(match: re.Match[str]) -> str:
-        alt = match.group(1)
-        raw_url = match.group(2).strip()
-        # Handle optional Markdown title syntax ![alt](url "title")
-        parts = raw_url.split(None, 1)
-        target_url = parts[0].strip("<>")
-        title_suffix = f" {parts[1]}" if len(parts) > 1 else ""
-        if target_url in url_map:
-            return f"![{alt}]({url_map[target_url]}{title_suffix})"
-        return match.group(0)
+    def _lookup(cand: str) -> str | None:
+        if cand in url_map:
+            return url_map[cand]
+        pct = cand.replace(" ", "%20")
+        if pct in url_map:
+            return url_map[pct]
+        sp = cand.replace("%20", " ")
+        if sp in url_map:
+            return url_map[sp]
+        uq = unquote(cand)
+        if uq in url_map:
+            return url_map[uq]
+        return None
 
-    return re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", _repl, markdown_body)
+    def _split_dest_and_title(inner: str) -> tuple[str, str]:
+        stripped = inner.strip()
+        if not stripped:
+            return "", ""
+        if stripped.startswith("<"):
+            end_ang = -1
+            idx = 1
+            while idx < len(stripped):
+                ch = stripped[idx]
+                if ch == "\\":
+                    idx += 2
+                    continue
+                if ch == ">":
+                    end_ang = idx
+                    break
+                idx += 1
+            if end_ang != -1:
+                dest = stripped[1:end_ang]
+                rest = stripped[end_ang + 1 :].strip()
+                return dest, (f" {rest}" if rest else "")
+
+        if _lookup(stripped) is not None:
+            return stripped, ""
+
+        title_m = re.search(r'\s+("(?:\\.|[^"])*"|\'(?:\\.|[^\'])*\'|\([^)]*\))\s*$', stripped)
+        if title_m:
+            cand_dest = stripped[: title_m.start()].rstrip()
+            if cand_dest:
+                return cand_dest, f" {title_m.group(1)}"
+
+        parts = stripped.split(None, 1)
+        return parts[0], (f" {parts[1]}" if len(parts) > 1 else "")
+
+    out: list[str] = []
+    n = len(markdown_body)
+    pos = 0
+
+    while pos < n:
+        start = markdown_body.find("![", pos)
+        if start == -1:
+            out.append(markdown_body[pos:])
+            break
+
+        out.append(markdown_body[pos:start])
+
+        # Parse balanced/escaped [alt]
+        k = start + 2
+        close_bracket = -1
+        while k < n:
+            ch = markdown_body[k]
+            if ch == "\\":
+                k += 2
+                continue
+            if ch == "]":
+                close_bracket = k
+                break
+            if ch == "\n" and k + 1 < n and markdown_body[k + 1] == "\n":
+                break
+            k += 1
+
+        if close_bracket == -1 or close_bracket + 1 >= n or markdown_body[close_bracket + 1] != "(":
+            out.append("![")
+            pos = start + 2
+            continue
+
+        alt = markdown_body[start + 2 : close_bracket]
+
+        # Parse balanced (...) destination, ignoring escaped chars and quotes/angle brackets
+        paren_start = close_bracket + 1
+        k = paren_start + 1
+        depth = 1
+        in_angle = False
+        in_quote = ""
+        close_paren = -1
+
+        while k < n:
+            ch = markdown_body[k]
+            if ch == "\\":
+                k += 2
+                continue
+            if in_quote:
+                if ch == in_quote:
+                    in_quote = ""
+            elif in_angle:
+                if ch == ">":
+                    in_angle = False
+            else:
+                if ch == "<":
+                    in_angle = True
+                elif ch in ('"', "'") and k > paren_start + 1 and markdown_body[k - 1].isspace():
+                    in_quote = ch
+                elif ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+                    if depth == 0:
+                        close_paren = k
+                        break
+                elif ch == "\n" and k + 1 < n and markdown_body[k + 1] == "\n":
+                    break
+            k += 1
+
+        if close_paren == -1:
+            out.append("![")
+            pos = start + 2
+            continue
+
+        inner = markdown_body[paren_start + 1 : close_paren]
+        target_url, title_suffix = _split_dest_and_title(inner)
+        mapped = _lookup(target_url) if target_url else None
+        if mapped is not None:
+            out.append(f"![{alt}]({mapped}{title_suffix})")
+        else:
+            out.append(markdown_body[start : close_paren + 1])
+        pos = close_paren + 1
+
+    return "".join(out)
 
 
 def recompress_articles_images(articles_dir: Path) -> dict[str, int]:

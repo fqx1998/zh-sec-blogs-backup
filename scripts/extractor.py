@@ -191,30 +191,55 @@ def _get_meta(soup: BeautifulSoup, *names: str) -> list[str]:
 
 
 def _extract_title(soup: BeautifulSoup) -> str:
+    site_names = {
+        _clean_text(v).lower()
+        for v in _get_meta(soup, "og:site_name", "application-name")
+        if _clean_text(v)
+    }
+    if soup.title and soup.title.string:
+        raw_doc_title = _clean_text(soup.title.string)
+        title_parts = re.split(r"\s+[-|—–·]\s+", raw_doc_title, maxsplit=1)
+        if len(title_parts) == 2 and title_parts[1].strip():
+            site_names.add(title_parts[1].strip().lower())
+
+    fallback_meta_title = ""
     for meta_val in _get_meta(soup, "og:title", "twitter:title"):
         t = _clean_text(meta_val)
         if t:
-            return t
+            if t.lower() not in site_names:
+                return t
+            if not fallback_meta_title:
+                fallback_meta_title = t
+
     for sel in [
         "h1.single-title",
         "h1.post-title",
         "h1.posttitle",
+        "h1.article-title",
         "h1.entry-title",
         "h1#seo-header",
         "article h1",
+        ".post-title",
+        ".article-title",
+        ".entry-title",
         "h1",
     ]:
         node = soup.select_one(sel)
         if node:
             t = _clean_text(node.get_text(" ", strip=True))
-            if t:
+            if t and t.lower() not in site_names:
                 return t
+
     if soup.title and soup.title.string:
         raw_title = _clean_text(soup.title.string)
         # Strip common "Title - Blog Name" or "Title | Blog Name" suffix
         parts = re.split(r"\s+[-|—–·]\s+", raw_title, maxsplit=1)
-        return parts[0].strip() if parts[0].strip() else raw_title
-    return "未命名文章"
+        candidate = parts[0].strip() if parts[0].strip() else raw_title
+        if candidate.lower() not in site_names:
+            return candidate
+        return candidate
+
+    return fallback_meta_title or "未命名文章"
 
 
 def _extract_published_at(soup: BeautifulSoup, source_url: str) -> str:
@@ -246,14 +271,35 @@ def _extract_published_at(soup: BeautifulSoup, source_url: str) -> str:
         dt = _extract_date_from_json_ld(payload)
         if dt:
             return dt
-    # Visible post-meta / post-date fallback
-    for node in soup.select(".post-meta, .post-date"):
-        dt = _extract_date_str(node.get_text(" ", strip=True))
-        if dt:
-            return dt
+    # Visible post-date / post-meta selectors fallback
+    for sel in (
+        ".post-date",
+        ".post-time",
+        "span.date",
+        ".date",
+        "[class*='publish']",
+        ".post-meta-item",
+        ".post-meta",
+        ".article-meta",
+        ".entry-meta",
+        ".post-header",
+    ):
+        for node in soup.select(sel):
+            dt = _extract_date_str(node.get_text(" ", strip=True))
+            if dt:
+                return dt
     # Fallback: date embedded in URL path like /2026/05/13/slug/ or /2026-05-29-slug/
     dt = _extract_date_str(source_url)
-    return dt
+    if dt:
+        return dt
+    # Fallback: /YYYY/MM/ in URL path -> YYYY-MM-01
+    url_path = urlsplit(source_url).path or source_url
+    ym = re.search(r"(?:^|/)((?:19|20)\d{2})/(\d{1,2})(?:/|$)", url_path)
+    if ym:
+        y, mo = int(ym.group(1)), int(ym.group(2))
+        if 2000 <= y <= 2099 and 1 <= mo <= 12:
+            return f"{y:04d}-{mo:02d}-01"
+    return ""
 
 
 def _extract_date_from_json_ld(payload: Any) -> str:

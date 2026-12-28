@@ -353,6 +353,34 @@ class TestDiscoverArticles(unittest.TestCase):
         self.assertEqual(res.article_urls, [f"{base}/real-single-entry"])
         self.assertNotIn(f"{base}/javasec", res.article_urls)
 
+    def test_excludes_friendlinks_authors_verify_games_and_cjk_utility_pages(self) -> None:
+        base = "https://clean.example.top"
+        routes = {
+            f"{base}/": httpx.Response(200, text="<html><body><p>Blog</p></body></html>"),
+            f"{base}/sitemap.xml": httpx.Response(
+                200,
+                text=f"""<?xml version="1.0" encoding="UTF-8"?>
+                <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                  <url><loc>{base}/posts/real-vuln/</loc></url>
+                  <url><loc>{base}/friendlinks/</loc></url>
+                  <url><loc>{base}/authors/alice/</loc></url>
+                  <url><loc>{base}/baidu-verify-code-123.html</loc></url>
+                  <url><loc>{base}/games/</loc></url>
+                  <url><loc>{base}/留言板/</loc></url>
+                  <url><loc>{base}/友情链接/</loc></url>
+                </urlset>""",
+                headers={"content-type": "application/xml"},
+            ),
+            f"{base}/posts/real-vuln/": httpx.Response(
+                200,
+                text='<html><body><article class="post-content"><p>真实漏洞分析文章正文内容。</p></article></body></html>',
+            ),
+        }
+        with _mock_client(routes) as client:
+            res = discover_blog_articles(f"{base}/", client=client, delay=0.0)
+
+        self.assertEqual(res.article_urls, [f"{base}/posts/real-vuln"])
+
 
 class TestDiscoverFriendLinksAndEvaluate(unittest.TestCase):
     def test_discover_friend_links_filtering(self) -> None:
