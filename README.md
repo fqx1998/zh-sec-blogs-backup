@@ -1,4 +1,4 @@
-# sec-blogs-zh — 简体中文独立个人网络安全博客归档库
+# zh-sec-blogs-backup — 简体中文独立个人网络安全博客备份库
 
 > 专注收集与长期备份**简体中文独立个人网络安全博客**的优质原创技术文章，采用**全文 Markdown 镜像 + 图片本地 WebP 轻量化归档**，对抗个人博客域名过期、图床失效与 404 失链。
 >
@@ -65,7 +65,7 @@
 采用 **Page Bundle（一文一目录）** 规范：每篇文章正文 `index.md` 与该文章的本地图片目录 `images/` 打包存放在同一子目录中，相对路径引用 `./images/01.webp`。无论在 GitHub 网页端还是 Obsidian / Typora 中均可直接浏览，调整文章分类目录时图片路径永不断链。
 
 ```text
-sec-blogs-zh/
+zh-sec-blogs-backup/
 ├── README.md                              # 本主页（统计与导航区自动更新）
 ├── DISCLAIMER.md                          # 版权声明、尊重原作者原则与下架指引
 ├── CONTRIBUTING.md                        # 详细使用与操作指南

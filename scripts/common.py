@@ -1,4 +1,4 @@
-"""Shared utilities for sec-blogs-zh scripts."""
+"""Shared utilities for zh-sec-blogs-backup scripts."""
 
 from __future__ import annotations
 
