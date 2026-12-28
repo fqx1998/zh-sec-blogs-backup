@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import random
 import shutil
 import tempfile
 import unittest
@@ -22,7 +23,13 @@ from scripts.collect import (
     RepoBudgetError,
     collect_one,
 )
-from scripts.common import REPO_ROOT
+from scripts.common import REPO_ROOT, dump_frontmatter, parse_frontmatter
+from scripts.image_handler import (
+    MAX_IMAGE_WIDTH,
+    WEBP_QUALITY,
+    recompress_articles_images,
+)
+from scripts.validate import validate_repo
 
 
 def _make_png_bytes(width: int = 800, height: int = 400) -> bytes:
@@ -508,6 +515,112 @@ class TestCollect(unittest.TestCase):
         remaining_dirs = [p.name for p in (self.tmp_dir / "articles").glob("*/*")]
         self.assertEqual(len(remaining_dirs), 1)
         self.assertIn("Clean-Next-Article", remaining_dirs[0])
+
+
+class TestImageCompressionAndRecompress(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp_dir = Path(tempfile.mkdtemp(prefix="sec-blogs-img-"))
+        shutil.copytree(REPO_ROOT / "config", self.tmp_dir / "config")
+        (self.tmp_dir / "articles").mkdir()
+        (self.tmp_dir / "indexes").mkdir()
+        shutil.copy(REPO_ROOT / "README.md", self.tmp_dir / "README.md")
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.tmp_dir, ignore_errors=True)
+
+    @staticmethod
+    def _make_noisy_image(width: int, height: int, fmt: str, **save_kwargs) -> bytes:
+        # High-entropy deterministic RGB noise so original PNG/lossless WebP is genuinely oversized
+        raw = random.Random(42).randbytes(width * height * 3)
+        img = Image.frombytes("RGB", (width, height), raw)
+        buf = io.BytesIO()
+        img.save(buf, format=fmt, **save_kwargs)
+        return buf.getvalue()
+
+    def test_constants_and_downscale_wide_image_to_1080(self) -> None:
+        self.assertEqual(MAX_IMAGE_WIDTH, 1080)
+        self.assertEqual(WEBP_QUALITY, 65)
+
+        wide_png = self._make_noisy_image(2000, 1000, "PNG")
+
+        def _handler(request: httpx.Request) -> httpx.Response:
+            if request.url.path.endswith(".png"):
+                return httpx.Response(200, content=wide_png, headers={"content-type": "image/png"})
+            return httpx.Response(200, text=SAMPLE_POST_HTML, headers={"content-type": "text/html; charset=utf-8"})
+
+        with httpx.Client(transport=httpx.MockTransport(_handler), follow_redirects=True) as client:
+            res = collect_one(
+                "https://alice-sec.example.org/2026/06/20/wide-img/",
+                category="01-web-security",
+                compress_webp=True,
+                repo_root=self.tmp_dir,
+                http_client=client,
+            )
+
+        webp_path = Path(res["index_path"]).parent / "images" / "01.webp"
+        self.assertTrue(webp_path.exists())
+        with Image.open(webp_path) as im:
+            self.assertEqual(im.format, "WEBP")
+            self.assertEqual(im.width, 1080)
+            self.assertEqual(im.height, 540)
+
+    def test_recompress_articles_images_updates_bundle_and_preserves_frontmatter(self) -> None:
+        bundle_dir = self.tmp_dir / "articles" / "01-web-security" / "2026-06-21_Tester_big-bundle"
+        images_dir = bundle_dir / "images"
+        images_dir.mkdir(parents=True, exist_ok=True)
+
+        big_png = self._make_noisy_image(2000, 1000, "PNG")
+        big_webp = self._make_noisy_image(2400, 1200, "WEBP", quality=100, lossless=True)
+        png_path = images_dir / "01.png"
+        webp_path = images_dir / "02.webp"
+        png_path.write_bytes(big_png)
+        webp_path.write_bytes(big_webp)
+
+        orig_meta = {
+            "title": "图片二次压缩测试",
+            "author": "Tester",
+            "blog_name": "Tester Blog",
+            "blog_url": "https://tester.example.top/",
+            "source_url": "https://tester.example.top/posts/big-bundle",
+            "published_at": "2026-06-21",
+            "archived_at": "2026-12-28",
+            "category": "01-web-security",
+            "tags": ["Web安全", "图片压缩"],
+            "summary": "验证 recompress_articles_images 不会破坏 frontmatter。",
+        }
+        orig_body = (
+            "正文开始。\n\n"
+            "![截图一](./images/01.png)\n\n"
+            "![截图二](./images/02.webp)\n"
+        )
+        index_path = bundle_dir / "index.md"
+        index_path.write_text(dump_frontmatter(orig_meta, orig_body), encoding="utf-8")
+
+        recompress_articles_images(self.tmp_dir / "articles")
+
+        new_webp_1 = images_dir / "01.webp"
+        self.assertTrue(new_webp_1.exists())
+        self.assertFalse(png_path.exists())
+        self.assertLess(new_webp_1.stat().st_size, len(big_png))
+        with Image.open(new_webp_1) as im1:
+            self.assertEqual(im1.format, "WEBP")
+            self.assertEqual(im1.width, 1080)
+
+        self.assertTrue(webp_path.exists())
+        self.assertLess(webp_path.stat().st_size, len(big_webp))
+        with Image.open(webp_path) as im2:
+            self.assertEqual(im2.format, "WEBP")
+            self.assertEqual(im2.width, 1080)
+
+        parsed_meta, parsed_body = parse_frontmatter(index_path.read_text(encoding="utf-8"))
+        self.assertEqual(parsed_meta, orig_meta)
+        self.assertIn("./images/01.webp", parsed_body)
+        self.assertNotIn("./images/01.png", parsed_body)
+        self.assertIn("./images/02.webp", parsed_body)
+
+        errors, warnings = validate_repo(self.tmp_dir)
+        self.assertEqual(errors, [])
+        self.assertEqual(warnings, [])
 
 
 if __name__ == "__main__":

@@ -2,16 +2,18 @@
 
 from __future__ import annotations
 
+import argparse
 import io
 import mimetypes
 import re
+import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import httpx
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageSequence
 
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -20,9 +22,10 @@ DEFAULT_USER_AGENT = (
 )
 
 # Images wider than this will be smoothly downscaled while keeping aspect ratio.
-MAX_IMAGE_WIDTH = 1920
-WEBP_QUALITY = 85
+MAX_IMAGE_WIDTH = 1080
+WEBP_QUALITY = 65
 MAX_IMAGE_BYTES = 25 * 1024 * 1024  # 25 MB safety limit per image
+ANIMATED_GIF_WEBP_THRESHOLD = 512 * 1024  # 512 KB
 
 EXT_BY_CONTENT_TYPE = {
     "image/png": ".png",
@@ -82,6 +85,61 @@ def _looks_like_html_or_text(data: bytes, content_type: str) -> bool:
     return False
 
 
+def _encode_animated_webp(img: Image.Image) -> bytes | None:
+    """Try converting an animated GIF into animated WebP; return None on failure."""
+    try:
+        frames: list[Image.Image] = []
+        durations: list[int] = []
+        default_dur = int(img.info.get("duration", 100) or 100)
+        for frame in ImageSequence.Iterator(img):
+            dur = int(frame.info.get("duration", default_dur) or default_dur)
+            durations.append(max(10, dur))
+            rgba = frame.convert("RGBA")
+            if rgba.width > MAX_IMAGE_WIDTH:
+                ratio = MAX_IMAGE_WIDTH / float(rgba.width)
+                new_height = max(1, int(rgba.height * ratio))
+                rgba = rgba.resize((MAX_IMAGE_WIDTH, new_height), Image.Resampling.LANCZOS)
+            frames.append(rgba)
+        if not frames:
+            return None
+        loop = int(img.info.get("loop", 0) or 0)
+        buf = io.BytesIO()
+        frames[0].save(
+            buf,
+            format="WEBP",
+            save_all=True,
+            append_images=frames[1:],
+            duration=durations,
+            loop=loop,
+            quality=WEBP_QUALITY,
+            method=4,
+        )
+        return buf.getvalue()
+    except Exception:
+        return None
+
+
+def _encode_static_webp(img: Image.Image) -> tuple[bytes, int]:
+    """Normalize orientation, resize if wider than MAX_IMAGE_WIDTH, and encode static WebP.
+
+    Returns (webp_bytes, original_width_after_exif_transpose).
+    """
+    transposed = ImageOps.exif_transpose(img)
+    orig_width = transposed.width
+    resized = transposed
+    if transposed.width > MAX_IMAGE_WIDTH:
+        ratio = MAX_IMAGE_WIDTH / float(transposed.width)
+        new_height = max(1, int(transposed.height * ratio))
+        resized = transposed.resize((MAX_IMAGE_WIDTH, new_height), Image.Resampling.LANCZOS)
+
+    if resized.mode not in ("RGB", "RGBA"):
+        resized = resized.convert("RGBA" if "A" in resized.getbands() else "RGB")
+
+    buf = io.BytesIO()
+    resized.save(buf, format="WEBP", quality=WEBP_QUALITY, method=6)
+    return buf.getvalue(), orig_width
+
+
 def _save_image_bytes(
     data: bytes,
     content_type: str,
@@ -117,28 +175,27 @@ def _save_image_bytes(
     is_animated = bool(getattr(img, "is_animated", False)) and getattr(img, "n_frames", 1) > 1
     raw_ext = _detect_raw_ext(data, content_type, url)
 
-    # Preserve animated GIFs or when compression is explicitly disabled
-    if is_animated or not compress_webp:
+    if is_animated:
+        if compress_webp and raw_ext == ".gif" and len(data) > ANIMATED_GIF_WEBP_THRESHOLD:
+            anim_webp = _encode_animated_webp(img)
+            if anim_webp is not None and len(anim_webp) < len(data):
+                filename = f"{prefix}.webp"
+                (images_dir / filename).write_bytes(anim_webp)
+                return filename, len(data) - len(anim_webp)
         filename = f"{prefix}{raw_ext}"
         (images_dir / filename).write_bytes(data)
         return filename, 0
 
-    # Normalize EXIF orientation and resize very wide screenshots
-    img = ImageOps.exif_transpose(img)
-    if img.width > MAX_IMAGE_WIDTH:
-        ratio = MAX_IMAGE_WIDTH / float(img.width)
-        new_height = max(1, int(img.height * ratio))
-        img = img.resize((MAX_IMAGE_WIDTH, new_height), Image.Resampling.LANCZOS)
+    # Preserve original format when compression is explicitly disabled
+    if not compress_webp:
+        filename = f"{prefix}{raw_ext}"
+        (images_dir / filename).write_bytes(data)
+        return filename, 0
 
-    if img.mode not in ("RGB", "RGBA"):
-        img = img.convert("RGBA" if "A" in img.getbands() else "RGB")
+    webp_bytes, orig_width = _encode_static_webp(img)
 
-    buf = io.BytesIO()
-    img.save(buf, format="WEBP", quality=WEBP_QUALITY, method=6)
-    webp_bytes = buf.getvalue()
-
-    # If the source was already a smaller WebP/PNG, keep whichever is smaller
-    if raw_ext in (".webp", ".png", ".jpg") and len(data) < len(webp_bytes) and img.width <= MAX_IMAGE_WIDTH:
+    # If the source was already a smaller WebP/PNG/JPG within width limit, keep whichever is smaller
+    if raw_ext in (".webp", ".png", ".jpg") and len(data) < len(webp_bytes) and orig_width <= MAX_IMAGE_WIDTH:
         filename = f"{prefix}{raw_ext}"
         (images_dir / filename).write_bytes(data)
         return filename, 0
@@ -248,3 +305,181 @@ def rewrite_markdown_images(markdown_body: str, url_map: dict[str, str]) -> str:
         return match.group(0)
 
     return re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", _repl, markdown_body)
+
+
+def recompress_articles_images(articles_dir: Path) -> dict[str, int]:
+    """Re-optimize existing archived images under MAX_IMAGE_WIDTH and WEBP_QUALITY."""
+    stats: dict[str, int] = {
+        "articles_scanned": 0,
+        "images_scanned": 0,
+        "images_recompressed": 0,
+        "images_converted_ext": 0,
+        "images_skipped": 0,
+        "images_failed": 0,
+        "bytes_before": 0,
+        "bytes_after": 0,
+        "bytes_saved": 0,
+    }
+    if not articles_dir.exists():
+        return stats
+
+    for article_dir in sorted(articles_dir.glob("*/*")):
+        if not article_dir.is_dir():
+            continue
+        images_dir = article_dir / "images"
+        if not images_dir.is_dir():
+            continue
+
+        stats["articles_scanned"] += 1
+        index_path = article_dir / "index.md"
+        index_text: str | None = None
+        if index_path.is_file():
+            try:
+                index_text = index_path.read_text(encoding="utf-8")
+            except OSError as exc:
+                print(f"[WARN] 跳过无法读取的文章索引 {index_path}: {exc}", file=sys.stderr)
+                continue
+
+        pending_ext_changes: list[tuple[Path, Path]] = []
+
+        for img_path in sorted(images_dir.iterdir()):
+            if not img_path.is_file() or img_path.is_symlink():
+                continue
+            ext = img_path.suffix.lower()
+            if ext not in {".webp", ".png", ".jpg", ".jpeg", ".gif"}:
+                continue
+
+            try:
+                data = img_path.read_bytes()
+            except OSError as exc:
+                print(f"[WARN] 跳过无法读取的图片 {img_path}: {exc}", file=sys.stderr)
+                stats["images_failed"] += 1
+                continue
+
+            orig_size = len(data)
+            stats["images_scanned"] += 1
+            stats["bytes_before"] += orig_size
+
+            try:
+                img = Image.open(io.BytesIO(data))
+                img.load()
+            except Exception as exc:
+                print(f"[WARN] 跳过无效图片 {img_path}: {exc}", file=sys.stderr)
+                stats["images_failed"] += 1
+                stats["bytes_after"] += orig_size
+                continue
+
+            is_animated = bool(getattr(img, "is_animated", False)) and getattr(img, "n_frames", 1) > 1
+            new_bytes: bytes | None = None
+
+            if is_animated:
+                if ext == ".gif" and orig_size > ANIMATED_GIF_WEBP_THRESHOLD:
+                    new_bytes = _encode_animated_webp(img)
+                else:
+                    stats["images_skipped"] += 1
+                    stats["bytes_after"] += orig_size
+                    continue
+            else:
+                try:
+                    new_bytes, _ = _encode_static_webp(img)
+                except Exception as exc:
+                    print(f"[WARN] 图片重编码失败 {img_path}: {exc}", file=sys.stderr)
+                    stats["images_failed"] += 1
+                    stats["bytes_after"] += orig_size
+                    continue
+
+            if new_bytes is None or len(new_bytes) >= orig_size:
+                stats["images_skipped"] += 1
+                stats["bytes_after"] += orig_size
+                continue
+
+            if ext == ".webp":
+                try:
+                    img_path.write_bytes(new_bytes)
+                    stats["images_recompressed"] += 1
+                    stats["bytes_after"] += len(new_bytes)
+                    stats["bytes_saved"] += orig_size - len(new_bytes)
+                except OSError as exc:
+                    print(f"[WARN] 写入重压缩图片失败 {img_path}: {exc}", file=sys.stderr)
+                    stats["images_failed"] += 1
+                    stats["bytes_after"] += orig_size
+            else:
+                target_path = img_path.with_suffix(".webp")
+                if target_path.exists():
+                    target_path = images_dir / f"{img_path.stem}-recomp.webp"
+                    if target_path.exists():
+                        stats["images_skipped"] += 1
+                        stats["bytes_after"] += orig_size
+                        continue
+                try:
+                    target_path.write_bytes(new_bytes)
+                except OSError as exc:
+                    print(f"[WARN] 写入转换图片失败 {target_path}: {exc}", file=sys.stderr)
+                    stats["images_failed"] += 1
+                    stats["bytes_after"] += orig_size
+                    continue
+
+                pending_ext_changes.append((img_path, target_path))
+                stats["images_recompressed"] += 1
+                stats["images_converted_ext"] += 1
+                stats["bytes_after"] += len(new_bytes)
+                stats["bytes_saved"] += orig_size - len(new_bytes)
+
+        if pending_ext_changes:
+            if index_text is not None:
+                updated_text = index_text
+                for old_p, new_p in pending_ext_changes:
+                    pattern = re.compile(rf"\./images/{re.escape(old_p.name)}(?=[)\s\"'<>]|$)")
+                    updated_text = pattern.sub(f"./images/{new_p.name}", updated_text)
+                try:
+                    index_path.write_text(updated_text, encoding="utf-8")
+                    for old_p, _ in pending_ext_changes:
+                        try:
+                            old_p.unlink()
+                        except OSError:
+                            pass
+                except OSError as exc:
+                    print(f"[WARN] 更新文章索引失败 {index_path}: {exc}", file=sys.stderr)
+                    for _, new_p in pending_ext_changes:
+                        try:
+                            new_p.unlink()
+                        except OSError:
+                            pass
+            else:
+                for old_p, _ in pending_ext_changes:
+                    try:
+                        old_p.unlink()
+                    except OSError:
+                        pass
+
+    return stats
+
+
+def _main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="图片本地化与存量 WebP 压缩优化工具")
+    parser.add_argument("--recompress", action="store_true", help="对已归档文章图片执行安全重压缩")
+    parser.add_argument(
+        "--articles-dir",
+        type=Path,
+        default=Path(__file__).resolve().parent.parent / "articles",
+        help="文章目录路径（默认仓库 articles/）",
+    )
+    args = parser.parse_args(argv)
+
+    if not args.recompress:
+        parser.print_help()
+        return 0
+
+    stats = recompress_articles_images(args.articles_dir)
+    saved_mb = stats["bytes_saved"] / 1_000_000.0
+    print(
+        f"[OK] 图片重压缩完成：扫描 {stats['articles_scanned']} 篇文章 / {stats['images_scanned']} 张图片，"
+        f"优化 {stats['images_recompressed']} 张（格式转 WebP {stats['images_converted_ext']} 张），"
+        f"跳过 {stats['images_skipped']} 张，失败 {stats['images_failed']} 张，"
+        f"累计节省 {saved_mb:.2f} MB ({stats['bytes_saved']:,} bytes)"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())
