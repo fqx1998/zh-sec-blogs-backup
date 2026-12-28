@@ -9,9 +9,9 @@
 ## 收录概览
 
 <!-- STATS:START -->
-- **已归档文章**：155 篇
-- **已收录独立博主**：17 位
-- **覆盖技术标签**：54 个
+- **已归档文章**：926 篇
+- **已收录独立博主**：34 位
+- **覆盖技术标签**：281 个
 - **索引更新时间**：2026-12-29
 <!-- STATS:END -->
 
@@ -31,18 +31,18 @@
 <!-- CATEGORIES:START -->
 | 分类目录 | 安全领域 | 收录篇数 | 覆盖范围 |
 | :--- | :--- | :---: | :--- |
-| [`01-web-security`](articles/01-web-security/) | Web 安全 | 151 | 漏洞原理、Java/PHP/Python/Node 安全、反序列化、WAF 绕过、内存马 |
-| [`02-redteam-intranet`](articles/02-redteam-intranet/) | 红队与内网渗透 | 0 | AD 域渗透、横向移动、权限维持、免杀 Bypass AV/EDR、C2 与代理隧道 |
-| [`03-binary-reverse`](articles/03-binary-reverse/) | 二进制与逆向工程 | 0 | Pwn、Windows/Linux 逆向、恶意样本分析、内核安全与提权 |
-| [`04-vuln-research`](articles/04-vuln-research/) | 漏洞挖掘与分析 | 0 | CVE 复现、0day/Nday 分析、Fuzzing、中间件/组件/浏览器漏洞 |
-| [`05-code-audit`](articles/05-code-audit/) | 代码审计 | 1 | Java/PHP/Go/C++/Rust/JS 代码审计方法论与实战案例 |
-| [`06-cloud-container`](articles/06-cloud-container/) | 云原生与基础设施 | 2 | Kubernetes/Docker 逃逸、云 IAM/AK 利用、虚拟化与供应链安全 |
-| [`07-blueteam-defense`](articles/07-blueteam-defense/) | 蓝队防守与应急响应 | 0 | 溯源取证、威胁狩猎、检测规则、HIDS/WAF 与应急实战 |
-| [`08-mobile-iot`](articles/08-mobile-iot/) | 移动与物联网安全 | 0 | Android/iOS App 逆向与安全、固件提取分析、车联网/工控安全 |
-| [`09-ai-llm-security`](articles/09-ai-llm-security/) | AI 与大模型安全 | 1 | Prompt 注入、Agent 安全、MCP/工具链安全、AI 辅助漏洞研究 |
-| [`10-ctf-writeups`](articles/10-ctf-writeups/) | CTF 与靶场实战 | 0 | 高质量个人 Writeup、靶机复盘与解题思路沉淀 |
-| [`11-tools-engineering`](articles/11-tools-engineering/) | 安全开发与工具 | 0 | 自研安全工具设计、扫描器/代理原理、自动化攻防工程 |
-| [`99-uncategorized`](articles/99-uncategorized/) | 待整理 / 综合随笔 | 0 | 尚未归类的文章与安全行业思考随笔 |
+| [`01-web-security`](articles/01-web-security/) | Web 安全 | 194 | 漏洞原理、Java/PHP/Python/Node 安全、反序列化、WAF 绕过、内存马 |
+| [`02-redteam-intranet`](articles/02-redteam-intranet/) | 红队与内网渗透 | 13 | AD 域渗透、横向移动、权限维持、免杀 Bypass AV/EDR、C2 与代理隧道 |
+| [`03-binary-reverse`](articles/03-binary-reverse/) | 二进制与逆向工程 | 107 | Pwn、Windows/Linux 逆向、恶意样本分析、内核安全与提权 |
+| [`04-vuln-research`](articles/04-vuln-research/) | 漏洞挖掘与分析 | 40 | CVE 复现、0day/Nday 分析、Fuzzing、中间件/组件/浏览器漏洞 |
+| [`05-code-audit`](articles/05-code-audit/) | 代码审计 | 12 | Java/PHP/Go/C++/Rust/JS 代码审计方法论与实战案例 |
+| [`06-cloud-container`](articles/06-cloud-container/) | 云原生与基础设施 | 13 | Kubernetes/Docker 逃逸、云 IAM/AK 利用、虚拟化与供应链安全 |
+| [`07-blueteam-defense`](articles/07-blueteam-defense/) | 蓝队防守与应急响应 | 7 | 溯源取证、威胁狩猎、检测规则、HIDS/WAF 与应急实战 |
+| [`08-mobile-iot`](articles/08-mobile-iot/) | 移动与物联网安全 | 13 | Android/iOS App 逆向与安全、固件提取分析、车联网/工控安全 |
+| [`09-ai-llm-security`](articles/09-ai-llm-security/) | AI 与大模型安全 | 8 | Prompt 注入、Agent 安全、MCP/工具链安全、AI 辅助漏洞研究 |
+| [`10-ctf-writeups`](articles/10-ctf-writeups/) | CTF 与靶场实战 | 351 | 高质量个人 Writeup、靶机复盘与解题思路沉淀 |
+| [`11-tools-engineering`](articles/11-tools-engineering/) | 安全开发与工具 | 4 | 自研安全工具设计、扫描器/代理原理、自动化攻防工程 |
+| [`99-uncategorized`](articles/99-uncategorized/) | 待整理 / 综合随笔 | 164 | 尚未归类的文章与安全行业思考随笔 |
 <!-- CATEGORIES:END -->
 
 ---
@@ -52,26 +52,26 @@
 <!-- RECENT:START -->
 | 发布日期 | 文章标题 | 博主 | 分类 | 原文 |
 | :---: | :--- | :--- | :--- | :---: |
-| 2025-12-05 | [Java反序列化之Jackson反序列化](articles/01-web-security/2025-12-05_wanth3f1ag_Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BJackson%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BJackson%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96) |
-| 2025-12-02 | [Java反序列化之Jackson原生反序列化](articles/01-web-security/2025-12-02_wanth3f1ag_Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BJackson%E5%8E%9F%E7%94%9F%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BJackson%E5%8E%9F%E7%94%9F%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96) |
-| 2025-12-02 | [Java之Spring基础](articles/01-web-security/2025-12-02_wanth3f1ag_Java%E4%B9%8BSpring%E5%9F%BA%E7%A1%80/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E4%B9%8BSpring%E5%9F%BA%E7%A1%80) |
-| 2025-12-01 | [一次遗憾的java反序列化挖掘](articles/01-web-security/2025-12-01_N1ght_%E4%B8%80%E6%AC%A1%E9%81%97%E6%86%BE%E7%9A%84java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%8C%96%E6%8E%98/index.md) | N1ght | `01-web-security` | [原链](https://www.n1ght.cn/2025/12/01/%E4%B8%80%E6%AC%A1%E9%81%97%E6%86%BE%E7%9A%84java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%8C%96%E6%8E%98) |
-| 2025-11-23 | [Java反序列化之Hessian反序列化](articles/01-web-security/2025-11-23_wanth3f1ag_Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BHessian%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BHessian%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96) |
-| 2025-11-20 | [Java反序列化之Resin反序列化](articles/01-web-security/2025-11-20_wanth3f1ag_Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BResin%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BResin%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96) |
-| 2025-11-18 | [Java反序列化之ROME原生链](articles/01-web-security/2025-11-18_wanth3f1ag_Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BROME%E5%8E%9F%E7%94%9F%E9%93%BE/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BROME%E5%8E%9F%E7%94%9F%E9%93%BE) |
-| 2025-11-18 | [Java反序列化之Fastjson<=1.2.24反序列化](articles/01-web-security/2025-11-18_wanth3f1ag_Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BFastjson-1-2-24%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BFastjson1.2.24%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96) |
-| 2025-11-10 | [春秋云镜Delegation](articles/01-web-security/2025-11-10_wanth3f1ag_%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CDelegation/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CDelegation) |
-| 2025-11-09 | [春秋云镜Certify](articles/01-web-security/2025-11-09_wanth3f1ag_%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CCertify/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CCertify) |
-| 2025-11-07 | [春秋云镜Time](articles/01-web-security/2025-11-07_wanth3f1ag_%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CTime/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CTime) |
-| 2025-11-06 | [春秋云镜BruteRoad](articles/01-web-security/2025-11-06_wanth3f1ag_%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CBruteRoad/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CBruteRoad) |
-| 2025-11-04 | [春秋云镜Initial](articles/01-web-security/2025-11-04_wanth3f1ag_%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CInitial/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CInitial) |
-| 2025-11-03 | [终端便捷ssh（免密）连接 \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_%E7%BB%88%E7%AB%AF%E4%BE%BF%E6%8D%B7ssh-%E5%85%8D%E5%AF%86-%E8%BF%9E%E6%8E%A5-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2023/07/%E5%85%8D%E5%AF%86ssh%E7%99%BB%E5%BD%95) |
-| 2025-11-03 | [xxe \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_xxe-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2022/12/XXE) |
-| 2025-11-03 | [xss-lab \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_xss-lab-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2022/03/xsslab) |
-| 2025-11-03 | [upload-labs \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_upload-labs-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2022/03/upload-labs) |
-| 2025-11-03 | [sqli-lab \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_sqli-lab-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2022/02/sqli-lab) |
-| 2025-11-03 | [git命令 \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_git%E5%91%BD%E4%BB%A4-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2022/02/git) |
-| 2025-11-03 | [SSTI模板注入 \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_SSTI%E6%A8%A1%E6%9D%BF%E6%B3%A8%E5%85%A5-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2022/10/SSTI%E6%A8%A1%E6%9D%BF%E6%B3%A8%E5%85%A5) |
+| 2026-12-29 | [记录一下 – Snk0xHeart](articles/03-binary-reverse/2026-12-29_snk0xheart_%E8%AE%B0%E5%BD%95%E4%B8%80%E4%B8%8B-Snk0xHeart/index.md) | snk0xheart | `03-binary-reverse` | [原链](https://snk0xheart.top/shuoshuo/%E8%AE%B0%E5%BD%95%E4%B8%80%E4%B8%8B) |
+| 2026-12-29 | [知识星球2023年10月PHP函数小挑战](articles/04-vuln-research/2026-12-29_leavesongs_%E7%9F%A5%E8%AF%86%E6%98%9F%E7%90%832023%E5%B9%B410%E6%9C%88PHP%E5%87%BD%E6%95%B0%E5%B0%8F%E6%8C%91%E6%88%98/index.md) | leavesongs | `04-vuln-research` | [原链](https://www.leavesongs.com/PENETRATION/php-challenge-2023-oct.html) |
+| 2026-12-29 | [用ChatGPT帮我检查广告评论](articles/04-vuln-research/2026-12-29_leavesongs_%E7%94%A8ChatGPT%E5%B8%AE%E6%88%91%E6%A3%80%E6%9F%A5%E5%B9%BF%E5%91%8A%E8%AF%84%E8%AE%BA/index.md) | leavesongs | `04-vuln-research` | [原链](https://www.leavesongs.com/THINK/using-chatgpt-for-antispam.html) |
+| 2026-12-29 | [本地多语言AI字幕组：whisper实战教程](articles/04-vuln-research/2026-12-29_leavesongs_%E6%9C%AC%E5%9C%B0%E5%A4%9A%E8%AF%AD%E8%A8%80AI%E5%AD%97%E5%B9%95%E7%BB%84-whisper%E5%AE%9E%E6%88%98%E6%95%99%E7%A8%8B/index.md) | leavesongs | `04-vuln-research` | [原链](https://www.leavesongs.com/THINK/using-whisper-ai-to-generate-video-subtitles.html) |
+| 2026-12-29 | [新建了一个资源库，可按需自行查看 – Snk0xHeart](articles/03-binary-reverse/2026-12-29_snk0xheart_%E6%96%B0%E5%BB%BA%E4%BA%86%E4%B8%80%E4%B8%AA%E8%B5%84%E6%BA%90%E5%BA%93-%E5%8F%AF%E6%8C%89%E9%9C%80%E8%87%AA%E8%A1%8C%E6%9F%A5%E7%9C%8B-Snk0xHeart/index.md) | snk0xheart | `03-binary-reverse` | [原链](https://snk0xheart.top/shuoshuo/%E6%96%B0%E5%BB%BA%E4%BA%86%E4%B8%80%E4%B8%AA%E8%B5%84%E6%BA%90%E5%BA%93%EF%BC%8C%E5%8F%AF%E6%8C%89%E9%9C%80%E8%87%AA%E8%A1%8C%E6%9F%A5%E7%9C%8B) |
+| 2026-12-29 | [新加坡企业是怎么做实名认证的？](articles/04-vuln-research/2026-12-29_leavesongs_%E6%96%B0%E5%8A%A0%E5%9D%A1%E4%BC%81%E4%B8%9A%E6%98%AF%E6%80%8E%E4%B9%88%E5%81%9A%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81%E7%9A%84/index.md) | leavesongs | `04-vuln-research` | [原链](https://www.leavesongs.com/THINK/how-to-verify-individual-in-singapore.html) |
+| 2026-12-29 | [扒一扒h2database远程代码执行](articles/04-vuln-research/2026-12-29_leavesongs_%E6%89%92%E4%B8%80%E6%89%92h2database%E8%BF%9C%E7%A8%8B%E4%BB%A3%E7%A0%81%E6%89%A7%E8%A1%8C/index.md) | leavesongs | `04-vuln-research` | [原链](https://www.leavesongs.com/PENETRATION/talk-about-h2database-rce.html) |
+| 2026-12-29 | [当Nashorn失去括号：非典型Java命令执行绕过](articles/04-vuln-research/2026-12-29_leavesongs_%E5%BD%93Nashorn%E5%A4%B1%E5%8E%BB%E6%8B%AC%E5%8F%B7-%E9%9D%9E%E5%85%B8%E5%9E%8BJava%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C%E7%BB%95%E8%BF%87/index.md) | leavesongs | `04-vuln-research` | [原链](https://www.leavesongs.com/PENETRATION/nashorn-rce-without-parentheses.html) |
+| 2026-12-29 | [开源项目捐赠预算](articles/04-vuln-research/2026-12-29_leavesongs_%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E6%8D%90%E8%B5%A0%E9%A2%84%E7%AE%97/index.md) | leavesongs | `04-vuln-research` | [原链](https://www.leavesongs.com/THINK/open-source-sponsor-budget-for-me.html) |
+| 2026-12-29 | [建站心得-Fup1p1 's Blog](articles/99-uncategorized/2026-12-29_Fup1p1_%E5%BB%BA%E7%AB%99%E5%BF%83%E5%BE%97-Fup1p1-s-Blog/index.md) | Fup1p1 | `99-uncategorized` | [原链](https://www.fup1p1.cn/archives/%E5%BB%BA%E7%AB%99%E5%BF%83%E5%BE%97) |
+| 2026-12-29 | [如何巧妙构建“LDAPS”服务器利用JNDI注入](articles/01-web-security/2026-12-29_leavesongs_%E5%A6%82%E4%BD%95%E5%B7%A7%E5%A6%99%E6%9E%84%E5%BB%BA-LDAPS-%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%88%A9%E7%94%A8JNDI%E6%B3%A8%E5%85%A5/index.md) | leavesongs | `01-web-security` | [原链](https://www.leavesongs.com/PENETRATION/use-tls-proxy-to-exploit-ldaps.html) |
+| 2026-12-29 | [在线工具合集-Fup1p1 's Blog](articles/99-uncategorized/2026-12-29_Fup1p1_%E5%9C%A8%E7%BA%BF%E5%B7%A5%E5%85%B7%E5%90%88%E9%9B%86-Fup1p1-s-Blog/index.md) | Fup1p1 | `99-uncategorized` | [原链](https://www.fup1p1.cn/archives/%E5%9C%A8%E7%BA%BF%E5%B7%A5%E5%85%B7%E5%90%88%E9%9B%86) |
+| 2026-12-29 | [分享下我 GitHub 被封的经历](articles/04-vuln-research/2026-12-29_leavesongs_%E5%88%86%E4%BA%AB%E4%B8%8B%E6%88%91-GitHub-%E8%A2%AB%E5%B0%81%E7%9A%84%E7%BB%8F%E5%8E%86/index.md) | leavesongs | `04-vuln-research` | [原链](https://www.leavesongs.com/THINK/my-github-account-used-to-be-suspended.html) |
+| 2026-12-29 | [出中国记（下）](articles/04-vuln-research/2026-12-29_leavesongs_%E5%87%BA%E4%B8%AD%E5%9B%BD%E8%AE%B0-%E4%B8%8B/index.md) | leavesongs | `04-vuln-research` | [原链](https://www.leavesongs.com/THINK/from-China-to-Singapore-2.html) |
+| 2026-12-29 | [使用eUICC卡片将手机变成eSIM手机](articles/04-vuln-research/2026-12-29_leavesongs_%E4%BD%BF%E7%94%A8eUICC%E5%8D%A1%E7%89%87%E5%B0%86%E6%89%8B%E6%9C%BA%E5%8F%98%E6%88%90eSIM%E6%89%8B%E6%9C%BA/index.md) | leavesongs | `04-vuln-research` | [原链](https://www.leavesongs.com/THINK/using-euicc-card-to-support-esim.html) |
+| 2026-12-29 | [使用Minisforum UM560小主机办公一周体验](articles/04-vuln-research/2026-12-29_leavesongs_%E4%BD%BF%E7%94%A8Minisforum-UM560%E5%B0%8F%E4%B8%BB%E6%9C%BA%E5%8A%9E%E5%85%AC%E4%B8%80%E5%91%A8%E4%BD%93%E9%AA%8C/index.md) | leavesongs | `04-vuln-research` | [原链](https://www.leavesongs.com/THINK/um560-two-weeks-using-experience.html) |
+| 2026-12-29 | [从HertzBeat聊聊SnakeYAML反序列化](articles/01-web-security/2026-12-29_leavesongs_%E4%BB%8EHertzBeat%E8%81%8A%E8%81%8ASnakeYAML%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) | leavesongs | `01-web-security` | [原链](https://www.leavesongs.com/PENETRATION/jdbc-injection-with-hertzbeat-cve-2024-42323.html) |
+| 2026-12-29 | [【Web】Bugku source（git泄露）-Fup1p1 's Blog](articles/01-web-security/2026-12-29_Fup1p1_Web-Bugku-source-git%E6%B3%84%E9%9C%B2-Fup1p1-s-Blog/index.md) | Fup1p1 | `01-web-security` | [原链](https://www.fup1p1.cn/archives/web) |
+| 2026-12-29 | [【Training】暑假集训Day1-流量&取证-Fup1p1 's Blog](articles/07-blueteam-defense/2026-12-29_Fup1p1_Training-%E6%9A%91%E5%81%87%E9%9B%86%E8%AE%ADDay1-%E6%B5%81%E9%87%8F-%E5%8F%96%E8%AF%81-Fup1p1-s-Blog/index.md) | Fup1p1 | `07-blueteam-defense` | [原链](https://www.fup1p1.cn/archives/%E6%9A%91%E5%81%87%E9%9B%86%E8%AE%ADday1%E6%B5%81%E9%87%8F%E5%8F%96%E8%AF%81) |
+| 2026-12-29 | [【Reverse】逆向中常见加密(编码)整理(缓慢更新ing)-Fup1p1 's Blog](articles/03-binary-reverse/2026-12-29_Fup1p1_Reverse-%E9%80%86%E5%90%91%E4%B8%AD%E5%B8%B8%E8%A7%81%E5%8A%A0%E5%AF%86-%E7%BC%96%E7%A0%81-%E6%95%B4%E7%90%86-%E7%BC%93%E6%85%A2%E6%9B%B4%E6%96%B0ing-Fup1p1-s-Blog/index.md) | Fup1p1 | `03-binary-reverse` | [原链](https://www.fup1p1.cn/archives/reverse%E9%80%86%E5%90%91%E4%B8%AD%E5%B8%B8%E8%A7%81%E5%8A%A0%E5%AF%86%E7%BC%96%E7%A0%81%E6%95%B4%E7%90%86) |
 <!-- RECENT:END -->
 
 ---
