@@ -404,6 +404,111 @@ class TestCollect(unittest.TestCase):
         self.assertIn("./images/01.webp", content)
         self.assertIn("https://alice-sec.example.org/assets/broken.png", content)
 
+    def test_post_write_av_oserror_cleans_bundle_and_batch_continues(self) -> None:
+        av_html = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>AV-Blocked-Exploit</title>
+  <meta name="author" content="AliceSec">
+  <meta property="article:published_time" content="2026-06-15T10:00:00+08:00">
+</head>
+<body>
+  <div class="post-content">
+    <p>这是一篇包含漏洞利用代码片段的独立安全分析文章，用于模拟写入后被安全软件拦截的场景。</p>
+  </div>
+</body>
+</html>
+"""
+        clean_html = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>Clean-Next-Article</title>
+  <meta name="author" content="AliceSec">
+  <meta property="article:published_time" content="2026-06-16T10:00:00+08:00">
+</head>
+<body>
+  <div class="post-content">
+    <p>这是一篇正常的安全分析文章，验证前一篇触发 OSError 后批量任务仍能继续归档后续文章。</p>
+  </div>
+</body>
+</html>
+"""
+
+        def _handler(request: httpx.Request) -> httpx.Response:
+            if "av-blocked" in str(request.url):
+                return httpx.Response(200, text=av_html, headers={"content-type": "text/html"})
+            return httpx.Response(200, text=clean_html, headers={"content-type": "text/html"})
+
+        orig_read_text = Path.read_text
+
+        def _av_read_text(path_self: Path, *args, **kwargs) -> str:
+            if path_self.name == "index.md" and "AV-Blocked-Exploit" in str(path_self):
+                raise OSError(13, "Operation did not complete successfully because the file contains a virus")
+            return orig_read_text(path_self, *args, **kwargs)
+
+        # 1. Direct collect_one(): cleans up bundle_dir and raises CollectError
+        with (
+            httpx.Client(transport=httpx.MockTransport(_handler), follow_redirects=True) as client,
+            mock.patch.object(Path, "read_text", autospec=True, side_effect=_av_read_text),
+        ):
+            with self.assertRaises(CollectError):
+                collect_one(
+                    "https://alice-sec.example.org/2026/06/15/av-blocked",
+                    category="01-web-security",
+                    repo_root=self.tmp_dir,
+                    http_client=client,
+                )
+
+        self.assertEqual(list((self.tmp_dir / "articles").glob("*/*")), [])
+
+        # 2. Batch mode: records failed URL in unreachable and continues archiving subsequent URLs
+        batch_file = self.tmp_dir / "av_batch.txt"
+        batch_file.write_text(
+            "\n".join(
+                [
+                    "https://alice-sec.example.org/2026/06/15/av-blocked",
+                    "https://alice-sec.example.org/2026/06/16/clean-next",
+                ]
+            ),
+            encoding="utf-8",
+        )
+        report_file = self.tmp_dir / "av_report.json"
+
+        orig_client = httpx.Client
+
+        def _make_mock_client(*args, **kwargs):
+            kwargs["transport"] = httpx.MockTransport(_handler)
+            kwargs.setdefault("follow_redirects", True)
+            return orig_client(*args, **kwargs)
+
+        with (
+            mock.patch.object(collect_mod, "REPO_ROOT", self.tmp_dir),
+            mock.patch("httpx.Client", side_effect=_make_mock_client),
+            mock.patch.object(Path, "read_text", autospec=True, side_effect=_av_read_text),
+        ):
+            rc = collect_mod.main(
+                [
+                    "--batch",
+                    str(batch_file),
+                    "--skip-index",
+                    "--delay",
+                    "0",
+                    "--report",
+                    str(report_file),
+                ]
+            )
+
+        self.assertNotEqual(rc, 0)
+        report = json.loads(report_file.read_text(encoding="utf-8"))
+        self.assertEqual(len(report["unreachable"]), 1)
+        self.assertIn("av-blocked", report["unreachable"][0]["url"])
+        self.assertEqual(len(report["archived"]), 1)
+        self.assertIn("clean-next", report["archived"][0]["url"])
+
+        remaining_dirs = [p.name for p in (self.tmp_dir / "articles").glob("*/*")]
+        self.assertEqual(len(remaining_dirs), 1)
+        self.assertIn("Clean-Next-Article", remaining_dirs[0])
+
 
 if __name__ == "__main__":
     unittest.main()

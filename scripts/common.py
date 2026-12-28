@@ -6,6 +6,7 @@ import hashlib
 import os
 import re
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -227,7 +228,11 @@ def iter_articles(articles_dir: Path = ARTICLES_DIR) -> list[ArticleRecord]:
     for index_path in sorted(articles_dir.glob("*/*/index.md")):
         article_dir = index_path.parent
         category_dir = article_dir.parent.name
-        text = index_path.read_text(encoding="utf-8")
+        try:
+            text = index_path.read_text(encoding="utf-8")
+        except OSError as exc:
+            print(f"[WARN] 跳过无法读取的文章文件 {index_path}: {exc}", file=sys.stderr)
+            continue
         meta, body = parse_frontmatter(text)
         records.append(
             ArticleRecord(

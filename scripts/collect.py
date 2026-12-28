@@ -164,6 +164,24 @@ def _find_existing_by_url(canonical_url: str, articles_dir: Path) -> ArticleReco
     return None
 
 
+def _lookup_existing(
+    canonical_url: str,
+    articles_dir: Path,
+    existing_urls: dict[str, Path] | None,
+) -> tuple[Path, Path] | None:
+    if existing_urls is not None:
+        hit = existing_urls.get(canonical_url)
+        if hit is None:
+            return None
+        if hit.name == "index.md":
+            return hit.parent, hit
+        return hit, hit / "index.md"
+    rec = _find_existing_by_url(canonical_url, articles_dir)
+    if rec is None:
+        return None
+    return rec.article_dir, rec.index_path
+
+
 def _build_attribution_header(meta: dict[str, Any]) -> str:
     author = meta.get("author", "unknown")
     blog_name = meta.get("blog_name", "")
@@ -247,6 +265,7 @@ def collect_one(
     http_client: httpx.Client | None = None,
     min_interval: float = 0.0,
     last_request_ts: dict[str, float] | None = None,
+    existing_urls: dict[str, Path] | None = None,
 ) -> dict[str, Any]:
     """Collect a single personal blog article and write its Page Bundle to articles/."""
     effective_root = repo_root if repo_root is not None else REPO_ROOT
@@ -281,9 +300,13 @@ def collect_one(
         )
 
     canonical_input_url = normalize_url(url)
-    existing = _find_existing_by_url(canonical_input_url, articles_dir)
-    if existing and not force:
-        rel_existing = existing.index_path.relative_to(effective_root).as_posix()
+    existing_pair = _lookup_existing(canonical_input_url, articles_dir, existing_urls)
+    if existing_pair and not force:
+        _, existing_index_path = existing_pair
+        try:
+            rel_existing = existing_index_path.relative_to(effective_root).as_posix()
+        except ValueError:
+            rel_existing = existing_index_path.as_posix()
         raise DuplicateArticleError(
             f"文章已存在，跳过重复抓取：{rel_existing}（如需覆盖请加 --force）",
             existing_rel_path=rel_existing,
@@ -321,14 +344,18 @@ def collect_one(
         # Re-check canonical URL after redirects
         canonical_final = normalize_url(final_url)
         if canonical_final != canonical_input_url:
-            existing_final = _find_existing_by_url(canonical_final, articles_dir)
-            if existing_final and not force:
-                rel_existing = existing_final.index_path.relative_to(effective_root).as_posix()
+            existing_final_pair = _lookup_existing(canonical_final, articles_dir, existing_urls)
+            if existing_final_pair and not force:
+                _, existing_index_path = existing_final_pair
+                try:
+                    rel_existing = existing_index_path.relative_to(effective_root).as_posix()
+                except ValueError:
+                    rel_existing = existing_index_path.as_posix()
                 raise DuplicateArticleError(
                     f"重定向后文章已存在：{rel_existing}（如需覆盖请加 --force）",
                     existing_rel_path=rel_existing,
                 )
-            existing = existing or existing_final
+            existing_pair = existing_pair or existing_final_pair
 
     # 3b. Detect explicit non-reprint / noarchive notices on raw HTML (never bypassed)
     prohibited, prohibit_reason = detect_reprint_prohibition(html_content)
@@ -371,10 +398,11 @@ def collect_one(
     bundle_name = f"{date_prefix}_{author_slug}_{title_slug}"
 
     target_dir = articles_dir / chosen_category / bundle_name
-    if existing and force:
+    if existing_pair and force:
+        existing_article_dir, _ = existing_pair
         # Clean previous directory before rewriting
-        if existing.article_dir.exists():
-            shutil.rmtree(existing.article_dir)
+        if existing_article_dir.exists():
+            shutil.rmtree(existing_article_dir)
         target_dir = articles_dir / chosen_category / bundle_name
     elif target_dir.exists():
         # Avoid folder name collision for distinct URLs with same title/date
@@ -410,7 +438,15 @@ def collect_one(
 
     full_body = _build_attribution_header(meta) + localized_body
     index_path = target_dir / "index.md"
-    index_path.write_text(dump_frontmatter(meta, full_body), encoding="utf-8")
+    try:
+        index_path.write_text(dump_frontmatter(meta, full_body), encoding="utf-8")
+        index_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        shutil.rmtree(target_dir, ignore_errors=True)
+        raise CollectError(f"本地文件系统/安全软件拦截读写: {exc}") from exc
+
+    if existing_urls is not None:
+        existing_urls[meta["source_url"]] = target_dir
 
     return {
         "title": extracted.title,
@@ -528,6 +564,12 @@ def main(argv: list[str] | None = None) -> int:
     budget_exceeded = False
     max_budget_bytes = args.max_repo_mb * 1_000_000
     last_request_ts: dict[str, float] = {}
+    existing_urls: dict[str, Path] = {}
+    if tasks:
+        for rec in iter_articles(REPO_ROOT / "articles"):
+            src_u = str(rec.meta.get("source_url", "")).strip()
+            if src_u:
+                existing_urls[normalize_url(src_u)] = rec.article_dir
 
     for idx, (url, cat, tags, local_html) in enumerate(tasks):
         size_info = get_repo_size_bytes(REPO_ROOT)
@@ -557,8 +599,10 @@ def main(argv: list[str] | None = None) -> int:
                 repo_root=REPO_ROOT,
                 min_interval=args.delay,
                 last_request_ts=last_request_ts,
+                existing_urls=existing_urls,
             )
             succeeded += 1
+            existing_urls[res["source_url"]] = Path(res["index_path"]).parent
             report["archived"].append(
                 {
                     "url": res["source_url"],

@@ -17,6 +17,7 @@ from scripts.common import (
     check_credential_hygiene,
     dump_frontmatter,
     get_repo_size_bytes,
+    iter_articles,
 )
 from scripts.issue_collect import parse_issue_form
 from scripts.validate import validate_repo
@@ -357,6 +358,51 @@ _No response_
             sizes["projected_post_commit_bytes"],
             sizes["total_bytes"] + sizes["uncommitted_articles_bytes"],
         )
+
+    def test_iter_articles_skips_unreadable_index_md(self) -> None:
+        self._create_article(
+            "01-web-security",
+            "2026-05-01_Alice_valid-post",
+            {
+                "title": "可读文章",
+                "author": "Alice",
+                "source_url": "https://alice.example.top/valid",
+                "published_at": "2026-05-01",
+                "archived_at": "2026-12-28",
+                "category": "01-web-security",
+                "tags": [],
+            },
+            "正文\n",
+            create_img=False,
+        )
+        blocked_path = self._create_article(
+            "01-web-security",
+            "2026-05-02_Alice_av-blocked-post",
+            {
+                "title": "不可读文章",
+                "author": "Alice",
+                "source_url": "https://alice.example.top/blocked",
+                "published_at": "2026-05-02",
+                "archived_at": "2026-12-28",
+                "category": "01-web-security",
+                "tags": [],
+            },
+            "正文\n",
+            create_img=False,
+        )
+
+        orig_read_text = Path.read_text
+
+        def _flaky_read_text(path_self: Path, *args, **kwargs) -> str:
+            if path_self == blocked_path:
+                raise OSError(13, "Operation did not complete successfully because the file contains a virus")
+            return orig_read_text(path_self, *args, **kwargs)
+
+        with mock.patch.object(Path, "read_text", autospec=True, side_effect=_flaky_read_text):
+            records = iter_articles(self.tmp_dir / "articles")
+
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0].meta.get("source_url"), "https://alice.example.top/valid")
 
 
 if __name__ == "__main__":
