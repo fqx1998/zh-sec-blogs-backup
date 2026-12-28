@@ -1,0 +1,28 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local temporary files & scraping drafts
+tmp/
+temp/
+*.tmp
+urls.txt
+saved_pages/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets (never commit tokens or env files)
+.env
+.env.*
+*.token

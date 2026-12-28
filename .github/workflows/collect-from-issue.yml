@@ -1,0 +1,141 @@
+name: Collect Article from Issue
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: collect-main-branch
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Fetch, Archive & Push to main
+    if: >-
+      contains(github.event.issue.labels.*.name, 'collect') &&
+      github.actor == github.repository_owner &&
+      !contains(github.event.issue.labels.*.name, 'archived')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run issue article collector
+        id: run_collect
+        continue-on-error: true
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COLLECT_RESULT_FILE: tmp/issue_collect_result.json
+        run: python scripts/issue_collect.py
+
+      - name: Commit and push directly to main
+        id: push_main
+        if: steps.run_collect.outcome == 'success'
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT_FILE: tmp/issue_collect_result.json
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          data = json.loads(Path(os.environ["RESULT_FILE"]).read_text(encoding="utf-8"))
+          title = data.get("title", "new article").replace("\n", " ")[:72]
+          issue_num = os.environ["ISSUE_NUMBER"]
+
+          subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+          subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+          subprocess.run(["git", "add", "articles", "indexes", "README.md"], check=True)
+
+          diff = subprocess.run(["git", "diff", "--cached", "--quiet"])
+          if diff.returncode == 0:
+              print("No staged changes to commit.")
+              raise SystemExit(0)
+
+          commit_msg = f"archive: {title} (#{issue_num}) [skip ci]"
+          subprocess.run(["git", "commit", "-m", commit_msg], check=True)
+          subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True)
+          subprocess.run(["git", "push", "origin", "main"], check=True)
+
+          sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"commit_sha={sha}\n")
+          PY
+
+      - name: Report result back to Issue
+        uses: actions/github-script@v7
+        env:
+          RESULT_FILE: tmp/issue_collect_result.json
+          COMMIT_SHA: ${{ steps.push_main.outputs.commit_sha }}
+          COLLECT_OUTCOME: ${{ steps.run_collect.outcome }}
+          PUSH_OUTCOME: ${{ steps.push_main.outcome }}
+        with:
+          script: |
+            const fs = require('fs');
+            const resultPath = process.env.RESULT_FILE;
+            let data = { ok: false, error: '未知错误：未生成结果文件。' };
+            if (fs.existsSync(resultPath)) {
+              data = JSON.parse(fs.readFileSync(resultPath, 'utf8'));
+            }
+            const issue_number = context.issue.number;
+            const { owner, repo } = context.repo;
+
+            if (process.env.COLLECT_OUTCOME === 'success' && process.env.PUSH_OUTCOME === 'success' && data.ok) {
+              const sha = process.env.COMMIT_SHA || 'main';
+              const encodedPath = data.rel_path.split('/').map(encodeURIComponent).join('/');
+              const fileUrl = `https://github.com/${owner}/${repo}/blob/main/${encodedPath}`;
+              const savedKb = (data.saved_bytes / 1024).toFixed(1);
+              let body = [
+                '### 自动归档完成（已直接提交至 `main` 分支）',
+                '',
+                `- **文章标题**：${data.title}`,
+                `- **博主 / 博客**：${data.author}（${data.blog_name}）`,
+                `- **归档分类**：\`${data.category}\``,
+                `- **归档文件**：[\`${data.rel_path}\`](${fileUrl})`,
+                `- **本地化图片**：${data.images_downloaded} / ${data.images_total} 张` + (data.saved_bytes > 0 ? `（WebP 压缩节省 ${savedKb} KB）` : ''),
+                `- **提交记录**：\`${sha}\``,
+              ].join('\n');
+
+              if (data.images_failed && data.images_failed.length > 0) {
+                body += '\n\n> **注意**：以下图片下载失败，正文中已保留原外链：\n';
+                for (const [imgUrl, err] of data.images_failed) {
+                  body += `> - ${imgUrl} (\`${err}\`)\n`;
+                }
+              }
+
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+              await github.rest.issues.addLabels({ owner, repo, issue_number, labels: ['archived'] });
+              await github.rest.issues.update({ owner, repo, issue_number, state: 'closed' });
+            } else {
+              const errMsg = data.error || '推送到 main 分支时发生错误，请查看 Actions 日志。';
+              const body = [
+                '### 自动归档失败',
+                '',
+                '```text',
+                errMsg,
+                '```',
+                '',
+                '> 若目标博客启用了强前端渲染或访问限制，建议在本地浏览器保存网页 HTML 后，使用 `python scripts/collect.py --local-html saved.html --source-url "<URL>"` 手动导入。',
+              ].join('\n');
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+              await github.rest.issues.addLabels({ owner, repo, issue_number, labels: ['collect-failed'] });
+              core.setFailed(errMsg);
+            }

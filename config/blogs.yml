@@ -1,0 +1,46 @@
+# 简体中文独立个人网络安全博客档案库
+# 作用：
+# 1. 抓取时自动按域名匹配博主昵称、博客名称、主页与许可协议
+# 2. 若某博主明确要求不收录，设置 allow_archive: false 即可自动拦截
+# 3. 持续积累高质量个人安全研究博客清单
+
+blogs:
+  - domain: goodlunatic.github.io
+    author: Lunatic
+    blog_name: "Lunatic BLOG"
+    blog_url: "https://goodlunatic.github.io/"
+    rss: "https://goodlunatic.github.io/index.xml"
+    framework: hugo-fixit
+    focus: ["CTF", "Misc", "安全研究"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: infernity.top
+    author: Infernity
+    blog_name: "Infernity's Blog"
+    blog_url: "https://infernity.top/"
+    rss: ""
+    framework: hexo-fluid
+    focus: ["Java安全", "代码审计", "Web安全", "Windows提权"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: wanth3f1ag.top
+    author: wanth3f1ag
+    blog_name: "root@wanth3f1ag"
+    blog_url: "https://wanth3f1ag.top/"
+    rss: ""
+    framework: hugo-papermod
+    focus: ["Java安全", "云原生安全", "Docker/K8s", "CTF"]
+    license: "版权归原作者所有"
+    allow_archive: true
+
+  - domain: lamentxu.top
+    author: LamentXU
+    blog_name: "LamentXU"
+    blog_url: "https://lamentxu.top/"
+    rss: "https://lamentxu.top/rss.xml"
+    framework: hexo-cactus
+    focus: ["PHP内核", "Python安全", "供应链安全", "CTF"]
+    license: "版权归原作者所有"
+    allow_archive: true

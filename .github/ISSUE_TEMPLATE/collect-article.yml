@@ -1,0 +1,71 @@
+name: 收录个人安全博客文章
+description: 提交简体中文独立个人网络安全博客文章链接，自动抓取为 Markdown + 本地 WebP 图片并直接提交到 main 分支
+title: "[Collect] "
+labels: ["collect"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交后将触发 GitHub Actions 自动抓取正文、压缩本地化图片、重建多维索引并**直接提交到 `main` 分支**。
+        > 注意：仅收录独立个人安全博客，大型综合安全论坛会被自动拦截；为防滥用，自动执行仅对仓库所有者生效。
+
+  - type: input
+    id: url
+    attributes:
+      label: 原文链接 (URL)
+      description: 请输入独立个人安全博客的文章直链（以 https:// 或 http:// 开头）
+      placeholder: https://infernity.top/2026/05/13/RuoYi4-8-2/
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 所属安全领域分类
+      description: 选择文章归属的一级分类目录；选 auto 将根据标题与标签自动推荐
+      options:
+        - "auto（根据内容自动推荐分类）"
+        - "01-web-security — Web 安全"
+        - "02-redteam-intranet — 红队与内网渗透"
+        - "03-binary-reverse — 二进制与逆向工程"
+        - "04-vuln-research — 漏洞挖掘与分析"
+        - "05-code-audit — 代码审计"
+        - "06-cloud-container — 云原生与基础设施"
+        - "07-blueteam-defense — 蓝队防守与应急响应"
+        - "08-mobile-iot — 移动与物联网安全"
+        - "09-ai-llm-security — AI 与大模型安全"
+        - "10-ctf-writeups — CTF 与靶场实战"
+        - "11-tools-engineering — 安全开发与工具"
+        - "99-uncategorized — 待整理 / 综合随笔"
+      default: 0
+    validations:
+      required: true
+
+  - type: input
+    id: tags
+    attributes:
+      label: 技术标签（选填）
+      description: 使用英文或中文逗号分隔，将与页面自动提取的标签合并去重
+      placeholder: Java安全, 反序列化, 代码审计
+
+  - type: input
+    id: author
+    attributes:
+      label: 博主昵称（选填）
+      description: 留空则优先匹配 config/blogs.yml，其次自动从网页元数据提取
+      placeholder: Infernity
+
+  - type: input
+    id: blog_name
+    attributes:
+      label: 博客名称（选填）
+      description: 留空则自动识别
+      placeholder: Infernity's Blog
+
+  - type: checkboxes
+    id: options
+    attributes:
+      label: 高级抓取选项（选填）
+      options:
+        - label: "如该原文链接已存在，强制重新抓取并覆盖 (--force)"
+        - label: "禁用 WebP 压缩，保留原始图片格式 (--no-compress)"

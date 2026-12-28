@@ -1,0 +1,239 @@
+"""Shared utilities for sec-blogs-zh scripts."""
+
+from __future__ import annotations
+
+import hashlib
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urlsplit, urlunsplit
+
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+CONFIG_DIR = REPO_ROOT / "config"
+ARTICLES_DIR = REPO_ROOT / "articles"
+INDEXES_DIR = REPO_ROOT / "indexes"
+
+TRACKING_QUERY_PREFIXES = ("utm_", "spm", "fbclid", "gclid", "mc_", "_ga")
+TRACKING_QUERY_EXACT = {"ref", "source", "from", "share", "nsukey", "isappinstalled"}
+WINDOWS_RESERVED_NAMES = {
+    "con", "prn", "aux", "nul",
+    *(f"com{i}" for i in range(1, 10)),
+    *(f"lpt{i}" for i in range(1, 10)),
+}
+
+
+@dataclass(frozen=True)
+class ArticleRecord:
+    """Loaded representation of an archived article bundle."""
+
+    article_dir: Path
+    index_path: Path
+    category_dir: str
+    meta: dict[str, Any]
+    body: str
+
+
+def load_yaml(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {}
+    with path.open("r", encoding="utf-8") as fh:
+        data = yaml.safe_load(fh)
+    return data if isinstance(data, dict) else {}
+
+
+def load_categories(config_dir: Path = CONFIG_DIR) -> list[dict[str, Any]]:
+    data = load_yaml(config_dir / "categories.yml")
+    return list(data.get("categories", []))
+
+
+def load_blogs(config_dir: Path = CONFIG_DIR) -> list[dict[str, Any]]:
+    data = load_yaml(config_dir / "blogs.yml")
+    return list(data.get("blogs", []))
+
+
+def load_blocklist(config_dir: Path = CONFIG_DIR) -> set[str]:
+    data = load_yaml(config_dir / "blocklist.yml")
+    domains = data.get("blocked_domains", [])
+    return {str(d).strip().lower().lstrip(".") for d in domains if str(d).strip()}
+
+
+def extract_domain(url: str) -> str:
+    parsed = urlsplit(url.strip())
+    host = (parsed.hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return host
+
+
+def is_blocked_domain(url: str, blocked_domains: set[str] | None = None) -> tuple[bool, str]:
+    """Return (is_blocked, matched_rule) if URL belongs to a major forum/aggregator."""
+    blocked = blocked_domains if blocked_domains is not None else load_blocklist()
+    parsed = urlsplit(url.strip())
+    host = (parsed.hostname or "").lower()
+    host_no_www = host[4:] if host.startswith("www.") else host
+    for rule in blocked:
+        rule_no_www = rule[4:] if rule.startswith("www.") else rule
+        if (
+            host == rule
+            or host_no_www == rule_no_www
+            or host.endswith("." + rule)
+            or host_no_www.endswith("." + rule_no_www)
+        ):
+            return True, rule
+    return False, ""
+
+
+def find_blog_profile(url: str, blogs: list[dict[str, Any]] | None = None) -> dict[str, Any] | None:
+    """Look up known independent personal blog metadata by domain."""
+    profiles = blogs if blogs is not None else load_blogs()
+    host = extract_domain(url)
+    for item in profiles:
+        domain = str(item.get("domain", "")).strip().lower()
+        if domain.startswith("www."):
+            domain = domain[4:]
+        if domain and (host == domain or host.endswith("." + domain)):
+            return item
+    return None
+
+
+def normalize_url(url: str) -> str:
+    """Canonicalize article URL for reliable deduplication."""
+    raw = url.strip()
+    parsed = urlsplit(raw)
+    scheme = (parsed.scheme or "https").lower()
+    netloc = parsed.netloc.lower()
+    if netloc.endswith(":80") and scheme == "http":
+        netloc = netloc[:-3]
+    elif netloc.endswith(":443") and scheme == "https":
+        netloc = netloc[:-4]
+
+    # Normalize percent-encoding and duplicate slashes in path
+    path = re.sub(r"/{2,}", "/", parsed.path or "/")
+    if path != "/" and path.endswith("/"):
+        path = path[:-1]
+    path = quote(unquote(path), safe="/:@!$&'()*+,;=-._~")
+
+    # Filter out tracking query parameters while keeping meaningful ones (e.g. ?p=123)
+    filtered_q = []
+    for k, v in parse_qsl(parsed.query, keep_blank_values=False):
+        kl = k.lower()
+        if kl in TRACKING_QUERY_EXACT or kl.startswith(TRACKING_QUERY_PREFIXES):
+            continue
+        filtered_q.append((k, v))
+    filtered_q.sort()
+    query = urlencode(filtered_q)
+
+    return urlunsplit((scheme, netloc, path, query, ""))
+
+
+def sanitize_slug(text: str, max_len: int = 48, fallback: str = "article") -> str:
+    """Generate a readable, cross-platform safe directory/file slug."""
+    cleaned = unquote(text or "").strip()
+    # Remove emojis / non-printable / Windows-invalid characters
+    cleaned = re.sub(r'[<>:"/\\|?*\x00-\x1f\r\n\t]+', " ", cleaned)
+    # Keep CJK, word chars, digits, hyphens; turn other punctuation into hyphens
+    cleaned = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9_-]+", "-", cleaned)
+    cleaned = re.sub(r"-{2,}", "-", cleaned).strip("-_ .")
+    if not cleaned:
+        cleaned = fallback
+    if len(cleaned) > max_len:
+        cleaned = cleaned[:max_len].rstrip("-_ .")
+    if cleaned.lower() in WINDOWS_RESERVED_NAMES:
+        cleaned = f"{cleaned}-post"
+    return cleaned or fallback
+
+
+def sha256_text(text: str) -> str:
+    return "sha256:" + hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def parse_frontmatter(markdown_text: str) -> tuple[dict[str, Any], str]:
+    """Split a Markdown document into (frontmatter_dict, body_text)."""
+    normalized = markdown_text.replace("\r\n", "\n")
+    if not normalized.startswith("---\n"):
+        return {}, normalized
+    end_match = re.search(r"\n---\s*(?:\n|$)", normalized[4:])
+    if not end_match:
+        return {}, normalized
+    fm_raw = normalized[4 : 4 + end_match.start()]
+    body_start = 4 + end_match.end()
+    body = normalized[body_start:].lstrip("\n")
+    loaded = yaml.safe_load(fm_raw)
+    meta = loaded if isinstance(loaded, dict) else {}
+    return meta, body
+
+
+def dump_frontmatter(meta: dict[str, Any], body: str) -> str:
+    """Serialize frontmatter dict and Markdown body into canonical UTF-8 text."""
+    fm = yaml.safe_dump(
+        meta,
+        allow_unicode=True,
+        sort_keys=False,
+        default_flow_style=False,
+        width=120,
+    ).strip()
+    clean_body = body.replace("\r\n", "\n").strip()
+    return f"---\n{fm}\n---\n\n{clean_body}\n"
+
+
+def encode_md_path(path: Path, relative_to: Path) -> str:
+    """Convert a filesystem path into a GitHub-safe URL-encoded relative Markdown link."""
+    rel = path.relative_to(relative_to).as_posix()
+    return quote(rel, safe="/-_.~")
+
+
+def guess_category(
+    title: str,
+    tags: list[str],
+    summary: str,
+    categories: list[dict[str, Any]] | None = None,
+) -> str:
+    """Heuristically match an article to a category based on configured keywords."""
+    cats = categories if categories is not None else load_categories()
+    haystack = " ".join([title or "", " ".join(tags or []), summary or ""]).lower()
+    best_id = "99-uncategorized"
+    best_score = 0
+    for cat in cats:
+        cat_id = str(cat.get("id", ""))
+        if not cat_id or cat_id == "99-uncategorized":
+            continue
+        score = 0
+        for kw in cat.get("keywords", []):
+            kw_low = str(kw).lower().strip()
+            if not kw_low:
+                continue
+            if kw_low in (title or "").lower():
+                score += 3
+            elif any(kw_low in t.lower() for t in (tags or [])):
+                score += 2
+            elif kw_low in haystack:
+                score += 1
+        if score > best_score:
+            best_score = score
+            best_id = cat_id
+    return best_id
+
+
+def iter_articles(articles_dir: Path = ARTICLES_DIR) -> list[ArticleRecord]:
+    """Scan all archived Page Bundles under articles/<category>/<slug>/index.md."""
+    records: list[ArticleRecord] = []
+    if not articles_dir.exists():
+        return records
+    for index_path in sorted(articles_dir.glob("*/*/index.md")):
+        article_dir = index_path.parent
+        category_dir = article_dir.parent.name
+        text = index_path.read_text(encoding="utf-8")
+        meta, body = parse_frontmatter(text)
+        records.append(
+            ArticleRecord(
+                article_dir=article_dir,
+                index_path=index_path,
+                category_dir=category_dir,
+                meta=meta,
+                body=body,
+            )
+        )
+    return records

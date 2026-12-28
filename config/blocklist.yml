@@ -1,0 +1,38 @@
+# 非个人独立博客拦截名单（大型综合安全论坛、内容聚合社区、通用门户）
+# 默认情况下 scripts/collect.py 会拒绝抓取以下域名（或子域名），
+# 如确有特殊原因需收录，可在命令行显式传入 --allow-blocked。
+
+blocked_domains:
+  # 大型安全论坛与安全媒体平台
+  - xz.aliyun.com
+  - bbs.kanxue.com
+  - kanxue.com
+  - freebuf.com
+  - forum.butian.net
+  - tttang.com
+  - anquanke.com
+  - sec-in.com
+  - secpulse.com
+  - 4hou.com
+  - t00ls.com
+  - t00ls.cc
+  - seebug.org
+  - paper.seebug.org
+  - xuanwu.qq.com
+  - forum.ywhack.com
+  - cnsec.org
+  - freebuf.org
+
+  # 通用大型技术社区 / 公众号 / 知识库聚合站
+  - blog.csdn.net
+  - csdn.net
+  - zhuanlan.zhihu.com
+  - zhihu.com
+  - juejin.cn
+  - jianshu.com
+  - mp.weixin.qq.com
+  - cloud.tencent.com
+  - developer.aliyun.com
+  - segmentfault.com
+  - oschina.net
+  - 51cto.com

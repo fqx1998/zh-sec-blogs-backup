@@ -1,0 +1,217 @@
+# 安全领域一级分类配置
+# 每个分类对应 articles/<id>/ 物理目录
+# keywords 用于当命令行/Issue 未显式指定分类时的自动启发式分类推荐
+
+categories:
+  - id: 01-web-security
+    name: Web 安全
+    description: 漏洞原理、Java/PHP/Python/Node 安全、反序列化、WAF 绕过、内存马
+    keywords:
+      - web
+      - xss
+      - sqli
+      - sql注入
+      - ssrf
+      - csrf
+      - xxe
+      - ssti
+      - 反序列化
+      - jackson
+      - fastjson
+      - shiro
+      - struts
+      - spring
+      - jndi
+      - jdbc
+      - 内存马
+      - waf
+      - owasp
+      - php安全
+      - java安全
+      - rce
+
+  - id: 02-redteam-intranet
+    name: 红队与内网渗透
+    description: AD 域渗透、横向移动、权限维持、免杀 Bypass AV/EDR、C2 与代理隧道
+    keywords:
+      - 内网
+      - 红队
+      - redteam
+      - 域渗透
+      - active directory
+      - kerberos
+      - ntlm
+      - 免杀
+      - bypass
+      - edr
+      - shellcode
+      - loader
+      - cobalt strike
+      - c2
+      - 横向移动
+      - 权限维持
+      - access token
+      - 提权
+      - 隧道
+      - 代理
+
+  - id: 03-binary-reverse
+    name: 二进制与逆向工程
+    description: Pwn、Windows/Linux 逆向、恶意样本分析、内核安全与提权
+    keywords:
+      - pwn
+      - 逆向
+      - reverse
+      - 二进制
+      - ida
+      - ghidra
+      - gdb
+      - 堆利用
+      - rop
+      - 恶意代码
+      - malware
+      - 木马
+      - 病毒分析
+      - 内核
+      - kernel
+      - driver
+      - 驱动
+      - 汇编
+      - pe结构
+      - elf
+
+  - id: 04-vuln-research
+    name: 漏洞挖掘与分析
+    description: CVE 复现、0day/Nday 分析、Fuzzing、中间件/组件/浏览器漏洞
+    keywords:
+      - cve-
+      - 0day
+      - 1day
+      - nday
+      - 漏洞分析
+      - 漏洞复现
+      - 漏洞挖掘
+      - fuzz
+      - fuzzing
+      - afl
+      - v8
+      - 浏览器漏洞
+      - 溢出
+
+  - id: 05-code-audit
+    name: 代码审计
+    description: Java/PHP/Go/C++/Rust/JS 代码审计方法论与实战案例
+    keywords:
+      - 代码审计
+      - audit
+      - ruoyi
+      - 若依
+      - cms
+      - codeql
+      - 静态分析
+      - 污点分析
+      - php-src
+      - 源码分析
+
+  - id: 06-cloud-container
+    name: 云原生与基础设施
+    description: Kubernetes/Docker 逃逸、云 IAM/AK 利用、虚拟化与供应链安全
+    keywords:
+      - docker
+      - kubernetes
+      - k8s
+      - 容器
+      - 逃逸
+      - 云安全
+      - cloud
+      - aws
+      - 阿里云
+      - 腾讯云
+      - iam
+      - 供应链
+      - pypi
+      - npm
+      - cicd
+      - github actions
+
+  - id: 07-blueteam-defense
+    name: 蓝队防守与应急响应
+    description: 溯源取证、威胁狩猎、检测规则、HIDS/WAF 与应急实战
+    keywords:
+      - 蓝队
+      - 应急响应
+      - 溯源
+      - 取证
+      - 威胁狩猎
+      - yara
+      - sigma
+      - hids
+      - siem
+      - 日志分析
+      - 防守
+      - 入侵排查
+
+  - id: 08-mobile-iot
+    name: 移动与物联网安全
+    description: Android/iOS App 逆向与安全、固件提取分析、车联网/工控安全
+    keywords:
+      - android
+      - ios
+      - apk
+      - frida
+      - xposed
+      - 固件
+      - firmware
+      - iot
+      - 物联网
+      - 路由器
+      - 嵌入式
+      - 车联网
+      - 工控
+
+  - id: 09-ai-llm-security
+    name: AI 与大模型安全
+    description: Prompt 注入、Agent 安全、MCP/工具链安全、AI 辅助漏洞研究
+    keywords:
+      - llm
+      - ai安全
+      - 大模型
+      - prompt
+      - agent
+      - mcp
+      - jailbreak
+      - 越狱
+      - rag
+
+  - id: 10-ctf-writeups
+    name: CTF 与靶场实战
+    description: 高质量个人 Writeup、靶机复盘与解题思路沉淀
+    keywords:
+      - ctf
+      - writeup
+      - wp
+      - ctfshow
+      - htb
+      - hackthebox
+      - oscp
+      - 靶场
+      - misc
+      - crypto
+
+  - id: 11-tools-engineering
+    name: 安全开发与工具
+    description: 自研安全工具设计、扫描器/代理原理、自动化攻防工程
+    keywords:
+      - 工具开发
+      - 扫描器
+      - 插件开发
+      - burp
+      - yakit
+      - nuclei
+      - 自动化
+      - 开发日志
+
+  - id: 99-uncategorized
+    name: 待整理 / 综合随笔
+    description: 尚未归类的文章与安全行业思考随笔
+    keywords: []
