@@ -9,10 +9,10 @@
 ## 收录概览
 
 <!-- STATS:START -->
-- **已归档文章**：4 篇
-- **已收录独立博主**：4 位
-- **覆盖技术标签**：8 个
-- **索引更新时间**：2026-12-28
+- **已归档文章**：155 篇
+- **已收录独立博主**：17 位
+- **覆盖技术标签**：54 个
+- **索引更新时间**：2026-12-29
 <!-- STATS:END -->
 
 ### 多维快捷索引
@@ -31,7 +31,7 @@
 <!-- CATEGORIES:START -->
 | 分类目录 | 安全领域 | 收录篇数 | 覆盖范围 |
 | :--- | :--- | :---: | :--- |
-| [`01-web-security`](articles/01-web-security/) | Web 安全 | 0 | 漏洞原理、Java/PHP/Python/Node 安全、反序列化、WAF 绕过、内存马 |
+| [`01-web-security`](articles/01-web-security/) | Web 安全 | 151 | 漏洞原理、Java/PHP/Python/Node 安全、反序列化、WAF 绕过、内存马 |
 | [`02-redteam-intranet`](articles/02-redteam-intranet/) | 红队与内网渗透 | 0 | AD 域渗透、横向移动、权限维持、免杀 Bypass AV/EDR、C2 与代理隧道 |
 | [`03-binary-reverse`](articles/03-binary-reverse/) | 二进制与逆向工程 | 0 | Pwn、Windows/Linux 逆向、恶意样本分析、内核安全与提权 |
 | [`04-vuln-research`](articles/04-vuln-research/) | 漏洞挖掘与分析 | 0 | CVE 复现、0day/Nday 分析、Fuzzing、中间件/组件/浏览器漏洞 |
@@ -52,10 +52,26 @@
 <!-- RECENT:START -->
 | 发布日期 | 文章标题 | 博主 | 分类 | 原文 |
 | :---: | :--- | :--- | :--- | :---: |
-| 2026-11-02 | [LLM for Security](articles/09-ai-llm-security/2026-11-02_Lunatic_LLM-for-Security/index.md) | Lunatic | `09-ai-llm-security` | [原链](https://goodlunatic.github.io/posts/d886df1) |
-| 2026-05-29 | [secpipw: 轻量，免费，强大，无摩擦的 PyPI 供应链投毒防护利器](articles/06-cloud-container/2026-05-29_LamentXU_secpipw-%E8%BD%BB%E9%87%8F-%E5%85%8D%E8%B4%B9-%E5%BC%BA%E5%A4%A7-%E6%97%A0%E6%91%A9%E6%93%A6%E7%9A%84-PyPI-%E4%BE%9B%E5%BA%94%E9%93%BE%E6%8A%95%E6%AF%92%E9%98%B2%E6%8A%A4%E5%88%A9%E5%99%A8/index.md) | LamentXU | `06-cloud-container` | [原链](https://lamentxu.top/posts/2026-05-29-secpipw-pypi) |
-| 2026-05-28 | [Docker逃逸学习](articles/06-cloud-container/2026-05-28_wanth3f1ag_Docker%E9%80%83%E9%80%B8%E5%AD%A6%E4%B9%A0/index.md) | wanth3f1ag | `06-cloud-container` | [原链](https://wanth3f1ag.top/posts/Docker%E9%80%83%E9%80%B8%E5%AD%A6%E4%B9%A0) |
-| 2026-05-13 | [RuoYi<=4.8.2后台代码执行](articles/05-code-audit/2026-05-13_Infernity_RuoYi-4-8-2%E5%90%8E%E5%8F%B0%E4%BB%A3%E7%A0%81%E6%89%A7%E8%A1%8C/index.md) | Infernity | `05-code-audit` | [原链](https://infernity.top/2026/05/13/RuoYi4-8-2) |
+| 2025-12-05 | [Java反序列化之Jackson反序列化](articles/01-web-security/2025-12-05_wanth3f1ag_Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BJackson%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BJackson%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96) |
+| 2025-12-02 | [Java反序列化之Jackson原生反序列化](articles/01-web-security/2025-12-02_wanth3f1ag_Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BJackson%E5%8E%9F%E7%94%9F%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BJackson%E5%8E%9F%E7%94%9F%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96) |
+| 2025-12-02 | [Java之Spring基础](articles/01-web-security/2025-12-02_wanth3f1ag_Java%E4%B9%8BSpring%E5%9F%BA%E7%A1%80/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E4%B9%8BSpring%E5%9F%BA%E7%A1%80) |
+| 2025-12-01 | [一次遗憾的java反序列化挖掘](articles/01-web-security/2025-12-01_N1ght_%E4%B8%80%E6%AC%A1%E9%81%97%E6%86%BE%E7%9A%84java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%8C%96%E6%8E%98/index.md) | N1ght | `01-web-security` | [原链](https://www.n1ght.cn/2025/12/01/%E4%B8%80%E6%AC%A1%E9%81%97%E6%86%BE%E7%9A%84java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%8C%96%E6%8E%98) |
+| 2025-11-23 | [Java反序列化之Hessian反序列化](articles/01-web-security/2025-11-23_wanth3f1ag_Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BHessian%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BHessian%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96) |
+| 2025-11-20 | [Java反序列化之Resin反序列化](articles/01-web-security/2025-11-20_wanth3f1ag_Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BResin%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BResin%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96) |
+| 2025-11-18 | [Java反序列化之ROME原生链](articles/01-web-security/2025-11-18_wanth3f1ag_Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BROME%E5%8E%9F%E7%94%9F%E9%93%BE/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BROME%E5%8E%9F%E7%94%9F%E9%93%BE) |
+| 2025-11-18 | [Java反序列化之Fastjson<=1.2.24反序列化](articles/01-web-security/2025-11-18_wanth3f1ag_Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BFastjson-1-2-24%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E4%B9%8BFastjson1.2.24%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96) |
+| 2025-11-10 | [春秋云镜Delegation](articles/01-web-security/2025-11-10_wanth3f1ag_%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CDelegation/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CDelegation) |
+| 2025-11-09 | [春秋云镜Certify](articles/01-web-security/2025-11-09_wanth3f1ag_%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CCertify/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CCertify) |
+| 2025-11-07 | [春秋云镜Time](articles/01-web-security/2025-11-07_wanth3f1ag_%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CTime/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CTime) |
+| 2025-11-06 | [春秋云镜BruteRoad](articles/01-web-security/2025-11-06_wanth3f1ag_%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CBruteRoad/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CBruteRoad) |
+| 2025-11-04 | [春秋云镜Initial](articles/01-web-security/2025-11-04_wanth3f1ag_%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CInitial/index.md) | wanth3f1ag | `01-web-security` | [原链](https://wanth3f1ag.top/posts/%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CInitial) |
+| 2025-11-03 | [终端便捷ssh（免密）连接 \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_%E7%BB%88%E7%AB%AF%E4%BE%BF%E6%8D%B7ssh-%E5%85%8D%E5%AF%86-%E8%BF%9E%E6%8E%A5-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2023/07/%E5%85%8D%E5%AF%86ssh%E7%99%BB%E5%BD%95) |
+| 2025-11-03 | [xxe \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_xxe-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2022/12/XXE) |
+| 2025-11-03 | [xss-lab \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_xss-lab-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2022/03/xsslab) |
+| 2025-11-03 | [upload-labs \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_upload-labs-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2022/03/upload-labs) |
+| 2025-11-03 | [sqli-lab \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_sqli-lab-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2022/02/sqli-lab) |
+| 2025-11-03 | [git命令 \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_git%E5%91%BD%E4%BB%A4-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2022/02/git) |
+| 2025-11-03 | [SSTI模板注入 \| s1rius' space](articles/01-web-security/2025-11-03_s1rius_SSTI%E6%A8%A1%E6%9D%BF%E6%B3%A8%E5%85%A5-s1rius-space/index.md) | s1rius | `01-web-security` | [原链](https://blog.s1rius.space/2022/10/SSTI%E6%A8%A1%E6%9D%BF%E6%B3%A8%E5%85%A5) |
 <!-- RECENT:END -->
 
 ---
