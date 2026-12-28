@@ -207,6 +207,103 @@ class TestDiscoverArticles(unittest.TestCase):
         self.assertTrue(res.reprint_prohibited)
         self.assertTrue(bool(res.reprint_reason))
 
+    def test_excludes_collections_taxonomy_pages(self) -> None:
+        base = "https://fixit.example.top"
+        routes = {
+            f"{base}/": httpx.Response(200, text="<html><body><p>FixIt Blog</p></body></html>"),
+            f"{base}/sitemap.xml": httpx.Response(
+                200,
+                text=f"""<?xml version="1.0" encoding="UTF-8"?>
+                <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                  <url><loc>{base}/posts/real-article/</loc></url>
+                  <url><loc>{base}/collections/</loc></url>
+                  <url><loc>{base}/collections/ctf-misc/</loc></url>
+                  <url><loc>{base}/collections/ctf-misc/page/2/</loc></url>
+                </urlset>""",
+                headers={"content-type": "application/xml"},
+            ),
+            f"{base}/posts/": httpx.Response(
+                200,
+                text="""<html><body>
+                <article><a href="/posts/real-article/">Real Article</a></article>
+                <a href="/collections/">Collections</a>
+                <a href="/collections/web-sec/">Web Sec Collection</a>
+                </body></html>""",
+            ),
+        }
+        with _mock_client(routes) as client:
+            res = discover_blog_articles(f"{base}/", client=client, delay=0.0)
+
+        self.assertEqual(res.article_urls, [f"{base}/posts/real-article"])
+
+    def test_excludes_hugo_section_listing_pages_without_breaking_slug_articles(self) -> None:
+        # Case A: Blog with /posts/... articles and a Hugo section listing page (/javasec) in sitemap.xml
+        base_a = "https://papermod.example.top"
+        section_list_html = """<!DOCTYPE html>
+<html><body class="list">
+  <main class="main">
+    <header class="page-header"><h1>JavaSec</h1></header>
+    <article class="post-entry">
+      <header class="entry-header"><h2>Java反序列化基础</h2></header>
+      <a class="entry-link" href="/posts/java-1/"></a>
+    </article>
+    <article class="post-entry">
+      <header class="entry-header"><h2>JNDI注入总结</h2></header>
+      <a class="entry-link" href="/posts/java-2/"></a>
+    </article>
+  </main>
+</body></html>"""
+        post_single_html = """<!DOCTYPE html>
+<html><body class="">
+  <main class="main">
+    <article class="post-single">
+      <header class="post-header"><h1 class="post-title">Docker 逃逸分析</h1></header>
+      <div class="post-content"><p>这是一篇完整的安全研究文章正文，包含漏洞原理分析与复现验证步骤。</p></div>
+    </article>
+  </main>
+</body></html>"""
+        routes_a = {
+            f"{base_a}/": httpx.Response(200, text="<html><body class='list'><p>PaperMod</p></body></html>"),
+            f"{base_a}/sitemap.xml": httpx.Response(
+                200,
+                text=f"""<?xml version="1.0" encoding="UTF-8"?>
+                <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                  <url><loc>{base_a}/posts/docker-escape/</loc></url>
+                  <url><loc>{base_a}/javasec/</loc></url>
+                </urlset>""",
+                headers={"content-type": "application/xml"},
+            ),
+            f"{base_a}/posts/docker-escape/": httpx.Response(200, text=post_single_html),
+            f"{base_a}/javasec/": httpx.Response(200, text=section_list_html),
+        }
+        with _mock_client(routes_a) as client:
+            res_a = discover_blog_articles(f"{base_a}/", client=client, delay=0.0)
+
+        self.assertEqual(res_a.article_urls, [f"{base_a}/posts/docker-escape"])
+        self.assertNotIn(f"{base_a}/javasec", res_a.article_urls)
+
+        # Case B: Blog using root-level /:slug/ articles (no /posts/ prefix) alongside a <body class="list"> section page
+        base_b = "https://slugblog.example.top"
+        routes_b = {
+            f"{base_b}/": httpx.Response(200, text="<html><body class='list'><p>SlugBlog</p></body></html>"),
+            f"{base_b}/sitemap.xml": httpx.Response(
+                200,
+                text=f"""<?xml version="1.0" encoding="UTF-8"?>
+                <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                  <url><loc>{base_b}/cve-2026-1234/</loc></url>
+                  <url><loc>{base_b}/javasec/</loc></url>
+                </urlset>""",
+                headers={"content-type": "application/xml"},
+            ),
+            f"{base_b}/cve-2026-1234/": httpx.Response(200, text=post_single_html),
+            f"{base_b}/javasec/": httpx.Response(200, text=section_list_html),
+        }
+        with _mock_client(routes_b) as client:
+            res_b = discover_blog_articles(f"{base_b}/", client=client, delay=0.0)
+
+        self.assertEqual(res_b.article_urls, [f"{base_b}/cve-2026-1234"])
+        self.assertNotIn(f"{base_b}/javasec", res_b.article_urls)
+
 
 class TestDiscoverFriendLinksAndEvaluate(unittest.TestCase):
     def test_discover_friend_links_filtering(self) -> None:

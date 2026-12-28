@@ -84,7 +84,10 @@ _EXCLUDED_PATH_PATTERNS = [
     re.compile(r"^/page/\d+/?$", re.IGNORECASE),
     re.compile(r"^/(?:posts|post|blog)/?$", re.IGNORECASE),
     re.compile(r"^/(?:posts|post|blog)/page/\d+/?$", re.IGNORECASE),
-    re.compile(r"^/(?:tags?|categories|category|about|friends?|links?|search|feed|rss)(?:/.*)?$", re.IGNORECASE),
+    re.compile(
+        r"^/(?:tags?|categories|category|collections?|series?|about|friends?|links?|search|feed|rss)(?:/.*)?$",
+        re.IGNORECASE,
+    ),
     re.compile(r"^/(?:robots\.txt|sitemap[^/]*\.xml)$", re.IGNORECASE),
 ]
 
@@ -494,6 +497,51 @@ def _extract_archive_and_pagination_links(
     return article_links, page_links
 
 
+def _is_listing_page_html(html_text: str) -> bool:
+    """Return True if HTML is a Hugo/Hexo section or taxonomy listing page rather than a single post."""
+    soup = BeautifulSoup(html_text, "lxml")
+    has_single_body = bool(
+        soup.select_one(
+            "article.post-single, .post-single, .post-content, .post-body, "
+            ".article-entry, .entry-content, [itemprop='articleBody'], #article-container"
+        )
+    )
+    if has_single_body:
+        return False
+
+    body = soup.body
+    body_classes = {str(c).lower() for c in (body.get("class") or [])} if body else set()
+    if "list" in body_classes:
+        return True
+
+    listing_cards = soup.select(
+        "article.post-entry, .post-entry, .archive-item, .post-card, .post-list .post-item, article.archive-article"
+    )
+    return len(listing_cards) >= 2
+
+
+def _rel_path_for_url(url: str, blog_subpath: str) -> str:
+    raw_path = re.sub(r"/{2,}", "/", urlsplit(url).path or "/")
+    if blog_subpath and raw_path.startswith(blog_subpath):
+        tail = raw_path[len(blog_subpath):]
+        return tail if tail.startswith("/") else "/" + tail
+    return raw_path
+
+
+def _is_ambiguous_single_segment(url: str, blog_subpath: str) -> bool:
+    parsed = urlsplit(url)
+    if parsed.query:
+        return False
+    rel_path = _rel_path_for_url(url, blog_subpath).strip("/")
+    if not rel_path or "/" in rel_path:
+        return False
+    if rel_path.lower().endswith((".html", ".htm", ".shtml", ".php", ".md")):
+        return False
+    if _POST_PATH_HEURISTIC_RE.search(parsed.path or ""):
+        return False
+    return True
+
+
 def discover_blog_articles(
     blog_url: str,
     *,
@@ -510,6 +558,7 @@ def discover_blog_articles(
 
     result = DiscoveryResult(blog_url=blog_url, domain=domain)
     seen_articles: set[str] = set()
+    raw_url_by_norm: dict[str, str] = {}
     preferred_netloc = urlsplit(blog_url).netloc.lower()
 
     def _same_site_key(norm_url: str) -> str:
@@ -532,6 +581,7 @@ def discover_blog_articles(
                 p = urlsplit(norm)
                 if preferred_netloc and p.netloc != preferred_netloc:
                     norm = urlunsplit((p.scheme, preferred_netloc, p.path, p.query, ""))
+                raw_url_by_norm[norm] = cand
                 result.article_urls.append(norm)
 
     if profile and profile.get("allow_archive") is False:
@@ -717,6 +767,46 @@ def discover_blog_articles(
             except Exception as exc:
                 if norm_arch != normalize_url(blog_url):
                     result.unreachable.append((arch_url, str(exc)))
+
+        # Stage e: Exclude section/list pages masquerading as single-segment URLs in sitemaps
+        if result.article_urls:
+            all_rel_paths = [_rel_path_for_url(u, blog_subpath).rstrip("/") for u in result.article_urls]
+            section_prefixes: set[str] = set()
+            for u in result.article_urls:
+                if _is_ambiguous_single_segment(u, blog_subpath):
+                    rp = _rel_path_for_url(u, blog_subpath).rstrip("/")
+                    if rp and any(other.startswith(rp + "/") for other in all_rel_paths):
+                        section_prefixes.add(u)
+            if section_prefixes:
+                result.article_urls = [u for u in result.article_urls if u not in section_prefixes]
+
+            ambiguous = [u for u in result.article_urls if _is_ambiguous_single_segment(u, blog_subpath)]
+            has_post_prefixed = any(
+                _POST_PATH_HEURISTIC_RE.search(urlsplit(u).path or "") for u in result.article_urls
+            )
+            if ambiguous and ((has_post_prefixed and len(ambiguous) <= 25) or len(ambiguous) <= 10):
+                listing_urls: set[str] = set()
+                for amb_url in ambiguous:
+                    fetch_target = raw_url_by_norm.get(amb_url, amb_url)
+                    norm_amb = normalize_url(fetch_target)
+                    try:
+                        if norm_amb in cached_html:
+                            amb_html, _ = cached_html[norm_amb]
+                        else:
+                            amb_resp = _rate_limited_get(
+                                http,
+                                fetch_target,
+                                delay=delay,
+                                last_request_ts=last_request_ts,
+                                max_retries=0,
+                            )
+                            amb_html = amb_resp.text
+                        if _is_listing_page_html(amb_html):
+                            listing_urls.add(amb_url)
+                    except Exception:
+                        continue
+                if listing_urls:
+                    result.article_urls = [u for u in result.article_urls if u not in listing_urls]
 
     finally:
         if owns_client:
