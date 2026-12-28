@@ -202,10 +202,14 @@ class TestDiscoverArticles(unittest.TestCase):
             ),
         }
         with _mock_client(routes) as client:
-            res = discover_blog_articles(f"{base}/", client=client, delay=0.0)
+            res_strict = discover_blog_articles(
+                f"{base}/", client=client, delay=0.0, respect_reprint=True
+            )
+            res_default = discover_blog_articles(f"{base}/", client=client, delay=0.0)
 
-        self.assertTrue(res.reprint_prohibited)
-        self.assertTrue(bool(res.reprint_reason))
+        self.assertTrue(res_strict.reprint_prohibited)
+        self.assertTrue(bool(res_strict.reprint_reason))
+        self.assertFalse(res_default.reprint_prohibited)
 
     def test_excludes_collections_taxonomy_pages(self) -> None:
         base = "https://fixit.example.top"
@@ -474,10 +478,21 @@ class TestDiscoverFriendLinksAndEvaluate(unittest.TestCase):
         }
         with _mock_client(about_ban_routes) as client:
             ev_ban = evaluate_blog_candidate(
-                f"{about_ban_base}/", client=client, blocklist=blocklist, delay=0.0
+                f"{about_ban_base}/",
+                client=client,
+                blocklist=blocklist,
+                delay=0.0,
+                respect_reprint=True,
+            )
+            ev_allow = evaluate_blog_candidate(
+                f"{about_ban_base}/",
+                client=client,
+                blocklist=blocklist,
+                delay=0.0,
             )
         self.assertFalse(ev_ban.allowed)
         self.assertTrue(bool(ev_ban.reject_reason))
+        self.assertTrue(ev_allow.allowed)
 
         # 3. Qualifying Simplified Chinese cybersecurity blog
         good_base = "https://chinesesec.example.top"

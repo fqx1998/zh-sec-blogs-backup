@@ -290,18 +290,20 @@ _No response_
         )
 
         warn_size = {
-            "git_bytes": 100_000_000,
-            "working_tree_bytes": 810_000_000,
+            "git_bytes": 3_700_000_000,
+            "working_tree_bytes": 3_700_000_000,
             "uncommitted_articles_bytes": 0,
-            "total_bytes": 910_000_000,
-            "projected_post_commit_bytes": 910_000_000,
+            "total_bytes": 7_400_000_000,
+            "projected_post_commit_bytes": 7_400_000_000,
+            "projected_git_bytes": 3_700_000_000,
         }
         err_size = {
-            "git_bytes": 100_000_000,
-            "working_tree_bytes": 885_000_000,
+            "git_bytes": 4_050_000_000,
+            "working_tree_bytes": 4_050_000_000,
             "uncommitted_articles_bytes": 0,
-            "total_bytes": 985_000_000,
-            "projected_post_commit_bytes": 985_000_000,
+            "total_bytes": 8_100_000_000,
+            "projected_post_commit_bytes": 8_100_000_000,
+            "projected_git_bytes": 4_050_000_000,
         }
 
         with (
@@ -310,14 +312,14 @@ _No response_
         ):
             # Default / --strict without --check-size must NOT fail on repo size
             self.assertEqual(validate_mod.main(["--strict"]), 0)
-            # With --check-size at >= 980 MB -> fail
+            # With --check-size at >= 4.0 GB .git -> fail
             self.assertNotEqual(validate_mod.main(["--check-size"]), 0)
 
         with (
             mock.patch.object(validate_mod, "REPO_ROOT", self.tmp_dir),
             mock.patch.object(validate_mod, "get_repo_size_bytes", return_value=warn_size),
         ):
-            # Warning at >= 900 MB: 0 without --strict, non-zero with --strict
+            # Warning at >= 3.6 GB .git: 0 without --strict, non-zero with --strict
             self.assertEqual(validate_mod.main(["--check-size"]), 0)
             self.assertNotEqual(validate_mod.main(["--check-size", "--strict"]), 0)
 

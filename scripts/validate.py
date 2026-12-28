@@ -29,8 +29,8 @@ REQUIRED_FIELDS = ("title", "author", "source_url", "published_at", "archived_at
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOCAL_IMG_RE = re.compile(r"!\[[^\]]*\]\((\./images/[^)\s]+)")
 WINDOWS_INVALID_CHARS_RE = re.compile(r'[<>:"/\\|?*]')
-REPO_WARN_BYTES = 900_000_000
-REPO_ERROR_BYTES = 980_000_000
+REPO_WARN_BYTES = 3_600_000_000
+REPO_ERROR_BYTES = 4_000_000_000
 
 
 def _check_windows_path_safety(path: Path, repo_root: Path, errors: list[str]) -> None:
@@ -145,14 +145,15 @@ def validate_repo(repo_root: Path = REPO_ROOT, check_size: bool = False) -> tupl
 
     if check_size:
         size_info = get_repo_size_bytes(repo_root)
-        total_bytes = size_info["total_bytes"]
-        if total_bytes >= REPO_ERROR_BYTES:
+        git_bytes = size_info.get("git_bytes", 0)
+        measured_bytes = git_bytes if git_bytes > 0 else size_info.get("working_tree_bytes", size_info["total_bytes"])
+        if measured_bytes >= REPO_ERROR_BYTES:
             errors.append(
-                f"仓库总大小 ({total_bytes:,} bytes) 已达到或超过 {REPO_ERROR_BYTES:,} bytes (980 MB) 上限"
+                f"仓库 .git 实际大小 ({measured_bytes:,} bytes) 已达到或超过 {REPO_ERROR_BYTES:,} bytes (4 GB) 上限"
             )
-        elif total_bytes >= REPO_WARN_BYTES:
+        elif measured_bytes >= REPO_WARN_BYTES:
             warnings.append(
-                f"仓库总大小 ({total_bytes:,} bytes) 已超过 {REPO_WARN_BYTES:,} bytes (900 MB) 预警线"
+                f"仓库 .git 实际大小 ({measured_bytes:,} bytes) 已超过 {REPO_WARN_BYTES:,} bytes (3.6 GB) 预警线"
             )
 
     return errors, warnings

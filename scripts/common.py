@@ -366,13 +366,57 @@ def get_repo_size_bytes(repo_root: Path = REPO_ROOT) -> dict[str, int]:
     uncommitted_articles_bytes = _get_uncommitted_articles_bytes(repo_root)
     total_bytes = git_bytes + working_tree_bytes
     projected_post_commit_bytes = total_bytes + uncommitted_articles_bytes
+    projected_git_bytes = (
+        git_bytes + uncommitted_articles_bytes
+        if (repo_root / ".git").exists()
+        else working_tree_bytes
+    )
     return {
         "git_bytes": git_bytes,
         "working_tree_bytes": working_tree_bytes,
         "uncommitted_articles_bytes": uncommitted_articles_bytes,
         "total_bytes": total_bytes,
         "projected_post_commit_bytes": projected_post_commit_bytes,
+        "projected_git_bytes": projected_git_bytes,
     }
+
+
+_PUSH_PROTECTION_REDACTION_RULES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bAKID[A-Za-z0-9_-]{24,}\b"), "[REDACTED_TENCENT_SECRET_ID]"),
+    (re.compile(r"\bLTAI[A-Za-z0-9]{12,24}\b"), "[REDACTED_ALIBABA_ACCESS_KEY]"),
+    (re.compile(r"\b(?:AKIA|ASIA)(?!IOSFODNN7EXAMPLE)[0-9A-Z]{16}\b"), "[REDACTED_AWS_ACCESS_KEY]"),
+    (re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,255})\b"), "[REDACTED_GITHUB_TOKEN]"),
+    (re.compile(r"\bAIza[0-9A-Za-z\-_]{35}\b"), "[REDACTED_GOOGLE_API_KEY]"),
+    (re.compile(r"\bxox[baprs]-[0-9A-Za-z\-]{10,}\b"), "[REDACTED_SLACK_TOKEN]"),
+    (re.compile(r"\bsk-(?:proj-|svcacct-)[A-Za-z0-9_-]{20,}\b"), "[REDACTED_OPENAI_API_KEY]"),
+    (re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}\b"), "[REDACTED_ANTHROPIC_API_KEY]"),
+    (re.compile(r"\b(?:sk|rk)_live_[0-9a-zA-Z]{24,}\b"), "[REDACTED_STRIPE_KEY]"),
+    (re.compile(r"\bpypi-[A-Za-z0-9_-]{50,}\b"), "[REDACTED_PYPI_TOKEN]"),
+    (re.compile(r"\bhf_[A-Za-z0-9]{30,}\b"), "[REDACTED_HF_TOKEN]"),
+    (re.compile(r"\bnpm_[A-Za-z0-9]{36}\b"), "[REDACTED_NPM_TOKEN]"),
+    (re.compile(r"\bglpat-[0-9a-zA-Z\-_]{20,}\b"), "[REDACTED_GITLAB_TOKEN]"),
+    (re.compile(r"\bSG\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}\b"), "[REDACTED_SENDGRID_KEY]"),
+    (
+        re.compile(r"https://oapi\.dingtalk\.com/robot/send\?access_token=[0-9a-f]{64}"),
+        "https://oapi.dingtalk.com/robot/send?access_token=[REDACTED_DINGTALK_TOKEN]",
+    ),
+    (
+        re.compile(r"https://open\.feishu\.cn/open-apis/bot/v2/hook/[0-9a-f-]{36}"),
+        "https://open.feishu.cn/open-apis/bot/v2/hook/[REDACTED_FEISHU_WEBHOOK]",
+    ),
+    (
+        re.compile(r"https://qyapi\.weixin\.qq\.com/cgi-bin/webhook/send\?key=[0-9a-f-]{36}"),
+        "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=[REDACTED_WECOM_WEBHOOK]",
+    ),
+]
+
+
+def redact_push_protection_secrets(text: str) -> str:
+    """Mask high-confidence cloud/API secret tokens so public pushes pass GitHub Push Protection."""
+    out = text
+    for pattern, replacement in _PUSH_PROTECTION_REDACTION_RULES:
+        out = pattern.sub(replacement, out)
+    return out
 
 
 _CREDENTIAL_URL_RE = re.compile(r"https?://[^/\s:@]+:[^/\s@]+@|https?://[^/\s@]*(?:token|auth|pat)[^/\s@]*@", re.IGNORECASE)

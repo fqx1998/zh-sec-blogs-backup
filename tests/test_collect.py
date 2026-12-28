@@ -164,14 +164,25 @@ class TestCollect(unittest.TestCase):
             return httpx.Response(200, text=prohibited_html, headers={"content-type": "text/html; charset=utf-8"})
 
         with httpx.Client(transport=httpx.MockTransport(_handler), follow_redirects=True) as client:
+            # Explicit respect_reprint=True rejects prohibited HTML
             with self.assertRaises(NonReprintError):
                 collect_one(
                     "https://strict.example.org/posts/no-reprint/",
                     allow_blocked=True,
+                    respect_reprint=True,
                     repo_root=self.tmp_dir,
                     http_client=client,
                 )
-        self.assertEqual(list((self.tmp_dir / "articles").glob("*/*/index.md")), [])
+            self.assertEqual(list((self.tmp_dir / "articles").glob("*/*/index.md")), [])
+
+            # Default respect_reprint=False archives the article
+            res = collect_one(
+                "https://strict.example.org/posts/no-reprint/",
+                allow_blocked=True,
+                repo_root=self.tmp_dir,
+                http_client=client,
+            )
+            self.assertTrue(Path(res["index_path"]).exists())
 
     def test_redirect_rechecks_blocklist_and_non_reprint(self) -> None:
         blogs_yml = self.tmp_dir / "config" / "blogs.yml"
@@ -219,6 +230,7 @@ class TestCollect(unittest.TestCase):
             with self.assertRaises(NonReprintError):
                 collect_one(
                     "https://short.example.org/to-ban-html",
+                    respect_reprint=True,
                     repo_root=self.tmp_dir,
                     http_client=client,
                 )
@@ -286,6 +298,7 @@ class TestCollect(unittest.TestCase):
                     "--batch",
                     str(batch_ok),
                     "--skip-existing",
+                    "--respect-reprint",
                     "--skip-index",
                     "--delay",
                     "0",

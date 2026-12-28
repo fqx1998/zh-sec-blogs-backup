@@ -35,6 +35,7 @@ from scripts.common import (
     load_blogs,
     load_categories,
     normalize_url,
+    redact_push_protection_secrets,
     sanitize_slug,
     sha256_text,
 )
@@ -261,6 +262,7 @@ def collect_one(
     compress_webp: bool = True,
     force: bool = False,
     allow_blocked: bool = False,
+    respect_reprint: bool = False,
     repo_root: Path | None = None,
     http_client: httpx.Client | None = None,
     min_interval: float = 0.0,
@@ -357,13 +359,14 @@ def collect_one(
                 )
             existing_pair = existing_pair or existing_final_pair
 
-    # 3b. Detect explicit non-reprint / noarchive notices on raw HTML (never bypassed)
-    prohibited, prohibit_reason = detect_reprint_prohibition(html_content)
-    if prohibited:
-        raise NonReprintError(
-            f"目标页面包含禁止转载声明（{prohibit_reason}），遵守原作者意愿跳过收录。",
-            reason=prohibit_reason,
-        )
+    # 3b. Optional non-reprint / noarchive check (disabled by default per user archival policy)
+    if respect_reprint:
+        prohibited, prohibit_reason = detect_reprint_prohibition(html_content)
+        if prohibited:
+            raise NonReprintError(
+                f"目标页面包含禁止转载声明（{prohibit_reason}），遵守原作者意愿跳过收录。",
+                reason=prohibit_reason,
+            )
 
     # 4. Extract Markdown + metadata
     extracted = extract_article(html_content, final_url, blogs_config=blogs)
@@ -420,6 +423,7 @@ def collect_one(
         client=http_client,
     )
     localized_body = rewrite_markdown_images(extracted.markdown_body, img_result.url_map)
+    localized_body = redact_push_protection_secrets(localized_body)
 
     meta: dict[str, Any] = {
         "title": extracted.title,
@@ -502,11 +506,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--max-repo-mb",
         type=int,
-        default=850,
-        help="仓库预算上限（十进制 MB，默认 850，即 850,000,000 bytes）",
+        default=4000,
+        help="仓库 .git 预计体积预算上限（十进制 MB，默认 4000，即 4 GB）",
     )
     parser.add_argument("--report", type=Path, help="输出机器可读 JSON 采集报告到指定路径")
     parser.add_argument("--allow-blocked", action="store_true", help="允许绕过大论坛黑名单拦截")
+    parser.add_argument("--respect-reprint", action="store_true", help="启用禁止转载/noarchive 声明跳过检查")
     parser.add_argument("--skip-index", action="store_true", help="抓取后不自动重建 README 与 indexes/")
     return parser.parse_args(argv)
 
@@ -531,10 +536,12 @@ def main(argv: list[str] | None = None) -> int:
 
     tasks: list[tuple[str, str | None, list[str], Path | None]] = []
     if args.blog:
-        discovery = discover_blog_articles(args.blog, delay=args.delay)
+        discovery = discover_blog_articles(
+            args.blog, delay=args.delay, respect_reprint=args.respect_reprint
+        )
         for u_url, u_err in discovery.unreachable:
             report["unreachable"].append({"url": u_url, "error": u_err})
-        if discovery.reprint_prohibited:
+        if args.respect_reprint and discovery.reprint_prohibited:
             report["skipped_non_reprint"].append({"url": args.blog, "reason": discovery.reprint_reason})
             enforce_blog_opt_out(discovery.domain, discovery.reprint_reason, REPO_ROOT)
             print(f"[SKIP] {args.blog} -> 全站禁止转载 ({discovery.reprint_reason})")
@@ -573,12 +580,13 @@ def main(argv: list[str] | None = None) -> int:
 
     for idx, (url, cat, tags, local_html) in enumerate(tasks):
         size_info = get_repo_size_bytes(REPO_ROOT)
-        if size_info["projected_post_commit_bytes"] >= max_budget_bytes:
+        projected_git = size_info.get("projected_git_bytes", size_info["projected_post_commit_bytes"])
+        if projected_git >= max_budget_bytes:
             budget_exceeded = True
             remaining = [t[0] for t in tasks[idx:]]
             report["skipped_budget"].extend(remaining)
             print(
-                f"[ERROR] 仓库预计大小 ({size_info['projected_post_commit_bytes']:,} bytes) "
+                f"[ERROR] 仓库 .git 预计大小 ({projected_git:,} bytes) "
                 f"已达到或超过预算上限 ({max_budget_bytes:,} bytes)，中止后续抓取。",
                 file=sys.stderr,
             )
@@ -596,6 +604,7 @@ def main(argv: list[str] | None = None) -> int:
                 compress_webp=compress_webp,
                 force=args.force,
                 allow_blocked=args.allow_blocked,
+                respect_reprint=args.respect_reprint,
                 repo_root=REPO_ROOT,
                 min_interval=args.delay,
                 last_request_ts=last_request_ts,

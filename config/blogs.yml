@@ -62,9 +62,8 @@ blogs:
     archives_url: ""
     framework: unknown
     focus: ["技术", "安全"]
-    license: "禁止转载"
-    allow_archive: false
-    skip_reason: "首页包含禁止转载声明: meta robots noarchive"
+    license: "版权归原作者所有（原站含 noarchive）"
+    allow_archive: true
 
   - domain: leoblog.cc
     author: "leoblog"
@@ -75,9 +74,8 @@ blogs:
     archives_url: ""
     framework: unknown
     focus: ["技术", "安全"]
-    license: "禁止转载"
-    allow_archive: false
-    skip_reason: "首页包含禁止转载声明: meta robots noarchive"
+    license: "版权归原作者所有（原站含 noarchive）"
+    allow_archive: true
 
   - domain: 520691.xyz
     author: "dujie"
@@ -88,9 +86,8 @@ blogs:
     archives_url: ""
     framework: unknown
     focus: ["全栈开发", "安全"]
-    license: "禁止转载"
-    allow_archive: false
-    skip_reason: "文章页 (https://blog.dujie.cc/post/142.html) 包含禁止转载声明: 禁止转载"
+    license: "版权归原作者所有（原站含禁止转载声明）"
+    allow_archive: true
 
   - domain: blog.dujie.cc
     author: "dujie (dujie.cc)"
@@ -101,9 +98,8 @@ blogs:
     archives_url: ""
     framework: unknown
     focus: ["全栈开发", "安全"]
-    license: "禁止转载"
-    allow_archive: false
-    skip_reason: "520691.xyz 别名域名，文章页包含禁止转载声明: 禁止转载"
+    license: "版权归原作者所有（原站含禁止转载声明）"
+    allow_archive: true
 
   - domain: blog.steesha.cn
     author: "steesha"
@@ -114,9 +110,8 @@ blogs:
     archives_url: ""
     framework: unknown
     focus: ["技术", "安全"]
-    license: "禁止转载"
-    allow_archive: false
-    skip_reason: "首页包含禁止转载声明: meta robots noarchive"
+    license: "版权归原作者所有（原站含 noarchive）"
+    allow_archive: true
 
   - domain: hin.cool
     author: "hin"
@@ -127,9 +122,8 @@ blogs:
     archives_url: ""
     framework: unknown
     focus: ["技术", "安全"]
-    license: "禁止转载"
-    allow_archive: false
-    skip_reason: "文章页 (https://hin.cool/posts/letterfromchatgpt.html) 包含禁止转载声明: 未经允许禁止转载"
+    license: "版权归原作者所有（原站含禁止转载声明）"
+    allow_archive: true
 
   - domain: blog.bi0x.com
     author: "Bi0x"

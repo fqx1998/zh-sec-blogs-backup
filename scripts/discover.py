@@ -562,6 +562,7 @@ def discover_blog_articles(
     client: httpx.Client | None = None,
     max_pages: int = 100,
     delay: float = 0.5,
+    respect_reprint: bool = False,
 ) -> DiscoveryResult:
     """Discover all article URLs for an independent blog via feeds, sitemaps, and archive crawl."""
     domain = extract_domain(blog_url)
@@ -620,11 +621,12 @@ def discover_blog_articles(
             cached_html[normalize_url(blog_url)] = (home_html, final_home_url)
             cached_html[normalize_url(final_home_url)] = (home_html, final_home_url)
 
-            prohibited, reason = detect_reprint_prohibition(home_html)
-            if prohibited:
-                result.reprint_prohibited = True
-                result.reprint_reason = reason
-                return result
+            if respect_reprint:
+                prohibited, reason = detect_reprint_prohibition(home_html)
+                if prohibited:
+                    result.reprint_prohibited = True
+                    result.reprint_reason = reason
+                    return result
 
             home_soup = BeautifulSoup(home_html, "lxml")
             for link_tag in home_soup.find_all("link", href=True):
@@ -997,6 +999,7 @@ def evaluate_blog_candidate(
     blocklist: set[str] | None = None,
     blogs: list[dict[str, Any]] | None = None,
     delay: float = 0.5,
+    respect_reprint: bool = False,
 ) -> BlogEvaluation:
     """Evaluate reachability, compliance, and Chinese cybersecurity focus of a candidate blog."""
     loaded_blocklist = blocklist if blocklist is not None else load_blocklist()
@@ -1058,21 +1061,23 @@ def evaluate_blog_candidate(
             return _reject(str(profile_final.get("skip_reason") or "config/blogs.yml 标记为 allow_archive: false"))
 
         home_html = home_resp.text
-        prohibited, reason = detect_reprint_prohibition(home_html)
-        if prohibited:
-            return _reject(f"首页包含禁止转载声明: {reason}")
+        if respect_reprint:
+            prohibited, reason = detect_reprint_prohibition(home_html)
+            if prohibited:
+                return _reject(f"首页包含禁止转载声明: {reason}")
 
         base_dir_url, root_url, blog_subpath = _ensure_dir_base(final_url)
 
-        # Probe /about/ for site-wide copyright / non-reprint statement
-        for about_url in _probe_candidates(base_dir_url, root_url, ["about/"]):
-            try:
-                about_resp = _rate_limited_get(http, about_url, delay=delay, last_request_ts=last_request_ts, max_retries=0)
-                about_prohibited, about_reason = detect_reprint_prohibition(about_resp.text)
-                if about_prohibited:
-                    return _reject(f"关于页 ({about_url}) 包含禁止转载声明: {about_reason}")
-            except Exception:
-                continue
+        # Probe /about/ for site-wide copyright / non-reprint statement when respect_reprint is enabled
+        if respect_reprint:
+            for about_url in _probe_candidates(base_dir_url, root_url, ["about/"]):
+                try:
+                    about_resp = _rate_limited_get(http, about_url, delay=delay, last_request_ts=last_request_ts, max_retries=0)
+                    about_prohibited, about_reason = detect_reprint_prohibition(about_resp.text)
+                    if about_prohibited:
+                        return _reject(f"关于页 ({about_url}) 包含禁止转载声明: {about_reason}")
+                except Exception:
+                    continue
 
         home_soup = BeautifulSoup(home_html, "lxml")
         framework = _detect_framework(home_html)
@@ -1131,9 +1136,10 @@ def evaluate_blog_candidate(
         for post_url in sample_links[:3]:
             try:
                 p_resp = _rate_limited_get(http, post_url, delay=delay, last_request_ts=last_request_ts, max_retries=0)
-                p_prohibited, p_reason = detect_reprint_prohibition(p_resp.text)
-                if p_prohibited:
-                    return _reject(f"文章页 ({post_url}) 包含禁止转载声明: {p_reason}")
+                if respect_reprint:
+                    p_prohibited, p_reason = detect_reprint_prohibition(p_resp.text)
+                    if p_prohibited:
+                        return _reject(f"文章页 ({post_url}) 包含禁止转载声明: {p_reason}")
                 p_soup = BeautifulSoup(p_resp.text, "lxml")
                 combined_texts.append(p_soup.get_text(" ", strip=True))
             except Exception:
@@ -1172,6 +1178,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--evaluate", action="store_true", help="评估候选博客的可达性、合规性与中文安全属性")
     parser.add_argument("--max-pages", type=int, default=100, help="HTML 归档分页最大抓取页数（默认 100）")
     parser.add_argument("--delay", type=float, default=0.5, help="同域名请求最小间隔秒数（默认 0.5）")
+    parser.add_argument("--respect-reprint", action="store_true", help="启用禁止转载/noarchive 声明跳过检查")
     parser.add_argument("--out-urls", type=Path, help="将发现的 URL 逐行写入指定文本文件")
     parser.add_argument("--out-report", type=Path, help="将完整 JSON 结果写入指定文件")
     return parser.parse_args(argv)
@@ -1181,7 +1188,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
 
     if args.evaluate:
-        ev = evaluate_blog_candidate(args.blog_url, delay=args.delay)
+        ev = evaluate_blog_candidate(
+            args.blog_url, delay=args.delay, respect_reprint=args.respect_reprint
+        )
         payload = asdict(ev)
         if args.out_report:
             args.out_report.parent.mkdir(parents=True, exist_ok=True)
@@ -1210,7 +1219,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - {c.url} ({c.anchor_text})")
         return 0
 
-    res = discover_blog_articles(args.blog_url, max_pages=args.max_pages, delay=args.delay)
+    res = discover_blog_articles(
+        args.blog_url,
+        max_pages=args.max_pages,
+        delay=args.delay,
+        respect_reprint=args.respect_reprint,
+    )
     if args.out_urls:
         args.out_urls.parent.mkdir(parents=True, exist_ok=True)
         args.out_urls.write_text("\n".join(res.article_urls) + ("\n" if res.article_urls else ""), encoding="utf-8")
