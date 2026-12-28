@@ -4,13 +4,16 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import shutil
 import sys
 import time
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
 import httpx
+import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
@@ -22,7 +25,9 @@ from scripts.common import (
     CONFIG_DIR,
     ArticleRecord,
     dump_frontmatter,
+    extract_domain,
     find_blog_profile,
+    get_repo_size_bytes,
     guess_category,
     is_blocked_domain,
     iter_articles,
@@ -33,7 +38,8 @@ from scripts.common import (
     sanitize_slug,
     sha256_text,
 )
-from scripts.extractor import extract_article
+from scripts.discover import discover_blog_articles
+from scripts.extractor import detect_reprint_prohibition, extract_article
 from scripts.image_handler import (
     DEFAULT_USER_AGENT,
     download_and_localize_images,
@@ -45,25 +51,101 @@ class CollectError(RuntimeError):
     """Domain-level error during article collection."""
 
 
-def fetch_html(url: str, timeout: float = 25.0, client: httpx.Client | None = None) -> tuple[str, str]:
-    """Fetch article HTML with retries; return (html_text, final_url)."""
+class DuplicateArticleError(CollectError):
+    """Article already exists in the archive."""
+
+    def __init__(self, message: str, existing_rel_path: str = "") -> None:
+        super().__init__(message)
+        self.existing_rel_path = existing_rel_path
+
+
+class NonReprintError(CollectError):
+    """Blog or article prohibits reprinting / archiving."""
+
+    def __init__(self, message: str, reason: str = "") -> None:
+        super().__init__(message)
+        self.reason = reason
+
+
+class BlockedDomainError(CollectError):
+    """URL domain matches config/blocklist.yml."""
+
+    def __init__(self, message: str, rule: str = "") -> None:
+        super().__init__(message)
+        self.rule = rule
+
+
+class RepoBudgetError(CollectError):
+    """Projected repository size exceeds configured --max-repo-mb limit."""
+
+
+def _parse_retry_after(value: str | None, default: float) -> float:
+    if not value:
+        return default
+    raw = value.strip()
+    if raw.isdigit():
+        return float(int(raw))
+    try:
+        target_dt = parsedate_to_datetime(raw)
+        return max(0.0, target_dt.timestamp() - time.time())
+    except Exception:
+        return default
+
+
+def fetch_html(
+    url: str,
+    timeout: float = 25.0,
+    client: httpx.Client | None = None,
+    *,
+    min_interval: float = 0.0,
+    last_request_ts: dict[str, float] | None = None,
+) -> tuple[str, str]:
+    """Fetch article HTML with polite rate limiting and retries; return (html_text, final_url)."""
     headers = {
         "User-Agent": DEFAULT_USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
     }
+    dom = extract_domain(url)
     owns_client = client is None
     http = client or httpx.Client(follow_redirects=True, timeout=timeout, headers=headers)
     try:
         last_exc: Exception | None = None
         for attempt in range(3):
+            if min_interval > 0 and last_request_ts is not None and dom:
+                if dom in last_request_ts:
+                    elapsed = time.monotonic() - last_request_ts[dom]
+                    if elapsed < min_interval:
+                        time.sleep(min_interval - elapsed)
+                last_request_ts[dom] = time.monotonic()
+
             try:
                 resp = http.get(url, headers=headers)
+                if resp.status_code in (429, 503):
+                    retry_after = _parse_retry_after(
+                        resp.headers.get("Retry-After"),
+                        default=1.0 * (attempt + 1),
+                    )
+                    if retry_after > 15.0:
+                        raise CollectError(
+                            f"抓取网页失败 ({url}): HTTP {resp.status_code} Retry-After={retry_after:.1f}s 超过 15s 上限"
+                        )
+                    if attempt < 2:
+                        time.sleep(min(15.0, max(0.0, retry_after)))
+                        continue
                 resp.raise_for_status()
                 # Respect UTF-8 by default if charset is missing/ISO-8859-1 on Chinese blogs
                 if not resp.encoding or resp.encoding.lower() in ("iso-8859-1", "latin-1"):
                     resp.encoding = resp.apparent_encoding or "utf-8"
                 return resp.text, str(resp.url)
+            except CollectError:
+                raise
+            except httpx.HTTPStatusError as exc:
+                last_exc = exc
+                if exc.response.status_code in (400, 401, 403, 404, 410):
+                    break
+                if attempt < 2:
+                    time.sleep(1.0 * (attempt + 1))
             except Exception as exc:
                 last_exc = exc
                 if attempt < 2:
@@ -108,6 +190,47 @@ def _build_attribution_header(meta: dict[str, Any]) -> str:
     )
 
 
+def enforce_blog_opt_out(domain: str, reason: str, repo_root: Path = REPO_ROOT) -> list[str]:
+    """Purge archived articles from an opted-out domain and mark allow_archive: false in blogs.yml."""
+    removed_paths: list[str] = []
+    target_dom = domain.lower().lstrip(".")
+    if target_dom.startswith("www."):
+        target_dom = target_dom[4:]
+
+    articles_dir = repo_root / "articles"
+    for rec in iter_articles(articles_dir):
+        src = str(rec.meta.get("source_url") or "")
+        src_dom = extract_domain(src)
+        if src_dom == target_dom or src_dom.endswith("." + target_dom):
+            removed_paths.append(rec.index_path.relative_to(repo_root).as_posix())
+            if rec.article_dir.exists():
+                shutil.rmtree(rec.article_dir)
+
+    blogs_yml = repo_root / "config" / "blogs.yml"
+    if blogs_yml.exists():
+        raw_text = blogs_yml.read_text(encoding="utf-8")
+        data = yaml.safe_load(raw_text)
+        if isinstance(data, dict) and isinstance(data.get("blogs"), list):
+            updated = False
+            for entry in data["blogs"]:
+                if not isinstance(entry, dict):
+                    continue
+                entry_dom = str(entry.get("domain", "")).strip().lower()
+                if entry_dom.startswith("www."):
+                    entry_dom = entry_dom[4:]
+                if entry_dom == target_dom:
+                    entry["allow_archive"] = False
+                    if reason:
+                        entry["skip_reason"] = reason
+                    updated = True
+            if updated:
+                blogs_yml.write_text(
+                    yaml.safe_dump(data, allow_unicode=True, sort_keys=False, default_flow_style=False, width=120),
+                    encoding="utf-8",
+                )
+    return removed_paths
+
+
 def collect_one(
     url: str,
     *,
@@ -120,12 +243,15 @@ def collect_one(
     compress_webp: bool = True,
     force: bool = False,
     allow_blocked: bool = False,
-    repo_root: Path = REPO_ROOT,
+    repo_root: Path | None = None,
     http_client: httpx.Client | None = None,
+    min_interval: float = 0.0,
+    last_request_ts: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Collect a single personal blog article and write its Page Bundle to articles/."""
-    config_dir = repo_root / "config"
-    articles_dir = repo_root / "articles"
+    effective_root = repo_root if repo_root is not None else REPO_ROOT
+    config_dir = effective_root / "config"
+    articles_dir = effective_root / "articles"
 
     categories = load_categories(config_dir)
     valid_cat_ids = {str(c["id"]) for c in categories}
@@ -139,23 +265,28 @@ def collect_one(
     if not allow_blocked:
         blocked, matched = is_blocked_domain(url, blocklist)
         if blocked:
-            raise CollectError(
+            raise BlockedDomainError(
                 f"链接域名命中大型论坛/聚合平台拦截规则 ({matched})。"
-                f"本仓库仅收录独立个人安全博客（如需强行收录请加 --allow-blocked）。"
+                f"本仓库仅收录独立个人安全博客（如需强行收录请加 --allow-blocked）。",
+                rule=matched,
             )
 
     # 2. Respect explicit opt-out in config/blogs.yml
     profile = find_blog_profile(url, blogs)
     if profile and profile.get("allow_archive") is False:
-        raise CollectError(
-            f"该独立博客 ({profile.get('domain')}) 在 config/blogs.yml 中标记为 allow_archive: false（禁止收录）。"
+        reason = str(profile.get("skip_reason") or "config/blogs.yml allow_archive: false")
+        raise NonReprintError(
+            f"该独立博客 ({profile.get('domain')}) 在 config/blogs.yml 中标记为 allow_archive: false（禁止收录）。",
+            reason=reason,
         )
 
     canonical_input_url = normalize_url(url)
     existing = _find_existing_by_url(canonical_input_url, articles_dir)
     if existing and not force:
-        raise CollectError(
-            f"文章已存在，跳过重复抓取：{existing.index_path.relative_to(repo_root).as_posix()}（如需覆盖请加 --force）"
+        rel_existing = existing.index_path.relative_to(effective_root).as_posix()
+        raise DuplicateArticleError(
+            f"文章已存在，跳过重复抓取：{rel_existing}（如需覆盖请加 --force）",
+            existing_rel_path=rel_existing,
         )
 
     # 3. Load HTML (from local file or HTTP)
@@ -165,16 +296,47 @@ def collect_one(
         html_content = local_html_path.read_text(encoding="utf-8", errors="replace")
         final_url = url
     else:
-        html_content, final_url = fetch_html(url, client=http_client)
+        html_content, final_url = fetch_html(
+            url,
+            client=http_client,
+            min_interval=min_interval,
+            last_request_ts=last_request_ts,
+        )
+        # Re-check blocklist and blog opt-out after HTTP redirects
+        if not allow_blocked:
+            blocked_final, matched_final = is_blocked_domain(final_url, blocklist)
+            if blocked_final:
+                raise BlockedDomainError(
+                    f"重定向后域名命中大型论坛/聚合平台拦截规则 ({matched_final})。",
+                    rule=matched_final,
+                )
+        profile_final = find_blog_profile(final_url, blogs)
+        if profile_final and profile_final.get("allow_archive") is False:
+            reason_final = str(profile_final.get("skip_reason") or "config/blogs.yml allow_archive: false")
+            raise NonReprintError(
+                f"重定向后所属博客 ({profile_final.get('domain')}) 在 config/blogs.yml 中标记为 allow_archive: false（禁止收录）。",
+                reason=reason_final,
+            )
+
         # Re-check canonical URL after redirects
         canonical_final = normalize_url(final_url)
         if canonical_final != canonical_input_url:
             existing_final = _find_existing_by_url(canonical_final, articles_dir)
             if existing_final and not force:
-                raise CollectError(
-                    f"重定向后文章已存在：{existing_final.index_path.relative_to(repo_root).as_posix()}（如需覆盖请加 --force）"
+                rel_existing = existing_final.index_path.relative_to(effective_root).as_posix()
+                raise DuplicateArticleError(
+                    f"重定向后文章已存在：{rel_existing}（如需覆盖请加 --force）",
+                    existing_rel_path=rel_existing,
                 )
             existing = existing or existing_final
+
+    # 3b. Detect explicit non-reprint / noarchive notices on raw HTML (never bypassed)
+    prohibited, prohibit_reason = detect_reprint_prohibition(html_content)
+    if prohibited:
+        raise NonReprintError(
+            f"目标页面包含禁止转载声明（{prohibit_reason}），遵守原作者意愿跳过收录。",
+            reason=prohibit_reason,
+        )
 
     # 4. Extract Markdown + metadata
     extracted = extract_article(html_content, final_url, blogs_config=blogs)
@@ -257,7 +419,7 @@ def collect_one(
         "category": chosen_category,
         "source_url": meta["source_url"],
         "index_path": index_path,
-        "rel_path": index_path.relative_to(repo_root).as_posix(),
+        "rel_path": index_path.relative_to(effective_root).as_posix(),
         "images_total": len(extracted.image_urls),
         "images_downloaded": img_result.downloaded,
         "images_failed": img_result.failed,
@@ -289,6 +451,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("url", nargs="?", help="个人博客文章 URL")
     parser.add_argument("--batch", type=Path, help="批量 URL 文本文件（支持 `URL | 分类 | 标签1,标签2`）")
+    parser.add_argument("--blog", help="博客首页或归档入口 URL，自动发现并抓取全站文章")
     parser.add_argument("--local-html", type=Path, help="从浏览器另存的本地 HTML 文件导入")
     parser.add_argument("--source-url", help="配合 --local-html 使用的原文章 URL")
     parser.add_argument("-c", "--category", help="指定一级安全分类目录 ID（见 config/categories.yml）")
@@ -298,6 +461,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--published-at", help="手动覆盖发表日期 (YYYY-MM-DD)")
     parser.add_argument("--no-compress", action="store_true", help="禁用 WebP 压缩，保留原始图片格式")
     parser.add_argument("--force", action="store_true", help="若原文链接已存在，强制重新抓取覆盖")
+    parser.add_argument("--skip-existing", action="store_true", help="批量抓取时跳过已归档链接而非报错")
+    parser.add_argument("--delay", type=float, default=0.5, help="同域名请求最小间隔秒数（默认 0.5）")
+    parser.add_argument(
+        "--max-repo-mb",
+        type=int,
+        default=850,
+        help="仓库预算上限（十进制 MB，默认 850，即 850,000,000 bytes）",
+    )
+    parser.add_argument("--report", type=Path, help="输出机器可读 JSON 采集报告到指定路径")
     parser.add_argument("--allow-blocked", action="store_true", help="允许绕过大论坛黑名单拦截")
     parser.add_argument("--skip-index", action="store_true", help="抓取后不自动重建 README 与 indexes/")
     return parser.parse_args(argv)
@@ -308,8 +480,32 @@ def main(argv: list[str] | None = None) -> int:
     user_tags = [t.strip() for t in args.tags.replace("，", ",").split(",") if t.strip()]
     compress_webp = not args.no_compress
 
+    report: dict[str, Any] = {
+        "archived": [],
+        "skipped_existing": [],
+        "skipped_non_reprint": [],
+        "skipped_blocked": [],
+        "skipped_budget": [],
+        "unreachable": [],
+        "repo_size_bytes": 0,
+    }
+
+    is_batch_mode = bool(args.batch or args.blog)
+    skip_existing = bool(args.skip_existing or (args.blog and not args.force))
+
     tasks: list[tuple[str, str | None, list[str], Path | None]] = []
-    if args.batch:
+    if args.blog:
+        discovery = discover_blog_articles(args.blog, delay=args.delay)
+        for u_url, u_err in discovery.unreachable:
+            report["unreachable"].append({"url": u_url, "error": u_err})
+        if discovery.reprint_prohibited:
+            report["skipped_non_reprint"].append({"url": args.blog, "reason": discovery.reprint_reason})
+            enforce_blog_opt_out(discovery.domain, discovery.reprint_reason, REPO_ROOT)
+            print(f"[SKIP] {args.blog} -> 全站禁止转载 ({discovery.reprint_reason})")
+        else:
+            for art_url in discovery.article_urls:
+                tasks.append((art_url, args.category, user_tags, None))
+    elif args.batch:
         if not args.batch.exists():
             print(f"[ERROR] 批量文件不存在: {args.batch}", file=sys.stderr)
             return 2
@@ -324,12 +520,28 @@ def main(argv: list[str] | None = None) -> int:
     elif args.url:
         tasks.append((args.url, args.category, user_tags, None))
     else:
-        print("[ERROR] 请提供文章 URL、--batch 或 --local-html 参数（运行 -h 查看帮助）", file=sys.stderr)
+        print("[ERROR] 请提供文章 URL、--blog、--batch 或 --local-html 参数（运行 -h 查看帮助）", file=sys.stderr)
         return 2
 
     succeeded = 0
     failed = 0
-    for url, cat, tags, local_html in tasks:
+    budget_exceeded = False
+    max_budget_bytes = args.max_repo_mb * 1_000_000
+    last_request_ts: dict[str, float] = {}
+
+    for idx, (url, cat, tags, local_html) in enumerate(tasks):
+        size_info = get_repo_size_bytes(REPO_ROOT)
+        if size_info["projected_post_commit_bytes"] >= max_budget_bytes:
+            budget_exceeded = True
+            remaining = [t[0] for t in tasks[idx:]]
+            report["skipped_budget"].extend(remaining)
+            print(
+                f"[ERROR] 仓库预计大小 ({size_info['projected_post_commit_bytes']:,} bytes) "
+                f"已达到或超过预算上限 ({max_budget_bytes:,} bytes)，中止后续抓取。",
+                file=sys.stderr,
+            )
+            break
+
         try:
             res = collect_one(
                 url,
@@ -342,8 +554,19 @@ def main(argv: list[str] | None = None) -> int:
                 compress_webp=compress_webp,
                 force=args.force,
                 allow_blocked=args.allow_blocked,
+                repo_root=REPO_ROOT,
+                min_interval=args.delay,
+                last_request_ts=last_request_ts,
             )
             succeeded += 1
+            report["archived"].append(
+                {
+                    "url": res["source_url"],
+                    "rel_path": res["rel_path"],
+                    "images_downloaded": res["images_downloaded"],
+                    "images_failed": [list(item) for item in res["images_failed"]],
+                }
+            )
             saved_kb = res["saved_bytes"] / 1024.0
             print(
                 f"[OK] 已归档: {res['title']}\n"
@@ -355,15 +578,45 @@ def main(argv: list[str] | None = None) -> int:
             if res["images_failed"]:
                 for img_url, err in res["images_failed"]:
                     print(f"     [WARN] 图片下载失败（保留原链）: {img_url} -> {err}")
+        except DuplicateArticleError as exc:
+            if skip_existing:
+                report["skipped_existing"].append({"url": url, "existing_path": exc.existing_rel_path})
+                print(f"[SKIP] 已存在: {url} -> {exc.existing_rel_path}")
+            else:
+                failed += 1
+                report["unreachable"].append({"url": url, "error": str(exc)})
+                print(f"[ERROR] {url} -> {exc}", file=sys.stderr)
+        except NonReprintError as exc:
+            report["skipped_non_reprint"].append({"url": url, "reason": exc.reason or str(exc)})
+            if is_batch_mode:
+                print(f"[SKIP] 禁止转载: {url} -> {exc.reason or exc}")
+            else:
+                failed += 1
+                print(f"[ERROR] {url} -> {exc}", file=sys.stderr)
+        except BlockedDomainError as exc:
+            report["skipped_blocked"].append({"url": url, "rule": exc.rule or str(exc)})
+            if is_batch_mode:
+                print(f"[SKIP] 黑名单域名: {url} -> {exc.rule or exc}")
+            else:
+                failed += 1
+                print(f"[ERROR] {url} -> {exc}", file=sys.stderr)
         except CollectError as exc:
             failed += 1
+            report["unreachable"].append({"url": url, "error": str(exc)})
             print(f"[ERROR] {url} -> {exc}", file=sys.stderr)
 
     if succeeded > 0 and not args.skip_index:
         build_all_indexes(REPO_ROOT)
         print("[OK] 已自动更新 README.md 与 indexes/*.md")
 
-    return 0 if failed == 0 else 1
+    final_size = get_repo_size_bytes(REPO_ROOT)
+    report["repo_size_bytes"] = final_size["total_bytes"]
+
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    return 0 if (failed == 0 and not budget_exceeded) else 1
 
 
 if __name__ == "__main__":

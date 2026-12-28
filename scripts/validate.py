@@ -1,4 +1,4 @@
-"""Validate archived articles' Frontmatter, category consistency, deduplication, and local images."""
+"""Validate archived articles' Frontmatter, compliance, Windows path safety, hygiene, and images."""
 
 from __future__ import annotations
 
@@ -13,7 +13,14 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.common import (
+    WINDOWS_RESERVED_NAMES,
+    check_credential_hygiene,
+    find_blog_profile,
+    get_repo_size_bytes,
+    is_blocked_domain,
     iter_articles,
+    load_blocklist,
+    load_blogs,
     load_categories,
     normalize_url,
 )
@@ -21,15 +28,36 @@ from scripts.common import (
 REQUIRED_FIELDS = ("title", "author", "source_url", "published_at", "archived_at", "category")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOCAL_IMG_RE = re.compile(r"!\[[^\]]*\]\((\./images/[^)\s]+)")
+WINDOWS_INVALID_CHARS_RE = re.compile(r'[<>:"/\\|?*]')
+REPO_WARN_BYTES = 900_000_000
+REPO_ERROR_BYTES = 980_000_000
 
 
-def validate_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
+def _check_windows_path_safety(path: Path, repo_root: Path, errors: list[str]) -> None:
+    rel_obj = path.relative_to(repo_root)
+    rel_posix = rel_obj.as_posix()
+    if len(rel_posix) > 180:
+        errors.append(f"{rel_posix}: 相对路径长度 ({len(rel_posix)}) 超过 180 字符限制")
+    for part in rel_obj.parts:
+        if WINDOWS_INVALID_CHARS_RE.search(part):
+            errors.append(f"{rel_posix}: 路径组件包含 Windows 非法字符 ({part!r})")
+        stem = part.split(".", 1)[0].lower()
+        if stem in WINDOWS_RESERVED_NAMES:
+            errors.append(f"{rel_posix}: 路径组件命中 Windows 保留名称 ({part!r})")
+        if part.endswith((".", " ")):
+            errors.append(f"{rel_posix}: 路径组件以点号或空格结尾 ({part!r})")
+
+
+def validate_repo(repo_root: Path = REPO_ROOT, check_size: bool = False) -> tuple[list[str], list[str]]:
     """Return (errors, warnings) across all archived articles."""
     errors: list[str] = []
     warnings: list[str] = []
 
-    categories = load_categories(repo_root / "config")
+    config_dir = repo_root / "config"
+    categories = load_categories(config_dir)
     valid_cat_ids = {str(c["id"]) for c in categories}
+    blocklist = load_blocklist(config_dir)
+    blogs = load_blogs(config_dir)
     records = iter_articles(repo_root / "articles")
 
     seen_urls: dict[str, Path] = {}
@@ -37,6 +65,14 @@ def validate_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
     for rec in records:
         rel = rec.index_path.relative_to(repo_root).as_posix()
         meta = rec.meta
+
+        # Check 8: Windows path safety on index.md and images/*
+        _check_windows_path_safety(rec.index_path, repo_root, errors)
+        images_dir = rec.article_dir / "images"
+        if images_dir.exists():
+            for img_entry in sorted(images_dir.iterdir()):
+                if img_entry.is_file():
+                    _check_windows_path_safety(img_entry, repo_root, errors)
 
         if not meta:
             errors.append(f"{rel}: 缺少有效的 YAML Frontmatter")
@@ -66,7 +102,7 @@ def validate_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
         if tags is not None and not isinstance(tags, list):
             errors.append(f"{rel}: 字段 'tags' 必须为列表")
 
-        # 5. Deduplication on source_url
+        # 5. Deduplication on source_url + 7. Compliance checks
         src = str(meta.get("source_url") or "").strip()
         if src:
             norm = normalize_url(src)
@@ -75,6 +111,16 @@ def validate_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
                 errors.append(f"{rel}: 重复的 source_url ({norm})，已存在于 {prev}")
             else:
                 seen_urls[norm] = rec.index_path
+
+            blocked, rule = is_blocked_domain(src, blocklist)
+            if blocked:
+                errors.append(f"{rel}: 来源域名命中黑名单规则 ({rule})，违反收录合规要求")
+
+            blog_profile = find_blog_profile(src, blogs)
+            if blog_profile and blog_profile.get("allow_archive") is False:
+                errors.append(
+                    f"{rel}: 所属博客 ({blog_profile.get('domain')}) 在 config/blogs.yml 中标记为 allow_archive: false"
+                )
 
         # 6. Local image integrity checks
         referenced_files: set[Path] = set()
@@ -87,7 +133,6 @@ def validate_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
             elif img_path.stat().st_size == 0:
                 errors.append(f"{rel}: 引用的本地图片为空文件 ({img_rel})")
 
-        images_dir = rec.article_dir / "images"
         if images_dir.exists():
             for existing_img in images_dir.iterdir():
                 if existing_img.is_file() and existing_img.resolve() not in referenced_files:
@@ -95,15 +140,31 @@ def validate_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
                         f"{rel}: 发现未被正文引用的孤立图片 ({existing_img.relative_to(rec.article_dir).as_posix()})"
                     )
 
+    # Check 9: Credential hygiene (always) & optional repo size gate
+    errors.extend(check_credential_hygiene(repo_root))
+
+    if check_size:
+        size_info = get_repo_size_bytes(repo_root)
+        total_bytes = size_info["total_bytes"]
+        if total_bytes >= REPO_ERROR_BYTES:
+            errors.append(
+                f"仓库总大小 ({total_bytes:,} bytes) 已达到或超过 {REPO_ERROR_BYTES:,} bytes (980 MB) 上限"
+            )
+        elif total_bytes >= REPO_WARN_BYTES:
+            warnings.append(
+                f"仓库总大小 ({total_bytes:,} bytes) 已超过 {REPO_WARN_BYTES:,} bytes (900 MB) 预警线"
+            )
+
     return errors, warnings
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="校验归档文章元数据、去重与本地图片完整性")
+    parser = argparse.ArgumentParser(description="校验归档文章元数据、合规性、路径安全与本地图片完整性")
     parser.add_argument("--strict", action="store_true", help="将警告也视为错误")
+    parser.add_argument("--check-size", action="store_true", help="检查仓库总大小是否接近 1 GB 上限")
     args = parser.parse_args(argv)
 
-    errors, warnings = validate_repo(REPO_ROOT)
+    errors, warnings = validate_repo(REPO_ROOT, check_size=args.check_size)
     for w in warnings:
         print(f"[WARN] {w}")
     for e in errors:

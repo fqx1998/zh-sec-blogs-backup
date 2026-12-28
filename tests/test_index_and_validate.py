@@ -3,12 +3,21 @@
 from __future__ import annotations
 
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
+from scripts import validate as validate_mod
 from scripts.build_index import build_all_indexes
-from scripts.common import REPO_ROOT, dump_frontmatter
+from scripts.common import (
+    REPO_ROOT,
+    ArticleRecord,
+    check_credential_hygiene,
+    dump_frontmatter,
+    get_repo_size_bytes,
+)
 from scripts.issue_collect import parse_issue_form
 from scripts.validate import validate_repo
 
@@ -127,6 +136,227 @@ _No response_
         self.assertIsNone(parsed["author"])
         self.assertTrue(parsed["force"])
         self.assertTrue(parsed["compress_webp"])
+
+    def test_validate_check_7_blocklist_and_allow_archive_false(self) -> None:
+        blogs_yml = self.tmp_dir / "config" / "blogs.yml"
+        blogs_yml.write_text(
+            blogs_yml.read_text(encoding="utf-8")
+            + """
+  - domain: opted-out.example.top
+    author: OptOutAuthor
+    blog_name: "OptOut Blog"
+    blog_url: "https://opted-out.example.top/"
+    allow_archive: false
+    skip_reason: "禁止转载"
+""",
+            encoding="utf-8",
+        )
+        self._create_article(
+            "01-web-security",
+            "2026-02-01_forum_leak",
+            {
+                "title": "论坛文章违规测试",
+                "author": "Someone",
+                "source_url": "https://xz.aliyun.com/t/9999",
+                "published_at": "2026-02-01",
+                "archived_at": "2026-12-28",
+                "category": "01-web-security",
+                "tags": [],
+            },
+            "正文\n",
+            create_img=False,
+        )
+        self._create_article(
+            "01-web-security",
+            "2026-02-02_optout_leak",
+            {
+                "title": "禁止收录博客违规测试",
+                "author": "OptOutAuthor",
+                "source_url": "https://opted-out.example.top/posts/1",
+                "published_at": "2026-02-02",
+                "archived_at": "2026-12-28",
+                "category": "01-web-security",
+                "tags": [],
+            },
+            "正文\n",
+            create_img=False,
+        )
+
+        errors, _ = validate_repo(self.tmp_dir)
+        self.assertTrue(any("xz.aliyun.com" in e for e in errors), errors)
+        self.assertTrue(any("opted-out.example.top" in e for e in errors), errors)
+
+    def test_validate_check_8_windows_path_safety(self) -> None:
+        # 1. Real file path exceeding 180 chars relative to repo_root
+        long_folder = "2026-03-01_author_" + ("a" * 150)
+        self._create_article(
+            "01-web-security",
+            long_folder,
+            {
+                "title": "超长路径测试",
+                "author": "Author",
+                "source_url": "https://example.org/long-path",
+                "published_at": "2026-03-01",
+                "archived_at": "2026-12-28",
+                "category": "01-web-security",
+                "tags": [],
+            },
+            "正文\n",
+            create_img=False,
+        )
+        errors_long, _ = validate_repo(self.tmp_dir)
+        self.assertTrue(any("180" in e or "路径" in e for e in errors_long), errors_long)
+
+        # 2. Reserved names (CON/NUL) and trailing dot/space via mocked ArticleRecord
+        bad_names = ["CON", "NUL", "trailing-dot.", "trailing-space "]
+        for idx, bad in enumerate(bad_names):
+            with self.subTest(bad_name=bad):
+                art_dir = self.tmp_dir / "articles" / "01-web-security" / bad
+                rec = ArticleRecord(
+                    article_dir=art_dir,
+                    index_path=art_dir / "index.md",
+                    category_dir="01-web-security",
+                    meta={
+                        "title": f"坏路径 {idx}",
+                        "author": "Tester",
+                        "source_url": f"https://example.org/bad-{idx}",
+                        "published_at": "2026-03-02",
+                        "archived_at": "2026-12-28",
+                        "category": "01-web-security",
+                        "tags": [],
+                    },
+                    body="正文\n",
+                )
+                with mock.patch("scripts.validate.iter_articles", return_value=[rec]):
+                    errors, _ = validate_repo(self.tmp_dir)
+                self.assertGreaterEqual(len(errors), 1, f"Expected path safety error for {bad!r}")
+
+    def test_validate_check_9_credential_hygiene_and_check_size(self) -> None:
+        self._create_article(
+            "01-web-security",
+            "2026-04-01_clean_post",
+            {
+                "title": "正常文章",
+                "author": "CleanAuthor",
+                "source_url": "https://clean.example.top/posts/1",
+                "published_at": "2026-04-01",
+                "archived_at": "2026-12-28",
+                "category": "01-web-security",
+                "tags": [],
+            },
+            "正文\n\n![img](./images/01.webp)\n",
+        )
+
+        # Clean no-op when .git/ is absent
+        self.assertEqual(check_credential_hygiene(self.tmp_dir), [])
+
+        # Initialize real git repo with clean remote
+        subprocess.run(["git", "init"], cwd=self.tmp_dir, check=True, capture_output=True)
+        subprocess.run(
+            ["git", "remote", "add", "origin", "https://github.com/org/repo.git"],
+            cwd=self.tmp_dir,
+            check=True,
+            capture_output=True,
+        )
+        self.assertEqual(check_credential_hygiene(self.tmp_dir), [])
+
+        # Normal --strict run passes without failing on size
+        with mock.patch.object(validate_mod, "REPO_ROOT", self.tmp_dir):
+            self.assertEqual(validate_mod.main(["--strict"]), 0)
+
+        # Embed token in .git/config -> must be flagged
+        git_config = self.tmp_dir / ".git" / "config"
+        git_config.write_text(
+            git_config.read_text(encoding="utf-8").replace(
+                "https://github.com/org/repo.git",
+                "https://user:ghp_secret1234567890@github.com/org/repo.git",
+            ),
+            encoding="utf-8",
+        )
+        issues = check_credential_hygiene(self.tmp_dir)
+        self.assertGreaterEqual(len(issues), 1)
+        errors, _ = validate_repo(self.tmp_dir)
+        self.assertGreaterEqual(len(errors), 1)
+
+        # Restore clean remote for --check-size CLI assertions
+        git_config.write_text(
+            git_config.read_text(encoding="utf-8").replace(
+                "https://user:ghp_secret1234567890@github.com/org/repo.git",
+                "https://github.com/org/repo.git",
+            ),
+            encoding="utf-8",
+        )
+
+        warn_size = {
+            "git_bytes": 100_000_000,
+            "working_tree_bytes": 810_000_000,
+            "uncommitted_articles_bytes": 0,
+            "total_bytes": 910_000_000,
+            "projected_post_commit_bytes": 910_000_000,
+        }
+        err_size = {
+            "git_bytes": 100_000_000,
+            "working_tree_bytes": 885_000_000,
+            "uncommitted_articles_bytes": 0,
+            "total_bytes": 985_000_000,
+            "projected_post_commit_bytes": 985_000_000,
+        }
+
+        with (
+            mock.patch.object(validate_mod, "REPO_ROOT", self.tmp_dir),
+            mock.patch.object(validate_mod, "get_repo_size_bytes", return_value=err_size),
+        ):
+            # Default / --strict without --check-size must NOT fail on repo size
+            self.assertEqual(validate_mod.main(["--strict"]), 0)
+            # With --check-size at >= 980 MB -> fail
+            self.assertNotEqual(validate_mod.main(["--check-size"]), 0)
+
+        with (
+            mock.patch.object(validate_mod, "REPO_ROOT", self.tmp_dir),
+            mock.patch.object(validate_mod, "get_repo_size_bytes", return_value=warn_size),
+        ):
+            # Warning at >= 900 MB: 0 without --strict, non-zero with --strict
+            self.assertEqual(validate_mod.main(["--check-size"]), 0)
+            self.assertNotEqual(validate_mod.main(["--check-size", "--strict"]), 0)
+
+    def test_get_repo_size_bytes_exclusions_and_projected_post_commit(self) -> None:
+        subprocess.run(["git", "init"], cwd=self.tmp_dir, check=True, capture_output=True)
+        # Included article file (10_000 bytes, uncommitted under articles/)
+        art_file = self.tmp_dir / "articles" / "01-web-security" / "demo" / "index.md"
+        art_file.parent.mkdir(parents=True, exist_ok=True)
+        art_file.write_bytes(b"a" * 10_000)
+
+        # Excluded scratch/env/venv files (500_000 bytes each)
+        for rel in (
+            ".venv/lib/big.bin",
+            "__pycache__/mod.pyc",
+            "tmp/scratch.bin",
+            "temp/scratch.bin",
+            ".env",
+            "urls.txt",
+        ):
+            p = self.tmp_dir / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"x" * 500_000)
+
+        sizes = get_repo_size_bytes(self.tmp_dir)
+        for key in (
+            "git_bytes",
+            "working_tree_bytes",
+            "uncommitted_articles_bytes",
+            "total_bytes",
+            "projected_post_commit_bytes",
+        ):
+            self.assertIn(key, sizes)
+
+        self.assertGreater(sizes["git_bytes"], 0)
+        self.assertLess(sizes["working_tree_bytes"], 100_000)
+        self.assertEqual(sizes["uncommitted_articles_bytes"], 10_000)
+        self.assertEqual(sizes["total_bytes"], sizes["git_bytes"] + sizes["working_tree_bytes"])
+        self.assertEqual(
+            sizes["projected_post_commit_bytes"],
+            sizes["total_bytes"] + sizes["uncommitted_articles_bytes"],
+        )
 
 
 if __name__ == "__main__":

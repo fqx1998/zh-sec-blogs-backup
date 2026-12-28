@@ -1,0 +1,349 @@
+"""Offline unit tests for blog article discovery, friend-link crawling, and candidate evaluation."""
+
+from __future__ import annotations
+
+import unittest
+
+import httpx
+
+from scripts.common import load_blocklist
+from scripts.discover import (
+    BlogEvaluation,
+    DiscoveryResult,
+    FriendLinkCandidate,
+    discover_blog_articles,
+    discover_friend_links,
+    evaluate_blog_candidate,
+)
+
+
+def _mock_client(routes: dict[str, httpx.Response | Exception]) -> httpx.Client:
+    def _handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if url in routes:
+            target = routes[url]
+            if isinstance(target, Exception):
+                raise target
+            return target
+        return httpx.Response(404, text="Not Found")
+
+    return httpx.Client(transport=httpx.MockTransport(_handler), follow_redirects=True)
+
+
+class TestDiscoverArticles(unittest.TestCase):
+    def test_rss_atom_same_domain_and_dedup(self) -> None:
+        base = "https://secblog.example.top"
+        routes = {
+            f"{base}/": httpx.Response(
+                200,
+                text="""<!DOCTYPE html><html><head>
+                <title>SecBlog</title>
+                <link rel="alternate" type="application/atom+xml" href="/atom.xml">
+                </head><body><p>欢迎来到独立安全博客</p></body></html>""",
+                headers={"content-type": "text/html"},
+            ),
+            f"{base}/index.xml": httpx.Response(
+                200,
+                text="""<?xml version="1.0" encoding="utf-8"?>
+                <rss version="2.0"><channel><title>SecBlog</title>
+                <item><link>https://secblog.example.top/posts/rss-1/</link></item>
+                <item><link>https://external.example.com/ad</link></item>
+                <item><link>https://xz.aliyun.com/t/999</link></item>
+                </channel></rss>""",
+                headers={"content-type": "application/xml"},
+            ),
+            f"{base}/atom.xml": httpx.Response(
+                200,
+                text="""<?xml version="1.0" encoding="utf-8"?>
+                <feed xmlns="http://www.w3.org/2005/Atom">
+                  <entry><link rel="alternate" href="https://secblog.example.top/posts/atom-1/"/></entry>
+                  <entry><link rel="alternate" href="https://www.secblog.example.top/posts/rss-1"/></entry>
+                </feed>""",
+                headers={"content-type": "application/atom+xml"},
+            ),
+        }
+        with _mock_client(routes) as client:
+            res = discover_blog_articles(f"{base}/", client=client, delay=0.0)
+
+        self.assertIsInstance(res, DiscoveryResult)
+        self.assertEqual(res.domain, "secblog.example.top")
+        self.assertFalse(res.reprint_prohibited)
+        self.assertEqual(
+            set(res.article_urls),
+            {
+                "https://secblog.example.top/posts/rss-1",
+                "https://secblog.example.top/posts/atom-1",
+            },
+        )
+        self.assertTrue(len(res.feeds_checked) >= 2)
+
+    def test_nested_sitemapindex(self) -> None:
+        base = "https://mapblog.example.top"
+        routes = {
+            f"{base}/": httpx.Response(200, text="<html><body><p>Blog</p></body></html>"),
+            f"{base}/robots.txt": httpx.Response(
+                200,
+                text=f"User-agent: *\nSitemap: {base}/sitemap_index.xml\n",
+            ),
+            f"{base}/sitemap_index.xml": httpx.Response(
+                200,
+                text=f"""<?xml version="1.0" encoding="UTF-8"?>
+                <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                  <sitemap><loc>{base}/post-sitemap.xml</loc></sitemap>
+                </sitemapindex>""",
+                headers={"content-type": "application/xml"},
+            ),
+            f"{base}/post-sitemap.xml": httpx.Response(
+                200,
+                text=f"""<?xml version="1.0" encoding="UTF-8"?>
+                <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                  <url><loc>{base}/2026/05/01/sqli-notes/</loc></url>
+                  <url><loc>{base}/tags/web/</loc></url>
+                  <url><loc>{base}/assets/logo.png</loc></url>
+                </urlset>""",
+                headers={"content-type": "application/xml"},
+            ),
+        }
+        with _mock_client(routes) as client:
+            res = discover_blog_articles(f"{base}/", client=client, delay=0.0)
+
+        self.assertEqual(res.article_urls, [f"{base}/2026/05/01/sqli-notes"])
+        self.assertTrue(any("post-sitemap.xml" in s for s in res.sitemaps_checked))
+
+    def test_html_archives_pagination_and_typecho_preservation(self) -> None:
+        base = "https://typecho.example.top"
+        routes = {
+            f"{base}/": httpx.Response(
+                200,
+                text='<html><body><a href="/archives/">归档</a></body></html>',
+            ),
+            f"{base}/archives/": httpx.Response(
+                200,
+                text="""<html><body>
+                <article><h2 class="post-title"><a href="/archives/123/">SQL注入分析</a></h2></article>
+                <article><h2 class="post-title"><a href="/archives/456.html">SSRF绕过</a></h2></article>
+                <div class="archive-item"><a href="/pages/about">关于页面文章</a></div>
+                <a href="/archives/2026/">2026归档</a>
+                <a href="/category/web/">Web分类</a>
+                <div class="pagination"><a rel="next" href="/archives/page/2/">下一页</a></div>
+                </body></html>""",
+            ),
+            f"{base}/archives/page/2/": httpx.Response(
+                200,
+                text="""<html><body>
+                <article><h2 class="post-title"><a href="/archives/789/">内网渗透笔记</a></h2></article>
+                </body></html>""",
+            ),
+        }
+        with _mock_client(routes) as client:
+            res = discover_blog_articles(f"{base}/archives/", client=client, delay=0.0)
+
+        self.assertEqual(
+            set(res.article_urls),
+            {
+                f"{base}/archives/123",
+                f"{base}/archives/456.html",
+                f"{base}/pages/about",
+                f"{base}/archives/789",
+            },
+        )
+        self.assertNotIn(f"{base}/archives", res.article_urls)
+        self.assertNotIn(f"{base}/archives/page/2", res.article_urls)
+        self.assertNotIn(f"{base}/archives/2026", res.article_urls)
+        self.assertNotIn(f"{base}/category/web", res.article_urls)
+
+    def test_subpath_blog_and_unreachable_recording(self) -> None:
+        base = "https://user.github.io/blog"
+        routes = {
+            f"{base}/": httpx.Response(
+                200,
+                text="""<html><head>
+                <link rel="alternate" type="application/rss+xml" href="/blog/index.xml">
+                </head><body><a href="/blog/archives/">Archive</a></body></html>""",
+            ),
+            f"{base}/index.xml": httpx.Response(
+                200,
+                text=f"""<?xml version="1.0"?>
+                <rss version="2.0"><channel>
+                <item><link>{base}/posts/subpath-post-1/</link></item>
+                </channel></rss>""",
+            ),
+            f"{base}/archives/": httpx.Response(
+                200,
+                text="""<html><body>
+                <a class="post-link" href="/blog/posts/subpath-post-2/">Post 2</a>
+                <a rel="next" href="/blog/archives/page/2/">Next</a>
+                </body></html>""",
+            ),
+            f"{base}/archives/page/2/": httpx.Response(500, text="Server Error"),
+            "https://user.github.io/rss.xml": httpx.ConnectError("connection refused"),
+        }
+        with _mock_client(routes) as client:
+            res = discover_blog_articles(f"{base}/", client=client, delay=0.0)
+
+        self.assertEqual(
+            set(res.article_urls),
+            {
+                f"{base}/posts/subpath-post-1",
+                f"{base}/posts/subpath-post-2",
+            },
+        )
+        self.assertTrue(
+            any("archives/page/2" in u for u, _ in res.unreachable),
+            f"Expected failing page/2 in unreachable, got {res.unreachable}",
+        )
+
+    def test_blog_wide_reprint_prohibition(self) -> None:
+        base = "https://noarchive.example.top"
+        routes = {
+            f"{base}/": httpx.Response(
+                200,
+                text='<html><body><div class="copyright-info">全站文章未经授权，严禁转载</div></body></html>',
+            ),
+        }
+        with _mock_client(routes) as client:
+            res = discover_blog_articles(f"{base}/", client=client, delay=0.0)
+
+        self.assertTrue(res.reprint_prohibited)
+        self.assertTrue(bool(res.reprint_reason))
+
+
+class TestDiscoverFriendLinksAndEvaluate(unittest.TestCase):
+    def test_discover_friend_links_filtering(self) -> None:
+        base = "https://myblog.example.top"
+        routes = {
+            f"{base}/": httpx.Response(
+                200,
+                text="""<html><body>
+                <nav><a href="https://nav-only.example.org/">Nav Chrome</a><a href="/friends/">友链</a></nav>
+                <main><p>欢迎</p></main>
+                <footer>
+                  <a href="https://hexo.io/">Hexo</a>
+                  <a href="https://beian.miit.gov.cn/">ICP备案</a>
+                  <a href="https://travellings.cn/">开往</a>
+                  <a href="https://footer-only.example.org/">Footer Chrome</a>
+                </footer>
+                </body></html>""",
+            ),
+            f"{base}/friends/": httpx.Response(
+                200,
+                text="""<html><body>
+                <nav><a href="https://nav-chrome.example.org/">Nav Link</a></nav>
+                <main class="post-content">
+                  <h2>友情链接</h2>
+                  <ul>
+                    <li><a href="https://friend1.github.io/">Friend One</a></li>
+                    <li><a href="https://secnote.top/">SecNote</a></li>
+                    <li><a href="https://github.com/someone/my-repo">GitHub Repo</a></li>
+                    <li><a href="https://xz.aliyun.com/u/123">Xianzhi</a></li>
+                    <li><a href="https://blog.csdn.net/secuser">CSDN</a></li>
+                    <li><a href="https://x.com/secuser">X</a></li>
+                    <li><a href="https://t.me/secgroup">Telegram</a></li>
+                    <li><a href="https://travellings.cn/go.html">Travellings</a></li>
+                    <li><a href="https://hexo.io/">Hexo</a></li>
+                    <li><a href="https://beian.miit.gov.cn/">Beian</a></li>
+                    <li><a href="https://myblog.example.top/about/">Self</a></li>
+                  </ul>
+                </main>
+                <footer><a href="https://footer-chrome.example.org/">Theme</a></footer>
+                </body></html>""",
+            ),
+        }
+        blocklist = load_blocklist()
+        with _mock_client(routes) as client:
+            friends = discover_friend_links(f"{base}/", client=client, blocklist=blocklist, delay=0.0)
+
+        self.assertTrue(all(isinstance(f, FriendLinkCandidate) for f in friends))
+        domains = {f.domain for f in friends}
+        self.assertIn("friend1.github.io", domains)
+        self.assertIn("secnote.top", domains)
+        for excluded in (
+            "github.com",
+            "xz.aliyun.com",
+            "blog.csdn.net",
+            "x.com",
+            "t.me",
+            "travellings.cn",
+            "hexo.io",
+            "beian.miit.gov.cn",
+            "myblog.example.top",
+            "footer-only.example.org",
+            "nav-chrome.example.org",
+            "footer-chrome.example.org",
+        ):
+            self.assertNotIn(excluded, domains, f"{excluded} should be filtered out")
+
+    def test_evaluate_blog_candidate(self) -> None:
+        blocklist = load_blocklist()
+
+        # 1. Multi-user portals rejected
+        for portal_url in ("https://www.cnblogs.com/secuser/", "https://www.yuque.com/secnote"):
+            with self.subTest(portal=portal_url):
+                with _mock_client({}) as client:
+                    ev = evaluate_blog_candidate(portal_url, client=client, blocklist=blocklist, delay=0.0)
+                self.assertIsInstance(ev, BlogEvaluation)
+                self.assertFalse(ev.allowed)
+                self.assertTrue(bool(ev.reject_reason))
+
+        # 2. Prohibits reprinting on /about/
+        about_ban_base = "https://aboutban.example.top"
+        about_ban_routes = {
+            f"{about_ban_base}/": httpx.Response(
+                200,
+                text="""<html lang="zh-CN"><head><title>AboutBan Blog</title></head>
+                <body><a href="/about/">关于</a><a href="/posts/p1/">CVE-2026-0001 漏洞分析</a></body></html>""",
+            ),
+            f"{about_ban_base}/about/": httpx.Response(
+                200,
+                text='<html><body><div class="post-content"><p>本站所有文章未经授权，禁止转载。</p></div></body></html>',
+            ),
+        }
+        with _mock_client(about_ban_routes) as client:
+            ev_ban = evaluate_blog_candidate(
+                f"{about_ban_base}/", client=client, blocklist=blocklist, delay=0.0
+            )
+        self.assertFalse(ev_ban.allowed)
+        self.assertTrue(bool(ev_ban.reject_reason))
+
+        # 3. Qualifying Simplified Chinese cybersecurity blog
+        good_base = "https://chinesesec.example.top"
+        good_routes = {
+            f"{good_base}/": httpx.Response(
+                200,
+                text="""<!DOCTYPE html><html lang="zh-CN">
+                <head>
+                  <title>玄武安全笔记</title>
+                  <meta name="author" content="XuanWu">
+                  <meta name="generator" content="Hugo 0.130.0">
+                  <link rel="alternate" type="application/rss+xml" href="/index.xml">
+                </head>
+                <body>
+                  <p>专注于 Web安全、Java代码审计、反序列化漏洞分析与渗透测试笔记。</p>
+                  <article><h2><a href="/posts/java-rce/">Fastjson 反序列化 CVE 漏洞分析</a></h2></article>
+                  <article><h2><a href="/posts/bypass/">WAF 绕过与内存马研究</a></h2></article>
+                </body></html>""",
+            ),
+            f"{good_base}/index.xml": httpx.Response(
+                200,
+                text=f"""<?xml version="1.0"?><rss version="2.0"><channel>
+                <item><title>Fastjson 反序列化 CVE 漏洞分析</title><link>{good_base}/posts/java-rce/</link></item>
+                <item><title>WAF 绕过与内存马研究</title><link>{good_base}/posts/bypass/</link></item>
+                </channel></rss>""",
+            ),
+            f"{good_base}/posts/java-rce/": httpx.Response(
+                200,
+                text="<html><body><article><p>本文深入分析反序列化漏洞原理与安全修复方案，包含代码审计细节。</p></article></body></html>",
+            ),
+        }
+        with _mock_client(good_routes) as client:
+            ev_good = evaluate_blog_candidate(
+                f"{good_base}/", client=client, blocklist=blocklist, delay=0.0
+            )
+        self.assertTrue(ev_good.reachable)
+        self.assertTrue(ev_good.allowed)
+        self.assertTrue(ev_good.is_chinese_sec_blog)
+        self.assertGreaterEqual(ev_good.sample_post_count, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import re
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -237,3 +239,179 @@ def iter_articles(articles_dir: Path = ARTICLES_DIR) -> list[ArticleRecord]:
             )
         )
     return records
+
+
+_IGNORED_SIZE_DIRS = {
+    ".venv",
+    "venv",
+    "__pycache__",
+    ".pytest_cache",
+    "tmp",
+    "temp",
+    "saved_pages",
+    "htmlcov",
+    ".vscode",
+    ".idea",
+}
+
+_IGNORED_SIZE_FILES = {
+    "urls.txt",
+    ".coverage",
+    ".DS_Store",
+    "Thumbs.db",
+    "desktop.ini",
+}
+
+
+def _is_ignored_scratch_file(name: str) -> bool:
+    low = name.lower()
+    if name in _IGNORED_SIZE_FILES or low in {".ds_store", "thumbs.db", "desktop.ini", "urls.txt", ".coverage"}:
+        return True
+    if low == ".env" or low.startswith(".env."):
+        return True
+    if low.endswith((".token", ".tmp", ".pyc", ".pyo")):
+        return True
+    return False
+
+
+def _dir_size_bytes(directory: Path) -> int:
+    total = 0
+    if not directory.exists():
+        return 0
+    for root, _, files in os.walk(directory, followlinks=False):
+        for fname in files:
+            fpath = Path(root) / fname
+            try:
+                if not fpath.is_symlink():
+                    total += fpath.stat().st_size
+            except OSError:
+                continue
+    return total
+
+
+def _get_uncommitted_articles_bytes(repo_root: Path) -> int:
+    git_dir = repo_root / ".git"
+    if not git_dir.exists():
+        return 0
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(repo_root), "status", "--porcelain", "-z", "-uall", "--", "articles"],
+            capture_output=True,
+            timeout=15,
+            check=False,
+        )
+        if proc.returncode != 0:
+            return 0
+        raw = proc.stdout.decode("utf-8", errors="replace")
+    except Exception:
+        return 0
+
+    total = 0
+    tokens = raw.split("\0")
+    i = 0
+    seen: set[str] = set()
+    while i < len(tokens):
+        entry = tokens[i]
+        i += 1
+        if len(entry) < 4:
+            continue
+        status = entry[:2]
+        rel_path = entry[3:]
+        # Renamed/copied entries have an extra NUL-separated source path
+        if status[0] in ("R", "C") or status[1] in ("R", "C"):
+            if i < len(tokens):
+                i += 1
+        if "D" in status:
+            continue
+        if rel_path in seen:
+            continue
+        seen.add(rel_path)
+        target = repo_root / rel_path
+        try:
+            if target.is_file() and not target.is_symlink():
+                total += target.stat().st_size
+            elif target.is_dir() and not target.is_symlink():
+                total += _dir_size_bytes(target)
+        except OSError:
+            continue
+    return total
+
+
+def get_repo_size_bytes(repo_root: Path = REPO_ROOT) -> dict[str, int]:
+    """Measure repository size in decimal bytes, excluding .venv and gitignored scratch."""
+    git_bytes = _dir_size_bytes(repo_root / ".git")
+    working_tree_bytes = 0
+
+    if repo_root.exists():
+        for root, dirs, files in os.walk(repo_root, followlinks=False):
+            dirs[:] = [
+                d for d in dirs
+                if d != ".git" and d not in _IGNORED_SIZE_DIRS and not Path(root, d).is_symlink()
+            ]
+            for fname in files:
+                if _is_ignored_scratch_file(fname):
+                    continue
+                fpath = Path(root) / fname
+                try:
+                    if not fpath.is_symlink():
+                        working_tree_bytes += fpath.stat().st_size
+                except OSError:
+                    continue
+
+    uncommitted_articles_bytes = _get_uncommitted_articles_bytes(repo_root)
+    total_bytes = git_bytes + working_tree_bytes
+    projected_post_commit_bytes = total_bytes + uncommitted_articles_bytes
+    return {
+        "git_bytes": git_bytes,
+        "working_tree_bytes": working_tree_bytes,
+        "uncommitted_articles_bytes": uncommitted_articles_bytes,
+        "total_bytes": total_bytes,
+        "projected_post_commit_bytes": projected_post_commit_bytes,
+    }
+
+
+_CREDENTIAL_URL_RE = re.compile(r"https?://[^/\s:@]+:[^/\s@]+@|https?://[^/\s@]*(?:token|auth|pat)[^/\s@]*@", re.IGNORECASE)
+_TOKEN_SECRET_RE = re.compile(r"(?:ghp_[A-Za-z0-9_]{10,}|github_pat_[A-Za-z0-9_]{10,}|gho_[A-Za-z0-9_]{10,}|ghu_[A-Za-z0-9_]{10,}|ghs_[A-Za-z0-9_]{10,})")
+
+
+def check_credential_hygiene(repo_root: Path = REPO_ROOT) -> list[str]:
+    """Verify .git/config and git-tracked files contain no embedded credentials or secret files."""
+    git_dir = repo_root / ".git"
+    if not git_dir.exists():
+        return []
+
+    issues: list[str] = []
+    git_config = git_dir / "config"
+    if git_config.is_file():
+        cfg_text = git_config.read_text(encoding="utf-8", errors="replace")
+        for line_no, line in enumerate(cfg_text.splitlines(), start=1):
+            stripped = line.strip()
+            if _CREDENTIAL_URL_RE.search(stripped):
+                issues.append(f".git/config:{line_no}: 发现内嵌凭据或 Token 的远程 URL")
+            elif _TOKEN_SECRET_RE.search(stripped):
+                issues.append(f".git/config:{line_no}: 发现疑似 GitHub Token")
+
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(repo_root), "ls-files", "-z"],
+            capture_output=True,
+            timeout=15,
+            check=False,
+        )
+        if proc.returncode == 0:
+            tracked = proc.stdout.decode("utf-8", errors="replace").split("\0")
+            for rel_path in tracked:
+                if not rel_path:
+                    continue
+                name = Path(rel_path).name.lower()
+                if (
+                    name == ".env"
+                    or (name.startswith(".env.") and not name.endswith((".example", ".sample", ".template")))
+                    or name.endswith(".token")
+                    or name in {"credentials.json", "secrets.json", "id_rsa", "id_ed25519"}
+                ):
+                    issues.append(f"{rel_path}: 敏感凭据/环境文件不应被 Git 跟踪")
+    except Exception:
+        pass
+
+    return issues

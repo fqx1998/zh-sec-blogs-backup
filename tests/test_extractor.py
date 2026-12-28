@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from scripts.extractor import extract_article
+from scripts.extractor import detect_reprint_prohibition, extract_article
 
 HEXO_FLUID_HTML = """<!DOCTYPE html>
 <html lang="zh-CN">
@@ -125,6 +125,101 @@ class TestExtractor(unittest.TestCase):
         self.assertEqual(res.tags, ["Docker逃逸", "容器安全"])
         self.assertIn("```bash", res.markdown_body)
         self.assertIn("ls -la /.dockerenv\ncat /proc/1/cgroup", res.markdown_body)
+
+    def test_detect_reprint_prohibition_cases(self) -> None:
+        cases = [
+            (
+                "meta robots noarchive",
+                '<html><head><meta name="robots" content="noindex, noarchive"></head><body><p>正文</p></body></html>',
+                True,
+            ),
+            (
+                "simplified post-copyright",
+                '<html><body><article><p>正文内容</p><div class="post-copyright">未经授权，严禁转载</div></article></body></html>',
+                True,
+            ),
+            (
+                "traditional footer",
+                '<html><body><footer><p>本站原創技術文章，嚴禁轉載與任何形式鏡像。</p></footer></body></html>',
+                True,
+            ),
+            (
+                "copyright-info simplified",
+                '<html><body><div class="copyright-info">版权声明：本文禁止任何形式的转载或归档。</div></body></html>',
+                True,
+            ),
+            (
+                "negation fei-bing-jinzhi",
+                '<html><body><div class="post-copyright">说明：本文并非禁止转载，欢迎分享交流。</div></body></html>',
+                False,
+            ),
+            (
+                "negation bu-jinzhi",
+                '<html><body><footer>本文不禁止转载，只需注明作者与出处。</footer></body></html>',
+                False,
+            ),
+            (
+                "permissive cc-by-nc-sa",
+                '<html><body><div class="post-copyright">采用 CC BY-NC-SA 4.0 协议，禁止商业转载，非商业转载请注明出处。</div></body></html>',
+                False,
+            ),
+            (
+                "permissive non-commercial",
+                '<html><body><footer>禁止用于商业用途，允许转载，转载请保留原文链接。</footer></body></html>',
+                False,
+            ),
+            (
+                "code block false positive avoidance",
+                '<html><body><article><p>分析爬虫协议：</p><code>禁止转载</code><pre>未经授权，严禁转载</pre></article></body></html>',
+                False,
+            ),
+        ]
+        for label, html_doc, expected in cases:
+            with self.subTest(label=label):
+                prohibited, reason = detect_reprint_prohibition(html_doc)
+                self.assertEqual(prohibited, expected)
+                if expected:
+                    self.assertTrue(bool(reason))
+                else:
+                    self.assertEqual(reason, "")
+
+    def test_jsonld_date_published_and_lazy_image_fallbacks(self) -> None:
+        html_doc = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>JSON-LD 与懒加载图片测试</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "JSON-LD 与懒加载图片测试",
+      "datePublished": "2026-07-15T14:20:00+08:00"
+    }
+  </script>
+</head>
+<body>
+  <article class="post-content">
+    <p>这是一篇用于验证 JSON-LD 发布时间回退与多种懒加载图片属性解析逻辑的安全技术文章，正文长度充足。</p>
+    <p><img data-lazyload="/img/lazy1.png" src="/img/loading.gif" alt="lazy1"></p>
+    <p><img data-echo="https://cdn.example.top/echo.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="echo"></p>
+    <picture>
+      <source srcset="/img/pic.webp 1x, /img/pic2x.webp 2x">
+      <img src="/img/placeholder.gif" alt="pic">
+    </picture>
+  </article>
+</body>
+</html>
+"""
+        res = extract_article(html_doc, "https://example.top/posts/vuln-note/")
+        self.assertEqual(res.published_at, "2026-07-15")
+        self.assertEqual(
+            res.image_urls,
+            [
+                "https://example.top/img/lazy1.png",
+                "https://cdn.example.top/echo.webp",
+                "https://example.top/img/pic.webp",
+            ],
+        )
 
 
 if __name__ == "__main__":

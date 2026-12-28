@@ -10,6 +10,7 @@ With readability-lxml fallback for custom sites.
 from __future__ import annotations
 
 import html as html_lib
+import json
 import re
 from dataclasses import dataclass, field
 from typing import Any
@@ -118,6 +119,45 @@ class ExtractedArticle:
     image_urls: list[str] = field(default_factory=list)
 
 
+REPRINT_PROHIBITION_RE = re.compile(
+    r"(?:未经(?:授权|允许|许可|授權|允許|許可)[，,\s]*)?"
+    r"(?<!并非)(?<!非)(?<!不)"
+    r"(?:禁止|严禁|谢绝|不得|请勿|拒绝|嚴禁|謝絕|請勿|拒絕)"
+    r"(?:任何|一切)?(?:形式|方式)?(?:的)?"
+    r"(?:转载|镜像|归档|轉載|鏡像|歸檔)"
+)
+
+
+def detect_reprint_prohibition(html_content: str) -> tuple[bool, str]:
+    """Detect explicit non-reprint / noarchive notices in raw HTML before noise removal."""
+    if not html_content or not html_content.strip():
+        return False, ""
+
+    soup = BeautifulSoup(html_content, "lxml")
+
+    for meta in soup.find_all("meta"):
+        name = str(meta.get("name") or "").strip().lower()
+        if name == "robots":
+            content = str(meta.get("content") or "")
+            if re.search(r"\bnoarchive\b", content, re.IGNORECASE):
+                return True, "meta robots noarchive"
+
+    for tag in soup.find_all(["script", "style", "pre", "code"]):
+        tag.decompose()
+
+    for block in soup.find_all(
+        ["p", "div", "li", "section", "footer", "header", "article", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6", "br", "tr", "td", "th"]
+    ):
+        block.append("\n")
+
+    text = re.sub(r"[ \t\r\f\v]+", " ", soup.get_text())
+    match = REPRINT_PROHIBITION_RE.search(text)
+    if match:
+        return True, match.group(0).strip()
+
+    return False, ""
+
+
 def _clean_text(value: str | None) -> str:
     if not value:
         return ""
@@ -194,9 +234,46 @@ def _extract_published_at(soup: BeautifulSoup, source_url: str) -> str:
             dt = _extract_date_str(str(candidate or ""))
             if dt:
                 return dt
+    # JSON-LD fallback (<script type="application/ld+json">)
+    for script in soup.find_all("script", attrs={"type": re.compile(r"application/ld\+json", re.I)}):
+        raw_json = script.string or script.get_text()
+        if not raw_json or not raw_json.strip():
+            continue
+        try:
+            payload = json.loads(raw_json)
+        except Exception:
+            continue
+        dt = _extract_date_from_json_ld(payload)
+        if dt:
+            return dt
+    # Visible post-meta / post-date fallback
+    for node in soup.select(".post-meta, .post-date"):
+        dt = _extract_date_str(node.get_text(" ", strip=True))
+        if dt:
+            return dt
     # Fallback: date embedded in URL path like /2026/05/13/slug/ or /2026-05-29-slug/
     dt = _extract_date_str(source_url)
     return dt
+
+
+def _extract_date_from_json_ld(payload: Any) -> str:
+    if isinstance(payload, list):
+        for item in payload:
+            dt = _extract_date_from_json_ld(item)
+            if dt:
+                return dt
+        return ""
+    if isinstance(payload, dict):
+        for key in ("datePublished", "dateCreated"):
+            val = payload.get(key)
+            if isinstance(val, str):
+                dt = _extract_date_str(val)
+                if dt:
+                    return dt
+        graph = payload.get("@graph")
+        if graph is not None:
+            return _extract_date_from_json_ld(graph)
+    return ""
 
 
 def _extract_tags(soup: BeautifulSoup) -> list[str]:
@@ -403,7 +480,16 @@ def _replace_with_clean_pre(target: Tag, soup: BeautifulSoup, code_text: str, la
 def _resolve_image_src(img: Tag, base_url: str) -> str:
     """Resolve real image URL from lazy-loading attributes, ignoring loading placeholders."""
     candidates: list[str] = []
-    for attr in ("data-original", "data-src", "data-lazy-src", "data-actualsrc", "data-url", "src"):
+    for attr in (
+        "data-original",
+        "data-src",
+        "data-lazy-src",
+        "data-lazyload",
+        "data-echo",
+        "data-actualsrc",
+        "data-url",
+        "src",
+    ):
         val = img.get(attr)
         if val and str(val).strip():
             candidates.append(str(val).strip())
@@ -411,9 +497,21 @@ def _resolve_image_src(img: Tag, base_url: str) -> str:
     # Check srcset only as last resort (Hexo Fluid puts /img/loading.gif in srcset!)
     srcset = img.get("srcset") or img.get("data-srcset")
     if srcset:
-        first_src = str(srcset).split(",")[0].strip().split()[0]
-        if first_src:
-            candidates.append(first_src)
+        for entry in str(srcset).split(","):
+            tokens = entry.strip().split()
+            if tokens:
+                candidates.append(tokens[0])
+
+    # Check <picture><source srcset=...> fallback when <img> only holds a placeholder
+    picture_parent = img.find_parent("picture")
+    if picture_parent:
+        for source_tag in picture_parent.find_all("source"):
+            s_val = source_tag.get("srcset") or source_tag.get("data-srcset")
+            if s_val:
+                for entry in str(s_val).split(","):
+                    tokens = entry.strip().split()
+                    if tokens:
+                        candidates.append(tokens[0])
 
     for cand in candidates:
         low = cand.lower()

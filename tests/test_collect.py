@@ -3,15 +3,25 @@
 from __future__ import annotations
 
 import io
+import json
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import httpx
 from PIL import Image
 
-from scripts.collect import CollectError, collect_one
+from scripts import collect as collect_mod
+from scripts.collect import (
+    BlockedDomainError,
+    CollectError,
+    DuplicateArticleError,
+    NonReprintError,
+    RepoBudgetError,
+    collect_one,
+)
 from scripts.common import REPO_ROOT
 
 
@@ -121,6 +131,278 @@ class TestCollect(unittest.TestCase):
         # Auto-category should match 01-web-security via Java安全/反序列化
         self.assertEqual(res["category"], "01-web-security")
         self.assertTrue(Path(res["index_path"]).exists())
+
+    def test_exception_hierarchy(self) -> None:
+        for exc_cls in (DuplicateArticleError, NonReprintError, BlockedDomainError, RepoBudgetError):
+            self.assertTrue(issubclass(exc_cls, CollectError))
+
+    def test_non_reprint_error_on_prohibited_html(self) -> None:
+        prohibited_html = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>禁止转载测试文章</title>
+  <meta name="author" content="StrictAuthor">
+  <meta property="article:published_time" content="2026-06-05T10:00:00+08:00">
+</head>
+<body>
+  <article class="post-content">
+    <p>这是一篇包含足够长正文的测试文章，用于验证在开启抓取时能准确识别版权禁止转载声明并中止归档。</p>
+    <div class="post-copyright">版权声明：本文未经授权，严禁转载。</div>
+  </article>
+</body>
+</html>
+"""
+        def _handler(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(200, text=prohibited_html, headers={"content-type": "text/html; charset=utf-8"})
+
+        with httpx.Client(transport=httpx.MockTransport(_handler), follow_redirects=True) as client:
+            with self.assertRaises(NonReprintError):
+                collect_one(
+                    "https://strict.example.org/posts/no-reprint/",
+                    allow_blocked=True,
+                    repo_root=self.tmp_dir,
+                    http_client=client,
+                )
+        self.assertEqual(list((self.tmp_dir / "articles").glob("*/*/index.md")), [])
+
+    def test_redirect_rechecks_blocklist_and_non_reprint(self) -> None:
+        blogs_yml = self.tmp_dir / "config" / "blogs.yml"
+        blogs_yml.write_text(
+            blogs_yml.read_text(encoding="utf-8")
+            + """
+  - domain: optout.example.org
+    author: OptOut
+    blog_name: "OptOut Blog"
+    blog_url: "https://optout.example.org/"
+    allow_archive: false
+    skip_reason: "全站声明禁止转载"
+""",
+            encoding="utf-8",
+        )
+        prohibited_html = SAMPLE_POST_HTML.replace(
+            "</body>", '<div class="post-copyright">本文禁止转载</div></body>'
+        )
+
+        def _handler(request: httpx.Request) -> httpx.Response:
+            url = str(request.url)
+            if url == "https://short.example.org/to-forum":
+                return httpx.Response(302, headers={"Location": "https://xz.aliyun.com/t/77777"})
+            if url == "https://short.example.org/to-optout":
+                return httpx.Response(302, headers={"Location": "https://optout.example.org/posts/1"})
+            if url == "https://short.example.org/to-ban-html":
+                return httpx.Response(302, headers={"Location": "https://other.example.org/posts/2"})
+            if url == "https://other.example.org/posts/2":
+                return httpx.Response(200, text=prohibited_html, headers={"content-type": "text/html"})
+            return httpx.Response(200, text=SAMPLE_POST_HTML, headers={"content-type": "text/html"})
+
+        with httpx.Client(transport=httpx.MockTransport(_handler), follow_redirects=True) as client:
+            with self.assertRaises(BlockedDomainError):
+                collect_one(
+                    "https://short.example.org/to-forum",
+                    repo_root=self.tmp_dir,
+                    http_client=client,
+                )
+            with self.assertRaises(NonReprintError):
+                collect_one(
+                    "https://short.example.org/to-optout",
+                    repo_root=self.tmp_dir,
+                    http_client=client,
+                )
+            with self.assertRaises(NonReprintError):
+                collect_one(
+                    "https://short.example.org/to-ban-html",
+                    repo_root=self.tmp_dir,
+                    http_client=client,
+                )
+
+    def test_duplicate_error_and_batch_skip_existing_with_report(self) -> None:
+        # Pre-archive one article so batch run sees a duplicate
+        existing_url = "https://alice-sec.example.org/2026/06/01/existing-post"
+        collect_one(
+            existing_url,
+            category="01-web-security",
+            repo_root=self.tmp_dir,
+            http_client=self.mock_client,
+        )
+        with self.assertRaises(DuplicateArticleError):
+            collect_one(
+                existing_url,
+                category="01-web-security",
+                repo_root=self.tmp_dir,
+                http_client=self.mock_client,
+            )
+
+        png_data = _make_png_bytes(400, 200)
+        new_html = SAMPLE_POST_HTML.replace("测试独立博客漏洞分析", "批量新增安全分析")
+        ban_html = SAMPLE_POST_HTML.replace(
+            "</body>", "<footer>未经授权，严禁转载</footer></body>"
+        )
+
+        def _batch_handler(request: httpx.Request) -> httpx.Response:
+            url = str(request.url)
+            if url.endswith(".png"):
+                return httpx.Response(200, content=png_data, headers={"content-type": "image/png"})
+            if "non-reprint" in url:
+                return httpx.Response(200, text=ban_html, headers={"content-type": "text/html"})
+            if "unreachable" in url:
+                return httpx.Response(500, text="Internal Server Error")
+            return httpx.Response(200, text=new_html, headers={"content-type": "text/html"})
+
+        orig_client = httpx.Client
+
+        def _make_mock_client(*args, **kwargs):
+            kwargs["transport"] = httpx.MockTransport(_batch_handler)
+            kwargs.setdefault("follow_redirects", True)
+            return orig_client(*args, **kwargs)
+
+        batch_ok = self.tmp_dir / "batch_ok.txt"
+        batch_ok.write_text(
+            "\n".join(
+                [
+                    existing_url,
+                    "https://alice-sec.example.org/2026/06/02/new-post",
+                    "https://alice-sec.example.org/2026/06/03/non-reprint",
+                    "https://xz.aliyun.com/t/12345",
+                ]
+            ),
+            encoding="utf-8",
+        )
+        report_ok = self.tmp_dir / "report_ok.json"
+
+        with (
+            mock.patch.object(collect_mod, "REPO_ROOT", self.tmp_dir),
+            mock.patch("httpx.Client", side_effect=_make_mock_client),
+        ):
+            rc_ok = collect_mod.main(
+                [
+                    "--batch",
+                    str(batch_ok),
+                    "--skip-existing",
+                    "--skip-index",
+                    "--delay",
+                    "0",
+                    "--report",
+                    str(report_ok),
+                ]
+            )
+
+        self.assertEqual(rc_ok, 0)
+        data_ok = json.loads(report_ok.read_text(encoding="utf-8"))
+        self.assertEqual(len(data_ok["archived"]), 1)
+        self.assertEqual(len(data_ok["skipped_existing"]), 1)
+        self.assertEqual(len(data_ok["skipped_non_reprint"]), 1)
+        self.assertEqual(len(data_ok["skipped_blocked"]), 1)
+        self.assertEqual(data_ok["unreachable"], [])
+        self.assertGreater(data_ok["repo_size_bytes"], 0)
+
+        # Unreachable item must be accounted for and return non-zero
+        batch_err = self.tmp_dir / "batch_err.txt"
+        batch_err.write_text("https://alice-sec.example.org/2026/06/04/unreachable\n", encoding="utf-8")
+        report_err = self.tmp_dir / "report_err.json"
+
+        with (
+            mock.patch.object(collect_mod, "REPO_ROOT", self.tmp_dir),
+            mock.patch("httpx.Client", side_effect=_make_mock_client),
+        ):
+            rc_err = collect_mod.main(
+                [
+                    "--batch",
+                    str(batch_err),
+                    "--skip-existing",
+                    "--skip-index",
+                    "--delay",
+                    "0",
+                    "--report",
+                    str(report_err),
+                ]
+            )
+        self.assertNotEqual(rc_err, 0)
+        data_err = json.loads(report_err.read_text(encoding="utf-8"))
+        self.assertEqual(len(data_err["unreachable"]), 1)
+
+    def test_repo_budget_error_stops_when_projected_bytes_exceeds_max_repo_mb(self) -> None:
+        # Create > 1 MB (1_200_000 bytes) in articles/ so --max-repo-mb 1 triggers RepoBudgetError
+        big_dir = self.tmp_dir / "articles" / "01-web-security" / "existing-big" / "images"
+        big_dir.mkdir(parents=True, exist_ok=True)
+        (big_dir / "big.webp").write_bytes(b"\x00" * 1_200_000)
+
+        batch_file = self.tmp_dir / "budget_batch.txt"
+        batch_file.write_text("https://alice-sec.example.org/2026/06/10/over-budget\n", encoding="utf-8")
+        report_file = self.tmp_dir / "budget_report.json"
+
+        orig_client = httpx.Client
+
+        def _make_mock_client(*args, **kwargs):
+            kwargs["transport"] = httpx.MockTransport(
+                lambda req: httpx.Response(200, text=SAMPLE_POST_HTML, headers={"content-type": "text/html"})
+            )
+            kwargs.setdefault("follow_redirects", True)
+            return orig_client(*args, **kwargs)
+
+        with (
+            mock.patch.object(collect_mod, "REPO_ROOT", self.tmp_dir),
+            mock.patch("httpx.Client", side_effect=_make_mock_client),
+        ):
+            rc = collect_mod.main(
+                [
+                    "--batch",
+                    str(batch_file),
+                    "--max-repo-mb",
+                    "1",
+                    "--skip-index",
+                    "--delay",
+                    "0",
+                    "--report",
+                    str(report_file),
+                ]
+            )
+
+        self.assertNotEqual(rc, 0)
+        report = json.loads(report_file.read_text(encoding="utf-8"))
+        self.assertEqual(report["archived"], [])
+        self.assertEqual(len(report["skipped_budget"]), 1)
+
+    def test_image_download_failure_preserves_original_url_and_records_failed(self) -> None:
+        html_two_imgs = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>部分图片失败容错测试</title>
+  <meta name="author" content="AliceSec">
+  <meta property="article:published_time" content="2026-06-08T10:00:00+08:00">
+</head>
+<body>
+  <div class="post-content">
+    <p>本文包含两张图片，第一张正常下载并转为 WebP，第二张 404 失败时应保留原图链接并继续完成归档。</p>
+    <p><img src="/assets/ok.png" alt="ok"></p>
+    <p><img src="/assets/broken.png" alt="broken"></p>
+  </div>
+</body>
+</html>
+"""
+        png_data = _make_png_bytes(400, 200)
+
+        def _handler(request: httpx.Request) -> httpx.Response:
+            if request.url.path == "/assets/ok.png":
+                return httpx.Response(200, content=png_data, headers={"content-type": "image/png"})
+            if request.url.path == "/assets/broken.png":
+                return httpx.Response(404, text="Not Found")
+            return httpx.Response(200, text=html_two_imgs, headers={"content-type": "text/html"})
+
+        with httpx.Client(transport=httpx.MockTransport(_handler), follow_redirects=True) as client:
+            res = collect_one(
+                "https://alice-sec.example.org/2026/06/08/partial-img/",
+                category="01-web-security",
+                repo_root=self.tmp_dir,
+                http_client=client,
+            )
+
+        self.assertEqual(res["images_total"], 2)
+        self.assertEqual(res["images_downloaded"], 1)
+        self.assertEqual(len(res["images_failed"]), 1)
+        self.assertEqual(res["images_failed"][0][0], "https://alice-sec.example.org/assets/broken.png")
+        content = Path(res["index_path"]).read_text(encoding="utf-8")
+        self.assertIn("./images/01.webp", content)
+        self.assertIn("https://alice-sec.example.org/assets/broken.png", content)
 
 
 if __name__ == "__main__":
