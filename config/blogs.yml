@@ -1486,3 +1486,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: twogoat.github.io
+    author: 两只羊
+    blog_name: twogoatの小站
+    blog_url: https://twogoat.github.io/
+    rss: ''
+    sitemap: ''
+    archives_url: https://twogoat.github.io/archives/
+    framework: hexo-next
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
