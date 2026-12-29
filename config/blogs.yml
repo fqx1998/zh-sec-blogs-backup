@@ -1294,3 +1294,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: ggsec.cn
+    author: Demon
+    blog_name: Demon
+    blog_url: https://www.ggsec.cn/
+    rss: https://www.ggsec.cn/atom.xml
+    sitemap: https://www.ggsec.cn/sitemap.xml
+    archives_url: https://www.ggsec.cn/archives/
+    framework: hexo-butterfly
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
