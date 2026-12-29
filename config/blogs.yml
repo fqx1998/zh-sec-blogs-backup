@@ -1534,3 +1534,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: wkr.moe
+    author: wkr
+    blog_name: Wankko Ree's Blog
+    blog_url: https://wkr.moe/
+    rss: https://wkr.moe/feed/
+    sitemap: https://wkr.moe/sitemap_index.xml
+    archives_url: ''
+    framework: wordpress
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
