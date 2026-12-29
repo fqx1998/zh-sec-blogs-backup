@@ -1834,3 +1834,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: aristore.top
+    author: aristore
+    blog_name: Home | Aristore
+    blog_url: https://www.aristore.top/
+    rss: ''
+    sitemap: https://www.aristore.top/sitemap.xml
+    archives_url: ''
+    framework: custom
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
