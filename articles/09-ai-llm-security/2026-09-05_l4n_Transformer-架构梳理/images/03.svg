@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" font-family="SFMono-Regular, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13">
+  <style>
+    .ok   { fill:#1c2b40; stroke:#3a4250; stroke-width:1; }
+    .no   { fill:#13161b; stroke:#262c36; stroke-width:1; }
+    .now  { fill:#1c2b40; stroke:#58a6ff; stroke-width:1.6; }
+    .t    { fill:#d2d8e1; text-anchor:middle; dominant-baseline:middle; }
+    .dim  { fill:#4a5260; text-anchor:middle; dominant-baseline:middle; font-size:12; }
+    .lab  { fill:#7f8a9a; text-anchor:middle; dominant-baseline:middle; font-size:12; }
+    .m    { fill:#7f8a9a; font-size:12; }
+    .hl   { fill:#58a6ff; font-size:12; }
+    .cache{ fill:none; stroke:#58a6ff; stroke-width:1.2; stroke-dasharray:4 3; rx:6; }
+  </style>
+
+  <!-- column labels -->
+  <text class="lab" x="90"  y="40">k1</text>
+  <text class="lab" x="140" y="40">k2</text>
+  <text class="lab" x="190" y="40">k3</text>
+  <text class="lab" x="240" y="40">k4</text>
+  <text class="lab" x="290" y="40">k5</text>
+
+  <!-- rows -->
+  <text class="lab" x="50" y="80">q1</text>
+  <rect class="ok" x="65" y="58" width="48" height="44"/><text class="t" x="89" y="80">·</text>
+  <rect class="no" x="115" y="58" width="48" height="44"/><text class="dim" x="139" y="80">−∞</text>
+  <rect class="no" x="165" y="58" width="48" height="44"/><text class="dim" x="189" y="80">−∞</text>
+  <rect class="no" x="215" y="58" width="48" height="44"/><text class="dim" x="239" y="80">−∞</text>
+  <rect class="no" x="265" y="58" width="48" height="44"/><text class="dim" x="289" y="80">−∞</text>
+
+  <text class="lab" x="50" y="130">q2</text>
+  <rect class="ok" x="65" y="108" width="48" height="44"/><text class="t" x="89" y="130">·</text>
+  <rect class="ok" x="115" y="108" width="48" height="44"/><text class="t" x="139" y="130">·</text>
+  <rect class="no" x="165" y="108" width="48" height="44"/><text class="dim" x="189" y="130">−∞</text>
+  <rect class="no" x="215" y="108" width="48" height="44"/><text class="dim" x="239" y="130">−∞</text>
+  <rect class="no" x="265" y="108" width="48" height="44"/><text class="dim" x="289" y="130">−∞</text>
+
+  <text class="lab" x="50" y="180">q3</text>
+  <rect class="ok" x="65" y="158" width="48" height="44"/><text class="t" x="89" y="180">·</text>
+  <rect class="ok" x="115" y="158" width="48" height="44"/><text class="t" x="139" y="180">·</text>
+  <rect class="ok" x="165" y="158" width="48" height="44"/><text class="t" x="189" y="180">·</text>
+  <rect class="no" x="215" y="158" width="48" height="44"/><text class="dim" x="239" y="180">−∞</text>
+  <rect class="no" x="265" y="158" width="48" height="44"/><text class="dim" x="289" y="180">−∞</text>
+
+  <text class="lab" x="50" y="230">q4</text>
+  <rect class="ok" x="65" y="208" width="48" height="44"/><text class="t" x="89" y="230">·</text>
+  <rect class="ok" x="115" y="208" width="48" height="44"/><text class="t" x="139" y="230">·</text>
+  <rect class="ok" x="165" y="208" width="48" height="44"/><text class="t" x="189" y="230">·</text>
+  <rect class="ok" x="215" y="208" width="48" height="44"/><text class="t" x="239" y="230">·</text>
+  <rect class="no" x="265" y="208" width="48" height="44"/><text class="dim" x="289" y="230">−∞</text>
+
+  <text class="lab" x="50" y="280">q5</text>
+  <rect class="now" x="65" y="258" width="48" height="44"/><text class="t" x="89" y="280">·</text>
+  <rect class="now" x="115" y="258" width="48" height="44"/><text class="t" x="139" y="280">·</text>
+  <rect class="now" x="165" y="258" width="48" height="44"/><text class="t" x="189" y="280">·</text>
+  <rect class="now" x="215" y="258" width="48" height="44"/><text class="t" x="239" y="280">·</text>
+  <rect class="now" x="265" y="258" width="48" height="44"/><text class="t" x="289" y="280">·</text>
+
+  <!-- cache bracket over k1..k4 -->
+  <rect class="cache" x="61" y="22" width="206" height="290"/>
+
+  <!-- right-hand notes -->
+  <text class="m"  x="360" y="70">上三角置为 −∞，softmax 后权重为 0：</text>
+  <text class="m"  x="360" y="92">每个位置只能看到自己和之前的 token。</text>
+
+  <text class="hl" x="360" y="150">生成第 5 个 token 时</text>
+  <text class="m"  x="360" y="174">k1…k4、v1…v4 在前几步已经算过，</text>
+  <text class="m"  x="360" y="196">因为前文不依赖后文，它们不会再变。</text>
+  <text class="m"  x="360" y="218">缓存起来（虚线框），这一步只算 q5、k5、v5，</text>
+  <text class="m"  x="360" y="240">然后 q5 对 5 个 k 做一行 attention（实线行）。</text>
+
+  <text class="m"  x="360" y="290">每步计算量：O(n²) → O(n)</text>
+  <text class="m"  x="360" y="312">代价：缓存随上下文长度线性增长</text>
+</svg>
