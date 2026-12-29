@@ -1,7 +1,7 @@
 ---
 title: Hexo 博客部署 Pjax 局部刷新
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/80b5f235
 published_at: '2019-12-12'
@@ -20,7 +20,7 @@ content_hash: sha256:d8896b4213b20422b21d8cb7f2ac653a810a6a6e37237b796df2d09ad59
 ---
 
 > **原文标题**：Hexo 博客部署 Pjax 局部刷新
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/80b5f235>
 > **发布日期**：2019-12-12 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

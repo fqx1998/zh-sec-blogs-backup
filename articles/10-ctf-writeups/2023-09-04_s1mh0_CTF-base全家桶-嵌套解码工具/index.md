@@ -2,20 +2,20 @@
 title: CTF-base全家桶/嵌套解码工具
 author: s1mh0
 blog_name: S1mh0's Blog
-blog_url: https://www.s1mh0.cn/
+blog_url: https://www.s1mh0.cn/blog/
 source_url: https://www.s1mh0.cn/blog/index.php/2023/09/04/base-decode
 published_at: '2023-09-04'
 archived_at: '2026-12-29'
 category: 10-ctf-writeups
 tags: []
-summary: 2023年9月4日 • simho • 0条评论 • - Misc •2,575 次浏览 目前支持base16、base32、base58、base62、base64、base85、base91、base92 地址：<https://github.com/sm411m0use/basedecrypt>
+summary: 2023年9月4日 • simho • 0条评论 • - Misc •2,577 次浏览 目前支持base16、base32、base58、base62、base64、base85、base91、base92 地址：<https://github.com/sm411m0use/basedecrypt>
   要发表评论，您必...
 license: 版权归原作者所有
-content_hash: sha256:b2c627983d043e1595f5c0a84bf756fb4310da0afa458fe6fc7d6f2e82fd823a
+content_hash: sha256:464fc077bf9be57c030a68ddbdbd706b92c8775298be9c4c2e6334516b8a5395
 ---
 
 > **原文标题**：CTF-base全家桶/嵌套解码工具
-> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/)）
+> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/blog/)）
 > **原文链接**：<https://www.s1mh0.cn/blog/index.php/2023/09/04/base-decode>
 > **发布日期**：2023-09-04 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。
@@ -29,7 +29,7 @@ content_hash: sha256:b2c627983d043e1595f5c0a84bf756fb4310da0afa458fe6fc7d6f2e82f
 
 - [Misc](https://www.s1mh0.cn/blog/index.php/category/misc/)
 
-•2,575 次浏览
+•2,577 次浏览
 
 目前支持base16、base32、base58、base62、base64、base85、base91、base92
 

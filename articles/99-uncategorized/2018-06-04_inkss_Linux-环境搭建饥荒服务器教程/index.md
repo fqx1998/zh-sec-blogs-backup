@@ -1,7 +1,7 @@
 ---
 title: Linux 环境搭建饥荒服务器教程
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/8fafff0e
 published_at: '2018-06-04'
@@ -22,7 +22,7 @@ content_hash: sha256:f66468a1c46e02567c177c354520b50607463d05c62831330ea5c26b0ef
 ---
 
 > **原文标题**：Linux 环境搭建饥荒服务器教程
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/8fafff0e>
 > **发布日期**：2018-06-04 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

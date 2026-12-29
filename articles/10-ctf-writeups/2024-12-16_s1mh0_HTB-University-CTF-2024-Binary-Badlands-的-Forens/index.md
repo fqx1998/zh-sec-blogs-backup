@@ -2,7 +2,7 @@
 title: HTB-University CTF 2024 Binary Badlands 的 Forensics 部分WP
 author: s1mh0
 blog_name: S1mh0's Blog
-blog_url: https://www.s1mh0.cn/
+blog_url: https://www.s1mh0.cn/blog/
 source_url: https://www.s1mh0.cn/blog/index.php/2024/12/16/htb-2024_forensics_wp
 published_at: '2024-12-16'
 archived_at: '2026-12-29'
@@ -15,7 +15,7 @@ content_hash: sha256:b35d9f42cfb3c79dc6888d47458998ba77b84990662f89ebf7ef621d37d
 ---
 
 > **原文标题**：HTB-University CTF 2024 Binary Badlands 的 Forensics 部分WP
-> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/)）
+> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/blog/)）
 > **原文链接**：<https://www.s1mh0.cn/blog/index.php/2024/12/16/htb-2024_forensics_wp>
 > **发布日期**：2024-12-16 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

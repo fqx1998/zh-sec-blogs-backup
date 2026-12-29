@@ -1,7 +1,7 @@
 ---
 title: Git 管理私钥
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/d71b1012
 published_at: '2018-09-08'
@@ -22,7 +22,7 @@ content_hash: sha256:9e04a520bae66a126862a8e38d9bb2e087a33b288cf2934c5d53bfef6b7
 ---
 
 > **原文标题**：Git 管理私钥
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/d71b1012>
 > **发布日期**：2018-09-08 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

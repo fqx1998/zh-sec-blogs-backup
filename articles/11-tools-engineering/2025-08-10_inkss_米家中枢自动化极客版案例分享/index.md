@@ -1,7 +1,7 @@
 ---
 title: 米家中枢自动化极客版案例分享
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/430ddf15
 published_at: '2025-08-10'
@@ -20,7 +20,7 @@ content_hash: sha256:70a8d321a4de85c34a778bdcc31e59447bf7e466600b6fe93175c08a9a2
 ---
 
 > **原文标题**：米家中枢自动化极客版案例分享
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/430ddf15>
 > **发布日期**：2025-08-10 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。
