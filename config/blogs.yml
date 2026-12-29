@@ -1378,3 +1378,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: blog.june-pj.cn
+    author: June
+    blog_name: June's Blog
+    blog_url: https://blog.june-pj.cn/
+    rss: https://blog.june-pj.cn/atom.xml
+    sitemap: https://blog.june-pj.cn/sitemap.xml
+    archives_url: https://blog.june-pj.cn/archives/
+    framework: hexo-butterfly
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
