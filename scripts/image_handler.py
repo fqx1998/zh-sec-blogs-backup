@@ -7,7 +7,9 @@ import io
 import mimetypes
 import re
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -137,7 +139,7 @@ def _encode_static_webp(img: Image.Image) -> tuple[bytes, int]:
         resized = resized.convert("RGBA" if "A" in resized.getbands() else "RGB")
 
     buf = io.BytesIO()
-    resized.save(buf, format="WEBP", quality=WEBP_QUALITY, method=6)
+    resized.save(buf, format="WEBP", quality=WEBP_QUALITY, method=4)
     return buf.getvalue(), orig_width
 
 
@@ -227,6 +229,70 @@ def _save_image_bytes(
     return filename, saved
 
 
+_PERMANENT_HTTP_STATUS = frozenset({400, 401, 403, 404, 410, 451})
+_DEAD_HOST_THRESHOLD = 3
+_MAX_CONCURRENT_IMAGES = 6
+
+
+def _fetch_single_image(
+    http: httpx.Client,
+    url: str,
+    headers: dict[str, str],
+    base_timeout: float,
+    dead_host_counts: dict[str, int],
+    dead_host_lock: threading.Lock,
+) -> tuple[bytes, str, str]:
+    """Fetch one image with fast fail on permanent errors and dead-host timeout throttling."""
+    host = (urlsplit(url).hostname or "").lower()
+    with dead_host_lock:
+        is_degraded = bool(host and dead_host_counts.get(host, 0) >= _DEAD_HOST_THRESHOLD)
+
+    max_attempts = 1 if is_degraded else 2
+    req_kwargs: dict[str, object] = {"headers": headers}
+    if is_degraded and isinstance(http, httpx.Client):
+        short_t = min(3.0, base_timeout)
+        req_kwargs["timeout"] = httpx.Timeout(short_t, connect=min(2.0, short_t), read=short_t)
+
+    last_err = ""
+    for attempt in range(max_attempts):
+        try:
+            resp = http.get(url, **req_kwargs)
+            if resp.status_code == 403 and attempt == 0:
+                # Retry once without Referer for CDNs that reject cross-origin referer
+                no_ref_kwargs = dict(req_kwargs)
+                no_ref_kwargs["headers"] = {"User-Agent": DEFAULT_USER_AGENT}
+                resp = http.get(url, **no_ref_kwargs)
+            resp.raise_for_status()
+            if host:
+                with dead_host_lock:
+                    dead_host_counts[host] = 0
+            return resp.content, resp.headers.get("content-type", ""), ""
+        except httpx.HTTPStatusError as exc:
+            last_err = str(exc)
+            if exc.response.status_code in _PERMANENT_HTTP_STATUS:
+                break
+            if attempt + 1 < max_attempts:
+                time.sleep(0.3)
+        except (httpx.TimeoutException, httpx.ConnectError) as exc:
+            last_err = str(exc)
+            now_degraded = False
+            if host:
+                with dead_host_lock:
+                    new_count = dead_host_counts.get(host, 0) + 1
+                    dead_host_counts[host] = new_count
+                    now_degraded = new_count >= _DEAD_HOST_THRESHOLD
+            if now_degraded:
+                break
+            if attempt + 1 < max_attempts:
+                time.sleep(0.3)
+        except Exception as exc:
+            last_err = str(exc)
+            if attempt + 1 < max_attempts:
+                time.sleep(0.3)
+
+    return b"", "", last_err
+
+
 def download_and_localize_images(
     image_urls: list[str],
     article_dir: Path,
@@ -241,7 +307,8 @@ def download_and_localize_images(
     saved_bytes = 0
     downloaded = 0
 
-    if not image_urls:
+    unique_urls = list(dict.fromkeys(image_urls))
+    if not unique_urls:
         return ImageProcessResult(url_map=url_map, downloaded=0, failed=failed, saved_bytes=0)
 
     images_dir = article_dir / "images"
@@ -252,31 +319,57 @@ def download_and_localize_images(
     }
 
     owns_client = client is None
-    http = client or httpx.Client(follow_redirects=True, timeout=timeout, headers=headers)
-    try:
-        img_idx = 0
-        for url in image_urls:
-            if url in url_map:
-                continue
-            last_err = ""
-            data = b""
-            ct = ""
-            for attempt in range(3):
-                try:
-                    resp = http.get(url, headers=headers)
-                    if resp.status_code == 403 and attempt == 0:
-                        # Retry once without Referer for CDNs that reject cross-origin referer
-                        resp = http.get(url, headers={"User-Agent": DEFAULT_USER_AGENT})
-                    resp.raise_for_status()
-                    data = resp.content
-                    ct = resp.headers.get("content-type", "")
-                    last_err = ""
-                    break
-                except Exception as exc:
-                    last_err = str(exc)
-                    if attempt < 2:
-                        time.sleep(0.8 * (attempt + 1))
+    if owns_client:
+        http_timeout = httpx.Timeout(
+            timeout,
+            connect=min(5.0, timeout),
+            read=min(12.0, timeout),
+        )
+        http = httpx.Client(
+            follow_redirects=True,
+            timeout=http_timeout,
+            limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
+            headers=headers,
+        )
+    else:
+        http = client
 
+    dead_host_counts: dict[str, int] = {}
+    dead_host_lock = threading.Lock()
+
+    try:
+        can_parallel = len(unique_urls) > 1 and (owns_client or type(http) is httpx.Client)
+        if can_parallel:
+            max_workers = min(_MAX_CONCURRENT_IMAGES, len(unique_urls))
+            with ThreadPoolExecutor(max_workers=max_workers) as pool:
+                futures = [
+                    pool.submit(
+                        _fetch_single_image,
+                        http,
+                        url,
+                        headers,
+                        timeout,
+                        dead_host_counts,
+                        dead_host_lock,
+                    )
+                    for url in unique_urls
+                ]
+                fetched = [fut.result() for fut in futures]
+        else:
+            fetched = [
+                _fetch_single_image(
+                    http,
+                    url,
+                    headers,
+                    timeout,
+                    dead_host_counts,
+                    dead_host_lock,
+                )
+                for url in unique_urls
+            ]
+
+        img_idx = 0
+        for url, (data, ct, last_err) in zip(unique_urls, fetched):
             if last_err:
                 failed.append((url, last_err))
                 continue
