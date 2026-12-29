@@ -234,10 +234,12 @@ def validate_repo(repo_root: Path = REPO_ROOT, check_size: bool = False) -> tupl
         if cat and cat != rec.category_dir:
             errors.append(f"{rel}: Frontmatter 分类 '{cat}' 与所在物理目录 '{rec.category_dir}' 不一致")
 
-        # 4. Tags type check
+        # 4. Tags type check & optional category_locked bool check
         tags = meta.get("tags")
         if tags is not None and not isinstance(tags, list):
             errors.append(f"{rel}: 字段 'tags' 必须为列表")
+        if "category_locked" in meta and not isinstance(meta["category_locked"], bool):
+            errors.append(f"{rel}: 字段 'category_locked' 必须为布尔值 (true/false)")
 
         # 5. Deduplication on source_url + 7. Compliance checks
         src = str(meta.get("source_url") or "").strip()

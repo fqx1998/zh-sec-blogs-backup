@@ -61,21 +61,57 @@ def _render_stats(records: list[ArticleRecord], update_date: str) -> str:
     )
 
 
+def _category_group(cat: dict[str, Any]) -> str:
+    group = str(cat.get("group") or "").strip().lower()
+    if group in {"security", "general", "fallback"}:
+        return group
+    cat_id = str(cat.get("id") or "")
+    if cat_id.startswith(("80-", "81-")):
+        return "general"
+    if cat_id == "99-uncategorized":
+        return "fallback"
+    return "security"
+
+
 def _render_categories_table(
     categories: list[dict[str, Any]],
     by_cat: dict[str, list[ArticleRecord]],
 ) -> str:
-    lines = [
-        "| 分类目录 | 安全领域 | 收录篇数 | 覆盖范围 |",
-        "| :--- | :--- | :---: | :--- |",
-    ]
-    for cat in categories:
-        cat_id = str(cat["id"])
-        name = _escape_md_cell(str(cat.get("name", cat_id)))
-        desc = _escape_md_cell(str(cat.get("description", "")))
-        count = len(by_cat.get(cat_id, []))
-        lines.append(f"| [`{cat_id}`](articles/{cat_id}/) | {name} | {count} | {desc} |")
-    return "\n".join(lines)
+    sec_cats = [c for c in categories if _category_group(c) == "security"]
+    other_cats = [c for c in categories if _category_group(c) in ("general", "fallback")]
+
+    sections: list[str] = []
+    if sec_cats:
+        sec_lines = [
+            "### 网络安全技术 (01–14)",
+            "",
+            "| 分类目录 | 安全领域 | 收录篇数 | 覆盖范围 |",
+            "| :--- | :--- | :---: | :--- |",
+        ]
+        for cat in sec_cats:
+            cat_id = str(cat["id"])
+            name = _escape_md_cell(str(cat.get("name", cat_id)))
+            desc = _escape_md_cell(str(cat.get("description", "")))
+            count = len(by_cat.get(cat_id, []))
+            sec_lines.append(f"| [`{cat_id}`](articles/{cat_id}/) | {name} | {count} | {desc} |")
+        sections.append("\n".join(sec_lines))
+
+    if other_cats:
+        other_lines = [
+            "### 通用开发、随笔与兜底 (80–81, 99)",
+            "",
+            "| 分类目录 | 分类名称 | 收录篇数 | 覆盖范围 |",
+            "| :--- | :--- | :---: | :--- |",
+        ]
+        for cat in other_cats:
+            cat_id = str(cat["id"])
+            name = _escape_md_cell(str(cat.get("name", cat_id)))
+            desc = _escape_md_cell(str(cat.get("description", "")))
+            count = len(by_cat.get(cat_id, []))
+            other_lines.append(f"| [`{cat_id}`](articles/{cat_id}/) | {name} | {count} | {desc} |")
+        sections.append("\n".join(other_lines))
+
+    return "\n\n".join(sections)
 
 
 def _render_recent_table(records: list[ArticleRecord], repo_root: Path, limit: int = 20) -> str:

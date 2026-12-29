@@ -32,11 +32,16 @@ body:
         - "05-code-audit — 代码审计"
         - "06-cloud-container — 云原生与基础设施"
         - "07-blueteam-defense — 蓝队防守与应急响应"
-        - "08-mobile-iot — 移动与物联网安全"
+        - "08-mobile-security — 移动安全"
         - "09-ai-llm-security — AI 与大模型安全"
         - "10-ctf-writeups — CTF 与靶场实战"
         - "11-tools-engineering — 安全开发与工具"
-        - "99-uncategorized — 待整理 / 综合随笔"
+        - "12-cryptography — 密码学与安全算法"
+        - "13-network-system — 网络协议与系统底层"
+        - "14-hardware-iot-ics — 硬件、IoT 与无线/工控安全"
+        - "80-dev-ops — 通用开发与运维"
+        - "81-essays-life — 随笔总结与行业思考"
+        - "99-uncategorized — 待整理 / 跨领域兜底"
       default: 0
     validations:
       required: true

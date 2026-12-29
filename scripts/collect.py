@@ -26,6 +26,7 @@ from scripts.common import (
     ARTICLES_DIR,
     CONFIG_DIR,
     ArticleRecord,
+    compute_author_boilerplate_tags,
     dump_frontmatter,
     dump_yaml_indented,
     extract_domain,
@@ -34,6 +35,7 @@ from scripts.common import (
     guess_category,
     is_blocked_domain,
     iter_articles,
+    load_author_boilerplate_map,
     load_blocklist,
     load_blogs,
     load_categories,
@@ -411,6 +413,8 @@ def collect_one(
     min_interval: float = 0.0,
     last_request_ts: dict[str, float] | None = None,
     existing_urls: dict[str, Path] | None = None,
+    boilerplate_tags: set[str] | None = None,
+    author_boilerplate_cache: dict[str, set[str]] | None = None,
 ) -> dict[str, Any]:
     """Collect a single personal blog article and write its Page Bundle to articles/."""
     effective_root = repo_root if repo_root is not None else REPO_ROOT
@@ -536,9 +540,24 @@ def collect_one(
             seen_tags.add(cleaned.lower())
             merged_tags.append(cleaned)
 
-    chosen_category = category or guess_category(
-        extracted.title, merged_tags, extracted.summary, categories
-    )
+    if category:
+        chosen_category = category
+    else:
+        if boilerplate_tags is not None:
+            resolved_bp_tags = boilerplate_tags
+        elif author_boilerplate_cache is not None:
+            resolved_bp_tags = author_boilerplate_cache.get(author, set())
+        else:
+            resolved_bp_tags = load_author_boilerplate_map(articles_dir).get(author, set())
+        chosen_category = guess_category(
+            extracted.title,
+            merged_tags,
+            extracted.summary,
+            categories,
+            body=extracted.markdown_body,
+            author=author,
+            boilerplate_tags=resolved_bp_tags,
+        )
 
     # 5. Prepare Page Bundle directory
     date_prefix = published_at or today_str
@@ -732,11 +751,14 @@ def main(argv: list[str] | None = None) -> int:
     max_budget_bytes = args.max_repo_mb * 1_000_000
     last_request_ts: dict[str, float] = {}
     existing_urls: dict[str, Path] = {}
+    author_boilerplate_map: dict[str, set[str]] = {}
     if tasks:
-        for rec in iter_articles(REPO_ROOT / "articles"):
+        existing_records = iter_articles(REPO_ROOT / "articles")
+        for rec in existing_records:
             src_u = str(rec.meta.get("source_url", "")).strip()
             if src_u:
                 existing_urls[normalize_url(src_u)] = rec.article_dir
+        author_boilerplate_map = compute_author_boilerplate_tags(existing_records)
 
     for idx, (url, cat, tags, local_html) in enumerate(tasks):
         size_info = get_repo_size_bytes(REPO_ROOT)
@@ -769,6 +791,7 @@ def main(argv: list[str] | None = None) -> int:
                 min_interval=args.delay,
                 last_request_ts=last_request_ts,
                 existing_urls=existing_urls,
+                author_boilerplate_cache=author_boilerplate_map,
             )
             succeeded += 1
             existing_urls[res["source_url"]] = Path(res["index_path"]).parent

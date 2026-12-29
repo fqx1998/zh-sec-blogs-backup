@@ -12,6 +12,7 @@ from unittest import mock
 
 import yaml
 
+from scripts import build_index as build_index_mod
 from scripts import validate as validate_mod
 from scripts.build_index import build_all_indexes
 from scripts.collect import enforce_blog_opt_out
@@ -500,6 +501,143 @@ _No response_
         errors_ok, _ = validate_repo(self.tmp_dir)
         self.assertEqual(errors_ok, [])
 
+    def test_validate_category_locked_boolean_and_legacy_category_rejection(self) -> None:
+        # Valid category_locked values: absent, true, false
+        for idx, extra in enumerate(
+            ({}, {"category_locked": True}, {"category_locked": False})
+        ):
+            slug = f"2026-08-0{idx+1}_Alice_lock-ok-{idx}"
+            meta = {
+                "title": f"Lock OK {idx}",
+                "author": "Alice",
+                "source_url": f"https://alice.example.top/lock-ok-{idx}",
+                "published_at": f"2026-08-0{idx+1}",
+                "archived_at": "2026-12-28",
+                "category": "08-mobile-security",
+                "tags": [],
+                **extra,
+            }
+            self._create_article("08-mobile-security", slug, meta, "正文\n", create_img=False)
+
+        errors_valid, _ = validate_repo(self.tmp_dir)
+        self.assertEqual(errors_valid, [], errors_valid)
+
+        # Invalid category_locked values: null, string "true", int 1, list []
+        for idx, bad_val in enumerate((None, "true", 1, [])):
+            slug = f"2026-08-1{idx+1}_Alice_lock-bad-{idx}"
+            with self.subTest(bad_val=bad_val):
+                bad_path = self._create_article(
+                    "08-mobile-security",
+                    slug,
+                    {
+                        "title": f"Lock Bad {idx}",
+                        "author": "Alice",
+                        "source_url": f"https://alice.example.top/lock-bad-{idx}",
+                        "published_at": f"2026-08-1{idx+1}",
+                        "archived_at": "2026-12-28",
+                        "category": "08-mobile-security",
+                        "category_locked": bad_val,
+                        "tags": [],
+                    },
+                    "正文\n",
+                    create_img=False,
+                )
+                errors_bad, _ = validate_repo(self.tmp_dir)
+                self.assertTrue(
+                    any("category_locked" in e for e in errors_bad),
+                    f"Expected category_locked error for {bad_val!r}, got {errors_bad}",
+                )
+                shutil.rmtree(bad_path.parent)
+
+        # Legacy 08-mobile-iot must be rejected once 17-category taxonomy is active
+        self._create_article(
+            "08-mobile-iot",
+            "2026-08-20_Alice_legacy-iot",
+            {
+                "title": "旧分类残留测试",
+                "author": "Alice",
+                "source_url": "https://alice.example.top/legacy-iot",
+                "published_at": "2026-08-20",
+                "archived_at": "2026-12-28",
+                "category": "08-mobile-iot",
+                "tags": [],
+            },
+            "正文\n",
+            create_img=False,
+        )
+        errors_legacy, _ = validate_repo(self.tmp_dir)
+        self.assertTrue(any("08-mobile-iot" in e for e in errors_legacy), errors_legacy)
+
+    def test_build_index_two_table_readme_and_check_cli(self) -> None:
+        self._create_article(
+            "08-mobile-security",
+            "2026-09-01_Alice_frida",
+            {
+                "title": "Frida 脱壳实战",
+                "author": "Alice",
+                "source_url": "https://alice.example.top/frida",
+                "published_at": "2026-09-01",
+                "archived_at": "2026-12-28",
+                "category": "08-mobile-security",
+                "tags": ["Frida"],
+            },
+            "正文\n",
+            create_img=False,
+        )
+        self._create_article(
+            "80-dev-ops",
+            "2026-09-02_Bob_hexo",
+            {
+                "title": "Hexo 博客搭建",
+                "author": "Bob",
+                "source_url": "https://bob.example.top/hexo",
+                "published_at": "2026-09-02",
+                "archived_at": "2026-12-28",
+                "category": "80-dev-ops",
+                "tags": ["Hexo"],
+            },
+            "正文\n",
+            create_img=False,
+        )
+
+        # Before building, --check returns non-zero
+        with mock.patch.object(build_index_mod, "REPO_ROOT", self.tmp_dir):
+            self.assertNotEqual(build_index_mod.main(["--check"]), 0)
+            self.assertEqual(build_index_mod.main([]), 0)
+            self.assertEqual(build_index_mod.main(["--check"]), 0)
+
+        readme = (self.tmp_dir / "README.md").read_text(encoding="utf-8")
+        cat_match = re.search(
+            r"<!--\s*CATEGORIES:START\s*-->(.*?)<!--\s*CATEGORIES:END\s*-->",
+            readme,
+            re.S,
+        )
+        self.assertIsNotNone(cat_match)
+        cat_block = cat_match.group(1)
+
+        # Must split into two tables: Security Technology (01-14) and General/Fallback (80-81, 99)
+        header_separators = re.findall(r"^\|\s*:---", cat_block, re.MULTILINE)
+        self.assertEqual(len(header_separators), 2, f"Expected 2 tables in CATEGORIES block:\n{cat_block}")
+        self.assertNotIn("08-mobile-iot", cat_block)
+        for cat_id in (
+            "01-web-security",
+            "08-mobile-security",
+            "12-cryptography",
+            "13-network-system",
+            "14-hardware-iot-ics",
+            "80-dev-ops",
+            "81-essays-life",
+            "99-uncategorized",
+        ):
+            self.assertIn(cat_id, cat_block)
+
+        # Security table (01..14) appears before general/fallback table (80..99)
+        pos_14 = cat_block.index("14-hardware-iot-ics")
+        pos_80 = cat_block.index("80-dev-ops")
+        pos_99 = cat_block.index("99-uncategorized")
+        self.assertLess(pos_14, pos_80)
+        self.assertLess(pos_80, pos_99)
+
         # 2. Malformed 0-space sequence indentation fails
         blogs_yml.write_text(
             "blogs:\n"
@@ -651,6 +789,143 @@ _No response_
         )
         errors_ok, _ = validate_repo(self.tmp_dir)
         self.assertEqual(errors_ok, [])
+
+    def test_validate_category_locked_boolean_and_legacy_category_rejection(self) -> None:
+        # Valid category_locked values: absent, true, false
+        for idx, extra in enumerate(
+            ({}, {"category_locked": True}, {"category_locked": False})
+        ):
+            slug = f"2026-08-0{idx+1}_Alice_lock-ok-{idx}"
+            meta = {
+                "title": f"Lock OK {idx}",
+                "author": "Alice",
+                "source_url": f"https://alice.example.top/lock-ok-{idx}",
+                "published_at": f"2026-08-0{idx+1}",
+                "archived_at": "2026-12-28",
+                "category": "08-mobile-security",
+                "tags": [],
+                **extra,
+            }
+            self._create_article("08-mobile-security", slug, meta, "正文\n", create_img=False)
+
+        errors_valid, _ = validate_repo(self.tmp_dir)
+        self.assertEqual(errors_valid, [], errors_valid)
+
+        # Invalid category_locked values: null, string "true", int 1, list []
+        for idx, bad_val in enumerate((None, "true", 1, [])):
+            slug = f"2026-08-1{idx+1}_Alice_lock-bad-{idx}"
+            with self.subTest(bad_val=bad_val):
+                bad_path = self._create_article(
+                    "08-mobile-security",
+                    slug,
+                    {
+                        "title": f"Lock Bad {idx}",
+                        "author": "Alice",
+                        "source_url": f"https://alice.example.top/lock-bad-{idx}",
+                        "published_at": f"2026-08-1{idx+1}",
+                        "archived_at": "2026-12-28",
+                        "category": "08-mobile-security",
+                        "category_locked": bad_val,
+                        "tags": [],
+                    },
+                    "正文\n",
+                    create_img=False,
+                )
+                errors_bad, _ = validate_repo(self.tmp_dir)
+                self.assertTrue(
+                    any("category_locked" in e for e in errors_bad),
+                    f"Expected category_locked error for {bad_val!r}, got {errors_bad}",
+                )
+                shutil.rmtree(bad_path.parent)
+
+        # Legacy 08-mobile-iot must be rejected once 17-category taxonomy is active
+        self._create_article(
+            "08-mobile-iot",
+            "2026-08-20_Alice_legacy-iot",
+            {
+                "title": "旧分类残留测试",
+                "author": "Alice",
+                "source_url": "https://alice.example.top/legacy-iot",
+                "published_at": "2026-08-20",
+                "archived_at": "2026-12-28",
+                "category": "08-mobile-iot",
+                "tags": [],
+            },
+            "正文\n",
+            create_img=False,
+        )
+        errors_legacy, _ = validate_repo(self.tmp_dir)
+        self.assertTrue(any("08-mobile-iot" in e for e in errors_legacy), errors_legacy)
+
+    def test_build_index_two_table_readme_and_check_cli(self) -> None:
+        self._create_article(
+            "08-mobile-security",
+            "2026-09-01_Alice_frida",
+            {
+                "title": "Frida 脱壳实战",
+                "author": "Alice",
+                "source_url": "https://alice.example.top/frida",
+                "published_at": "2026-09-01",
+                "archived_at": "2026-12-28",
+                "category": "08-mobile-security",
+                "tags": ["Frida"],
+            },
+            "正文\n",
+            create_img=False,
+        )
+        self._create_article(
+            "80-dev-ops",
+            "2026-09-02_Bob_hexo",
+            {
+                "title": "Hexo 博客搭建",
+                "author": "Bob",
+                "source_url": "https://bob.example.top/hexo",
+                "published_at": "2026-09-02",
+                "archived_at": "2026-12-28",
+                "category": "80-dev-ops",
+                "tags": ["Hexo"],
+            },
+            "正文\n",
+            create_img=False,
+        )
+
+        # Before building, --check returns non-zero
+        with mock.patch.object(build_index_mod, "REPO_ROOT", self.tmp_dir):
+            self.assertNotEqual(build_index_mod.main(["--check"]), 0)
+            self.assertEqual(build_index_mod.main([]), 0)
+            self.assertEqual(build_index_mod.main(["--check"]), 0)
+
+        readme = (self.tmp_dir / "README.md").read_text(encoding="utf-8")
+        cat_match = re.search(
+            r"<!--\s*CATEGORIES:START\s*-->(.*?)<!--\s*CATEGORIES:END\s*-->",
+            readme,
+            re.S,
+        )
+        self.assertIsNotNone(cat_match)
+        cat_block = cat_match.group(1)
+
+        # Must split into two tables: Security Technology (01-14) and General/Fallback (80-81, 99)
+        header_separators = re.findall(r"^\|\s*:---", cat_block, re.MULTILINE)
+        self.assertEqual(len(header_separators), 2, f"Expected 2 tables in CATEGORIES block:\n{cat_block}")
+        self.assertNotIn("08-mobile-iot", cat_block)
+        for cat_id in (
+            "01-web-security",
+            "08-mobile-security",
+            "12-cryptography",
+            "13-network-system",
+            "14-hardware-iot-ics",
+            "80-dev-ops",
+            "81-essays-life",
+            "99-uncategorized",
+        ):
+            self.assertIn(cat_id, cat_block)
+
+        # Security table (01..14) appears before general/fallback table (80..99)
+        pos_14 = cat_block.index("14-hardware-iot-ics")
+        pos_80 = cat_block.index("80-dev-ops")
+        pos_99 = cat_block.index("99-uncategorized")
+        self.assertLess(pos_14, pos_80)
+        self.assertLess(pos_80, pos_99)
 
 
 if __name__ == "__main__":

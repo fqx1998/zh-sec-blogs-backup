@@ -1,217 +1,138 @@
-# 安全领域一级分类配置
-# 每个分类对应 articles/<id>/ 物理目录
-# keywords 用于当命令行/Issue 未显式指定分类时的自动启发式分类推荐
+# 17-category taxonomy (01-14 security, 80-81 dev/essays, 99 fallback)
 
 categories:
   - id: 01-web-security
+    group: security
     name: Web 安全
-    description: 漏洞原理、Java/PHP/Python/Node 安全、反序列化、WAF 绕过、内存马
-    keywords:
-      - web
-      - xss
-      - sqli
-      - sql注入
-      - ssrf
-      - csrf
-      - xxe
-      - ssti
-      - 反序列化
-      - jackson
-      - fastjson
-      - shiro
-      - struts
-      - spring
-      - jndi
-      - jdbc
-      - 内存马
-      - waf
-      - owasp
-      - php安全
-      - java安全
-      - rce
+    description: 通用 Web 漏洞原理、Java/PHP/Python/Node 安全、反序列化利用链、WAF 绕过、内存马
+    strong_keywords: [web安全, 反序列化, 内存马, waf绕过, sql注入, sql injection, sql injections, sqli, sqlite注入, nosql注入, mongodb注入, mysql注入, xpath注入, ldap注入, xss, ssrf, xxe, ssti, fastjson, shiro, struts2, java安全, php安全, node安全, 原型链污染, prototype pollution, prototype chain pollution, pyjail, 沙箱逃逸, 沙盒逃逸, commons-collections, cc1, cc链, urldns, templatesimpl, filter链, php伪协议, disable_functions, 文件上传漏洞, 文件上传, 任意文件读取, 任意文件下载, 文件包含, 目录穿越, 路径穿越, 越权漏洞, 逻辑漏洞, 命令注入, 命令执行, 代码注入, 表达式注入, spel, ognl, jndi, rmi, hessian, webshell, 蚁剑, 冰蝎, 哥斯拉, cdn绕过, 绕过cdn, csp bypass, bypass csp, xs-leak, xsleak, create_function]
+    keywords: [web, csrf, jackson, struts, spring, jdbc, waf, owasp, rce, phar, 反序列化链, php反序列化, pop链, http走私, request smuggling, cors, jwt, oauth, saml, graphql, jsonp, 渗透测试, sqlmap, burpsuite, dirsearch, 敏感信息泄露, session固定, 00截断, xsleaks, 找回密码, 登录漏洞, 登陆漏洞, php短标签, java反射, 字节码, classloader, open_basedir, "php://filter", dvwa, sqli-labs, upload-labs, thinkphp, weblogic, tomcat, 单点登录, referer, 越权]
+    negative_keywords: [洛谷, leetcode, 线段树, 年度总结, 年终总结, 游记, 博客搭建]
 
   - id: 02-redteam-intranet
+    group: security
     name: 红队与内网渗透
-    description: AD 域渗透、横向移动、权限维持、免杀 Bypass AV/EDR、C2 与代理隧道
-    keywords:
-      - 内网
-      - 红队
-      - redteam
-      - 域渗透
-      - active directory
-      - kerberos
-      - ntlm
-      - 免杀
-      - bypass
-      - edr
-      - shellcode
-      - loader
-      - cobalt strike
-      - c2
-      - 横向移动
-      - 权限维持
-      - access token
-      - 提权
-      - 隧道
-      - 代理
+    description: AD 域渗透、ATT&CK 攻击技术、Metasploit、横向移动、权限维持、免杀 Bypass AV/EDR、C2 与代理隧道
+    strong_keywords: [内网渗透, 红队, redteam, red team, 域渗透, active directory, kerberos, ntlm, 免杀, bypass av, bypass edr, cobalt strike, cobaltstrike, cobal strike, sliver, metasploit, msf, 横向移动, 权限维持, 黄金票据, 白银票据, mimikatz, lsass, dcsync, bloodhound, doubleagent, application verifier, amsi bypass, etw bypass, amsi, etw, syscall, unhooking, dll劫持, dll注入, 进程注入, 进程镂空, apc注入, bof, beacon, 后渗透, 域控, 委派攻击, adcs, 反弹shell, peloader, 水坑攻击, suid提权, privilege escalation, privesc, applocker, com劫持, com hijacking, gadgettojscript, silenttrinity, invoke-obfuscation, 权限提升]
+    keywords: [内网, bypass, bypassing, edr, shellcode, loader, c2, access token, 提权, 隧道, frp, ligolo, socks5, proxychains, gtfobins, 代理转发, 端口转发, 内网穿透, 信息收集, 信息搜集, 钓鱼, phishing, powershell, wmi, winrm, psexec, smb, ldap, 凭证窃取, net-ntlm, net-ntlmv1, net-ntlmv2, mshta, uac绕过, bypass uac, uac, hijack, powerpreter, "re:att&?ck", t1118, installutil, rundll32, regsvr32, lolbins, certutil, pupy, 持久化, persistence, 组合拳, 攻防演练]
+    negative_keywords: [蓝队防守, 应急响应, 威胁狩猎, yara, sigma, 溯源取证]
 
   - id: 03-binary-reverse
+    group: security
     name: 二进制与逆向工程
-    description: Pwn、Windows/Linux 逆向、恶意样本分析、内核安全与提权
-    keywords:
-      - pwn
-      - 逆向
-      - reverse
-      - 二进制
-      - ida
-      - ghidra
-      - gdb
-      - 堆利用
-      - rop
-      - 恶意代码
-      - malware
-      - 木马
-      - 病毒分析
-      - 内核
-      - kernel
-      - driver
-      - 驱动
-      - 汇编
-      - pe结构
-      - elf
+    description: Pwn、Windows/Linux 逆向、恶意样本分析、内核安全与提权、IDA/GDB/ROP/堆利用
+    strong_keywords: [pwn, 逆向工程, 二进制安全, 堆利用, rop, 栈溢出, 堆溢出, uaf, use-after-free, 格式化字符串, 恶意代码分析, 恶意样本, 恶意木马, 病毒分析, 勒索软件, 内核漏洞, 内核提权, kernel exploit, ida pro, ghidra, windbg, x64dbg, ollydbg, angr, 符号执行, 脱壳, 反调试, 花指令, vmprotect, vmp, ollvm, llvm pass, 控制流平坦化, ret2libc, ret2dlresolve, ret2csu, one_gadget, onegadget, magic_gadget, house of, tcache, fastbin, largebin, unsorted bin, heap exploitation, glibc, io_file, srop, orw, seccomp, seh, veh, inline hook, iat hook, crackme, pintool, qira]
+    keywords: [逆向, reverse, 二进制, ida, idapython, gdb, pwndbg, pwntools, malware, 木马, 内核, kernel, driver, 驱动, 汇编, pe结构, pe文件结构, elf, shellcode分析, 静态分析, 动态调试, 反编译, 混淆, hook, got, plt, canary, dirty pipe, dirty cow, 游戏安全, 外挂]
+    negative_keywords: [android, apk, frida, xposed, 微信小程序]
 
   - id: 04-vuln-research
+    group: security
     name: 漏洞挖掘与分析
-    description: CVE 复现、0day/Nday 分析、Fuzzing、中间件/组件/浏览器漏洞
-    keywords:
-      - cve-
-      - 0day
-      - 1day
-      - nday
-      - 漏洞分析
-      - 漏洞复现
-      - 漏洞挖掘
-      - fuzz
-      - fuzzing
-      - afl
-      - v8
-      - 浏览器漏洞
-      - 溢出
+    description: 具体 CVE/Nday/0day 漏洞复现与根因分析、Fuzzing、中间件/组件/浏览器漏洞
+    strong_keywords: ["re:cve-\\d{4}-\\d+", 0day, 1day, nday, 漏洞复现, 漏洞挖掘, fuzz, fuzzing, afl, afl++, libfuzzer, syzkaller, 浏览器漏洞, v8漏洞, v8利用, jit漏洞, 补丁对比, patch diff, 根因分析]
+    keywords: [cve, cve-, 漏洞分析, 漏洞成因, 漏洞研究, poc, exp, 堆栈溢出, 整数溢出, 类型混淆, type confusion, 越界读写, oob, 中间件漏洞, 组件漏洞, 威胁通告]
+    negative_keywords: [游记, 年终总结, 年度总结, 博客搭建]
 
   - id: 05-code-audit
+    group: security
     name: 代码审计
-    description: Java/PHP/Go/C++/Rust/JS 代码审计方法论与实战案例
-    keywords:
-      - 代码审计
-      - audit
-      - ruoyi
-      - 若依
-      - cms
-      - codeql
-      - 静态分析
-      - 污点分析
-      - php-src
-      - 源码分析
+    description: 完整 CMS/框架/开源项目的系统性源码审计方法论与实战案例
+    strong_keywords: [代码审计, 源码审计, 审计思路, ruoyi, 若依, codeql, 污点分析, joern, semgrep, php-src, cms审计, oa审计, 源码漏洞挖掘]
+    keywords: [audit, cms, 静态分析, 源码分析, 审计方法, 白盒测试, 白盒审计, sink, source, ast, 数据流分析, java代码审计, php代码审计, jeecg, discuz, dedecms]
+    negative_keywords: [洛谷, leetcode, 游记]
 
   - id: 06-cloud-container
+    group: security
     name: 云原生与基础设施
-    description: Kubernetes/Docker 逃逸、云 IAM/AK 利用、虚拟化与供应链安全
-    keywords:
-      - docker
-      - kubernetes
-      - k8s
-      - 容器
-      - 逃逸
-      - 云安全
-      - cloud
-      - aws
-      - 阿里云
-      - 腾讯云
-      - iam
-      - 供应链
-      - pypi
-      - npm
-      - cicd
-      - github actions
+    description: K8s/Docker 容器逃逸、云 IAM/AK 利用、虚拟化与供应链投毒（需明确安全攻防上下文）
+    require_security_context: true
+    strong_keywords: [容器逃逸, docker逃逸, k8s逃逸, kubernetes安全, k8s安全, 云安全, 云原生安全, iam提权, ak/sk, imds, kubelet未授权, apiserver未授权, rbac提权, 供应链投毒, 供应链攻击, 依赖混淆, pypi投毒, npm投毒, 恶意包, 虚拟化逃逸, qemu逃逸, vmware逃逸, ci/cd安全, cicd安全, github actions安全, terraform安全, 云靶场]
+    keywords: [docker, kubernetes, k8s, 容器, 逃逸, cloud, aws, iam, 供应链, kubelet, containerd, runc, cgroups, privileged, pod, helm, serverless, metadata, 169.254.169.254, s3桶, oss接管, 云渗透, 云上攻防, devsecops, harbor]
+    negative_keywords: [图床, picgo, picgo-core, pigco-core, 批量换url, hexo, hugo, typecho, wordpress, 博客搭建, 静态博客, 个人博客, 阿里云oss, 对象存储oss, cdn配置, edgeone, esa, 域名备案, ssl证书, electron入门, 换源, 年度总结, 年终总结, 游记, k8s安装, k8s基础]
 
   - id: 07-blueteam-defense
+    group: security
     name: 蓝队防守与应急响应
-    description: 溯源取证、威胁狩猎、检测规则、HIDS/WAF 与应急实战
-    keywords:
-      - 蓝队
-      - 应急响应
-      - 溯源
-      - 取证
-      - 威胁狩猎
-      - yara
-      - sigma
-      - hids
-      - siem
-      - 日志分析
-      - 防守
-      - 入侵排查
+    description: 溯源取证、威胁狩猎、YARA/Sigma 检测规则、HIDS/WAF/SIEM 与入侵排查
+    strong_keywords: [蓝队, 应急响应, 入侵排查, 溯源取证, 电子取证, 内存取证, volatility, 威胁狩猎, threat hunting, yara, sigma, hids, siem, soc, 威胁情报, 溯源反制, 护网防守, 蓝队防守, 日志溯源, 安全运营, suricata, zeek, wazuh, osquery]
+    keywords: [溯源, 取证, 日志分析, 防守, 检测规则, 告警分析, 事件响应, incident response, dfir, 流量分析, 恶意流量, webshell检测, 内存马检测, 攻击溯源, 蜜罐, honeypot, splunk, sysmon, 挖矿排查, 勒索应急]
+    negative_keywords: [比赛wp, writeup]
 
-  - id: 08-mobile-iot
-    name: 移动与物联网安全
-    description: Android/iOS App 逆向与安全、固件提取分析、车联网/工控安全
-    keywords:
-      - android
-      - ios
-      - apk
-      - frida
-      - xposed
-      - 固件
-      - firmware
-      - iot
-      - 物联网
-      - 路由器
-      - 嵌入式
-      - 车联网
-      - 工控
+  - id: 08-mobile-security
+    group: security
+    name: 移动安全
+    description: Android/iOS/小程序/App 逆向与安全、Frida/Xposed/脱壳
+    strong_keywords: [android逆向, android安全, ios逆向, ios安全, apk逆向, apk分析, frida, xposed, lsposed, magisk, smali, dex脱壳, fart脱壳, 微信小程序逆向, 小程序解包, 移动安全, app逆向, app抓包, ssl pinning, 证书绑定绕过, so逆向, jni逆向, unidbg, objection, il2cpp, so注入, ios定位, tee, strongbox]
+    keywords: [android, ios, apk, ipa, dex, jadx, jeb, baksmali, adb, hook, root检测, 越狱检测, 小程序, 鸿蒙, harmonyos, 签名校验, 加固脱壳, 爱加密, 梆梆, art, dalvik]
+    negative_keywords: [路由器, usrp, 5g-nr, 4g-lte, wpa2, 车载, 工控, sdr, android开发, 安卓开发, android入门, transitionname, 底部简约风格对话框]
 
   - id: 09-ai-llm-security
+    group: security
     name: AI 与大模型安全
-    description: Prompt 注入、Agent 安全、MCP/工具链安全、AI 辅助漏洞研究
-    keywords:
-      - llm
-      - ai安全
-      - 大模型
-      - prompt
-      - agent
-      - mcp
-      - jailbreak
-      - 越狱
-      - rag
+    description: Prompt 注入、Agent 安全、MCP/RAG 安全、越狱与 AI 辅助攻防
+    require_security_context: true
+    strong_keywords: [ai安全, 大模型安全, llm安全, prompt注入, prompt injection, system prompt, prompt越狱, prompt泄漏, prompt leaking, jailbreak, 模型越狱, agent安全, mcp安全, rag安全, 数据投毒, 对抗样本, adversarial, 提示词注入, 模型窃取, 成员推理, ai红队, llm红队, garak, pyrit]
+    keywords: [llm, 大模型, langchain, openai, chatgpt, claude, deepseek, ollama, huggingface, gpt, 提示词, 智能体, mcp, rag, agent, ai, 越狱, 护栏, guardrail, ai辅助漏洞, ai代码审计]
+    negative_keywords: [user-agent, java-agent, transport-agent, double-agent, doubleagent, diffie-hellman, rage4, dllmain, 洛谷, 线段树, ui, tauri, vue]
 
   - id: 10-ctf-writeups
+    group: security
     name: CTF 与靶场实战
-    description: 高质量个人 Writeup、靶机复盘与解题思路沉淀
-    keywords:
-      - ctf
-      - writeup
-      - wp
-      - ctfshow
-      - htb
-      - hackthebox
-      - oscp
-      - 靶场
-      - misc
-      - crypto
+    description: 明确竞赛/靶场（XXCTF/HTB/OSCP/CTFShow 等）解题 Writeup 与靶机复盘
+    strong_keywords: [ctf, writeup, ctfshow, ctfhub, buuctf, nssctf, moectf, isctf, polarctf, polarisctf, newstarctf, xctf, qwb, suctf, n1ctf, vnctf, xyctf, ylctf, lilctf, sctf, actf, l3hctf, lilacctf, tpctf, tgctf, swampctf, wolvctf, tcp1pctf, shctf, rctf, dasctf, 0ctf, d3ctf, geekctf, litctf, b01lers, 0xgame, imaginaryctf, smileyctf, nkctf, pearlctf, sictf, uoftctf, x3ctf, bytectf, 强网杯, 网鼎杯, 蓝桥杯, 长城杯, 鹏城杯, 红明谷, 羊城杯, 祥云杯, 巅峰极客, 西湖论剑, 启航杯, 蓝帽杯, 国城杯, 春秋云镜, 春秋杯, 熵密杯, 京麒, 源鲁杯, 陇剑杯, 铁人三项, 数证杯, 美亚杯, 中科实数杯, 獬豸杯, 数字中国, 黄河流域, 盘古石, 安洵杯, 鹤城杯, 三个白帽, sangebaimao, 玄机, 玄机靶场, 攻防世界, pwnhub, pwnable, vulfocus, 好靶场, hackergame, cryptopals, ethernaut, flare-on, flareon, hgame, hkcert, geekchallenge, ciscn, defcon, hackthebox, htb, oscp, vulnhub, tryhackme, hmv, hackmyvm, cyberstrikelab, mazesec, portswigger, datacon, spc电子取证, spc选拔赛, parloo杯, ret2shell, 靶机复盘, 靶机渗透, 打靶记录, ctf复现, 解题报告, "re:^Machine\\s*-\\s*\\S+", "re:buu[-_ ]?(?:ctf|crypto|web|pwn|re|misc)", "re:[A-Za-z0-9^_-]*ctf[A-Za-z0-9_-]*"]
+    keywords: [wp, 靶场, 靶机, misc, web题解, pwn题解, reverse题解, crypto题解, 初赛, 复赛, 决赛, awd, awdp, 签到题, 赛题复现, 题解, bsides]
+    negative_keywords: [洛谷, leetcode, codeforces, atcoder, 线段树, 最短路, 矩阵快速幂, 曼哈顿距离, 中国剩余定理, 哈夫曼, tarjan, 可证明安全, 公钥加密, 博客搭建, wpa2握手包, usrp, 年终总结, 年度总结]
 
   - id: 11-tools-engineering
+    group: security
     name: 安全开发与工具
-    description: 自研安全工具设计、扫描器/代理原理、自动化攻防工程
-    keywords:
-      - 工具开发
-      - 扫描器
-      - 插件开发
-      - burp
-      - yakit
-      - nuclei
-      - 自动化
-      - 开发日志
+    description: 自研安全工具设计、扫描器/代理原理、Burp/Yakit 插件、自动化攻防工程
+    strong_keywords: [安全开发, 工具开发, 扫描器开发, 漏扫, 漏洞扫描器, 端口扫描器, burp插件, burp suite插件, yakit插件, yaklang, nuclei模板, nuclei poc, xray插件, afrog, 资产测绘, 自动化攻防, 攻击面管理, easm, soar, 安全工具, 自研工具, nmap扩展]
+    keywords: [扫描器, 插件开发, burp, yakit, nuclei, 自动化, 开发日志, fofa, hunter, quake, shodan, xray, crawlergo, katana, httpx, subfinder, 指纹识别, poc框架, mitmproxy, osint]
+    negative_keywords: [hexo, hugo, 图床, electron入门, 博客每天]
+
+  - id: 12-cryptography
+    group: security
+    name: 密码学与安全算法
+    description: 非 CTF 密码学理论、RSA/AES/ECC/格密码/ZKP/国密算法与可证明安全
+    strong_keywords: [密码学, cryptography, diffie-hellman, 可证明安全, 零知识证明, zkp, zk-snark, zk-stark, 同态加密, 全同态, 格密码, lattice, lwe, rlwe, 后量子密码, pqc, 椭圆曲线, ecc, ecdsa, ed25519, 国密, sm2, sm3, sm4, sm9, 公钥加密, 密钥交换, 数字签名, 群签名, 盲签名, 门限签名, 多方安全计算, mpc, 秘密共享, shamir, 离散对数, cdh假设, ddh假设]
+    keywords: [crypto, rsa, aes, des, chacha20, sha256, hmac, hkdf, pbkdf2, argon2, bcrypt, 侧信道攻击, 差分分析, padding oracle, bleichenbacher, coppersmith, lll算法, 维纳攻击, 模运算, 有限域, 公钥密码, 对称加密, 流密码, 分组密码]
+    negative_keywords: [ctf, writeup, buuctf, 洛谷, 矩阵快速幂]
+
+  - id: 13-network-system
+    group: security
+    name: 网络协议与系统底层
+    description: TCP/IP、TLS/HTTPS、DNS/DNSSEC、路由代理与 Windows/Linux/macOS 系统底层机制
+    strong_keywords: [dnssec, certificate transparency, hsts, tls握手, tls协议, https原理, bgp协议, ospf, dns协议, tcp/ip, quic, http/2, http/3, arp协议, dhcp, ipv6隧道, iptables, nftables, netfilter, ebpf, dllmain, winapi, windows api, pe格式, elf格式, 系统调用, syscall原理, 操作系统原理, 虚拟内存, 页表, 内核态, 用户态, windows编程, linux底层, 抓包分析, wireshark, tcpdump]
+    keywords: [dns, tls, ssl, tcp, udp, icmp, bgp, vpn, wireguard, openvpn, ipsec, tinc, dn42, ntp, dane, tlsa, rrsig, dnskey, spf, dkim, dmarc, sni, alpn, ocsp, loadlibrary, getprocaddress, ntdll, kernel32, win32, posix, socket, epoll, io_uring, 路由, vlan, nat, 协议分析]
+    negative_keywords: [免杀, bypass av, cobalt strike, 域渗透, cloudflare, cdn, ssl证书, 图床, hexo]
+
+  - id: 14-hardware-iot-ics
+    group: security
+    name: 硬件、IoT 与无线/工控安全
+    description: 固件提取分析、路由器、SDR/USRP/4G/5G/Wi-Fi 破解、蓝牙、车联网、嵌入式与工控安全
+    strong_keywords: [固件提取, 固件分析, 固件解包, 固件仿真, 硬件安全, binwalk, firmadyne, firmae, qemu仿真, usrp, sdr, 软件无线电, 5g-nr, 4g-lte, srsran, open5gs, wpa2, wpa3, 握手包, aircrack-ng, airodump-ng, wifi破解, 无线安全, 蓝牙安全, ble安全, rfid, nfc安全, zigbee, lora, uart, jtag, swd, spi flash, 车联网安全, can总线, obd, 工控安全, scada, modbus, plc, 路由器漏洞, 物联网安全, iot安全]
+    keywords: [固件, firmware, iot, 物联网, 路由器, openwrt, 嵌入式, 车联网, 工控, 无线电, 射频, rf, 5g, 4g, lte, 基站, imsi, wifi, wlan, 网卡监听, 蓝牙, bluetooth, hackrf, proxmark3, 串口调试, squashfs, mips, arm嵌入式]
+    negative_keywords: [android app, apk, 微信小程序, hdr, 共用鼠标, protobuf, protobuff]
+
+  - id: 80-dev-ops
+    group: general
+    name: 通用开发与运维
+    description: 编程语言、算法刷题/数据结构、前后端/数据库、日常 Linux/Docker 运维、博客搭建（Hexo/Hugo/图床）
+    strong_keywords: [hexo, hugo, typecho, wordpress主题, 博客搭建, 静态博客, 个人博客搭建, 图床, picgo, picgo-core, pigco-core, 阿里云oss, 腾讯云cos, 洛谷, leetcode, codeforces, atcoder, 算法题解, 线段树, 树状数组, 矩阵快速幂, 曼哈顿距离, 切比雪夫距离, 最短路, 强连通分量, tarjan, 动态规划, 背包问题, electron入门, electron打包, vue, vue3, react, next.js, vite, webpack, typescript, tauri, docker安装, docker compose, dockerfile, docker基础, docker常用, nginx配置, github pages, cloudflare, cdn, edgeone, ssl证书, 本地部署, 深度学习, pytorch, transformer, huggingface, webui, springboot, java基础, rust基础, c++高级语法, go语言基础, python基础, 正则表达式, 快读模板, k8s安装, k8s基础, android开发, 安卓开发, android入门, 安卓四大组件]
+    keywords: [数据结构, 算法, 刷题, 模板题, stl, 数论, 组合数学, 图论, 计算几何, 前端, 后端, 数据库, mysql调优, redis安装, mongodb, postgresql, linux运维, shell脚本, vim配置, vscode配置, jetbrains, 学生认证, rsshub, fluent reader, cdn配置, 域名解析, 建站, 部署教程, 环境搭建, 环境安装, 换源, conda, python, golang, javascript, node.js, nodejs, solidity, "c++", rust, git命令, wsl, wsl2, docker, 宝塔面板, tailscale, apache, nginx, 爬虫, uri和url, http状态码, docker命令, docker镜像, docker进入, design pattern, 设计模式, 线性表, 栈与队列, 数模竞赛, lambda演算, 数电, transitionname, protobuf, protobuff, hdr]
+    negative_keywords: [cve-, 漏洞复现, 漏洞分析, 反序列化, 渗透测试, 容器逃逸, docker逃逸, k8s逃逸, 供应链投毒, 免杀, ctf, prompt注入, 越狱, jailbreak, ai安全, 大模型安全, 注入, 逃逸, getshell, 提权, 后门, 木马, 恶意代码, 水坑攻击, 沙箱逃逸, 沙盒逃逸, 原型链污染, 红队]
+
+  - id: 81-essays-life
+    group: general
+    name: 随笔总结与行业思考
+    description: 年度总结、学习路线、面试/SRC 感悟、读书笔记、游记生活、智能家居折腾
+    strong_keywords: [年终总结, 年度总结, 半年总结, 月度总结, 个人总结, 大一总结, 大二总结, 大三总结, 年终碎碎念, "re:20\\d{2}\\s*(?:to|-|~|至)\\s*20\\d{2}", 游记, 旅行, 读书笔记, 书评, 观后感, 面经, 面试总结, 秋招, 春招, 实习经历, 职业规划, 学习路线, 成长记录, 生活随笔, 碎碎念, 智能家居, homeassistant, nas折腾, 群晖, 极空间, pve折腾, all in one, 软路由折腾, 买房, 租房, 装修, 档案主页]
+    keywords: [随笔, 感悟, 心得, 杂谈, 闲聊, 生活, 日常, 折腾, 搬家, 毕业, 考研, 保研, 找工作, 面试, 简历, src感悟, 挖洞感悟, 安全行业, 行业思考, 职业发展, 博客迁移, 为什么写博客, 订报纸, 摄影, 旅游, 养猫, 养狗, 家庭网络, github被封, 喜好, interests]
+    negative_keywords: [cve-, exp, poc, 反序列化, 溢出利用, getshell, 注入]
 
   - id: 99-uncategorized
-    name: 待整理 / 综合随笔
-    description: 尚未归类的文章与安全行业思考随笔
+    group: fallback
+    name: 待整理 / 跨领域兜底
+    description: 跨领域难以单一归类或置信度不足的兜底文章池
     keywords: []

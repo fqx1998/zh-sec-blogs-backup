@@ -15,6 +15,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts.build_index import build_all_indexes
 from scripts.collect import CollectError, collect_one
+from scripts.common import load_author_boilerplate_map
 from scripts.validate import validate_repo
 
 
@@ -106,6 +107,11 @@ def main() -> int:
         return 1
 
     try:
+        author_boilerplate_cache = (
+            load_author_boilerplate_map(REPO_ROOT / "articles")
+            if parsed["category"] is None
+            else {}
+        )
         res = collect_one(
             parsed["url"],
             category=parsed["category"],
@@ -115,6 +121,7 @@ def main() -> int:
             compress_webp=parsed["compress_webp"],
             force=parsed["force"],
             repo_root=REPO_ROOT,
+            author_boilerplate_cache=author_boilerplate_cache,
         )
         errors, warnings = validate_repo(REPO_ROOT)
         if errors:
