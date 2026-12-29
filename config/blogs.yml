@@ -1546,3 +1546,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: sun1028.top
+    author: sunempty
+    blog_name: sunempty
+    blog_url: https://sun1028.top/
+    rss: https://sun1028.top/index.xml
+    sitemap: https://sun1028.top/sitemap.xml
+    archives_url: https://sun1028.top/archives/
+    framework: hugo-fixit
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
