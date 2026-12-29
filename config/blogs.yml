@@ -1750,3 +1750,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: qiranan.github.io
+    author: 祈染安
+    blog_name: 安的角落
+    blog_url: https://qiranan.github.io/
+    rss: https://qiranan.github.io/feed.xml
+    sitemap: ''
+    archives_url: ''
+    framework: hexo
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
