@@ -1690,3 +1690,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: vv1n9.github.io
+    author: w1n9
+    blog_name: Hexo
+    blog_url: https://vv1n9.github.io/
+    rss: ''
+    sitemap: ''
+    archives_url: https://vv1n9.github.io/archives/
+    framework: hexo
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
