@@ -1378,18 +1378,6 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
-  - domain: blog.june-pj.cn
-    author: June
-    blog_name: June's Blog
-    blog_url: https://blog.june-pj.cn/
-    rss: https://blog.june-pj.cn/atom.xml
-    sitemap: https://blog.june-pj.cn/sitemap.xml
-    archives_url: https://blog.june-pj.cn/archives/
-    framework: hexo-butterfly
-    focus:
-      - 网络安全
-    license: 版权归原作者所有
-    allow_archive: true
   - domain: bmth666.cn
     author: Bmth
     blog_name: Bmth's blog
@@ -1866,6 +1854,30 @@ blogs:
     sitemap: ''
     archives_url: https://yring-me.com/archives/
     framework: hexo-fluid
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: mei-you-qian.github.io
+    author: Meiyouqian
+    blog_name: 玫幽倩的小博客
+    blog_url: https://mei-you-qian.github.io/
+    rss: ''
+    sitemap: ''
+    archives_url: https://mei-you-qian.github.io/archives/
+    framework: hexo-fluid
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: grrchmy.cn
+    author: grrchmy
+    blog_name: 白梦泽
+    blog_url: https://grrchmy.cn/
+    rss: ''
+    sitemap: ''
+    archives_url: https://grrchmy.cn/archives/
+    framework: wordpress
     focus:
       - 网络安全
     license: 版权归原作者所有
