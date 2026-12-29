@@ -1438,3 +1438,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: enoch.host
+    author: enoch
+    blog_name: ENOCH-lyn Blog
+    blog_url: https://enoch.host/
+    rss: ''
+    sitemap: https://enoch.host/sitemap.xml
+    archives_url: https://enoch.host/archives/
+    framework: halo
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
