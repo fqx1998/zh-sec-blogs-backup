@@ -1282,3 +1282,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: tover.xyz
+    author: Tover. L
+    blog_name: Tover's Blog
+    blog_url: https://tover.xyz/
+    rss: https://tover.xyz/atom.xml
+    sitemap: https://tover.xyz/sitemap.xml
+    archives_url: https://tover.xyz/archives/
+    framework: hexo-butterfly
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
