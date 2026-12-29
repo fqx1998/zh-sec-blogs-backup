@@ -1402,3 +1402,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: aiyakami.github.io
+    author: aiyakami
+    blog_name: Aiyakami的博客
+    blog_url: https://aiyakami.github.io/
+    rss: https://aiyakami.github.io/atom.xml
+    sitemap: ''
+    archives_url: https://aiyakami.github.io/archives/
+    framework: hexo-next
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
