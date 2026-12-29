@@ -385,6 +385,47 @@ class TestDiscoverArticles(unittest.TestCase):
 
         self.assertEqual(res.article_urls, [f"{base}/posts/real-vuln"])
 
+    def test_excludes_functional_paths_while_preserving_about_cve_and_typecho_post(self) -> None:
+        base = "https://funcfilter.example.top"
+        routes = {
+            f"{base}/": httpx.Response(200, text="<html><body><p>Blog</p></body></html>"),
+            f"{base}/sitemap.xml": httpx.Response(
+                200,
+                text=f"""<?xml version="1.0" encoding="UTF-8"?>
+                <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                  <url><loc>{base}/posts/about-cve/</loc></url>
+                  <url><loc>{base}/blog/index.php/archives/123</loc></url>
+                  <url><loc>{base}/blog/index.php/category/web</loc></url>
+                  <url><loc>{base}/life/music/</loc></url>
+                  <url><loc>{base}/social/fcircle/</loc></url>
+                  <url><loc>{base}/box/gallery/</loc></url>
+                  <url><loc>{base}/personal/bb/</loc></url>
+                  <url><loc>{base}/about.html</loc></url>
+                  <url><loc>{base}/randomacg</loc></url>
+                  <url><loc>{base}/recruitment/index.md.bak.html</loc></url>
+                </urlset>""",
+                headers={"content-type": "application/xml"},
+            ),
+            f"{base}/posts/about-cve/": httpx.Response(
+                200,
+                text='<html><body><article class="post-content"><p>关于 CVE 漏洞的深入原理分析与复现记录。</p></article></body></html>',
+            ),
+            f"{base}/blog/index.php/archives/123": httpx.Response(
+                200,
+                text='<html><body><article class="post-content"><p>Typecho 文章归档编号 123 的真实安全研究正文。</p></article></body></html>',
+            ),
+        }
+        with _mock_client(routes) as client:
+            res = discover_blog_articles(f"{base}/", client=client, delay=0.0)
+
+        self.assertEqual(
+            set(res.article_urls),
+            {
+                f"{base}/posts/about-cve",
+                f"{base}/blog/index.php/archives/123",
+            },
+        )
+
 
 class TestDiscoverFriendLinksAndEvaluate(unittest.TestCase):
     def test_discover_friend_links_filtering(self) -> None:
@@ -532,6 +573,105 @@ class TestDiscoverFriendLinksAndEvaluate(unittest.TestCase):
         self.assertTrue(ev_good.allowed)
         self.assertTrue(ev_good.is_chinese_sec_blog)
         self.assertGreaterEqual(ev_good.sample_post_count, 1)
+
+    def test_evaluate_blog_candidate_rejects_non_blog_domains_english_traditional_and_general_dev(self) -> None:
+        blocklist = load_blocklist()
+
+        # 1. _NON_BLOG_DOMAINS rejected immediately
+        for non_blog in (
+            "https://music.163.com/",
+            "https://www.php.net/",
+            "https://hexo.fluid-dev.com/",
+        ):
+            with self.subTest(non_blog=non_blog):
+                with _mock_client({}) as client:
+                    ev = evaluate_blog_candidate(non_blog, client=client, blocklist=blocklist, delay=0.0)
+                self.assertFalse(ev.allowed)
+                self.assertFalse(ev.is_chinese_sec_blog)
+                self.assertTrue(bool(ev.reject_reason))
+
+        # 2. Pure-English security blog -> allowed=True, is_chinese_sec_blog=False
+        en_base = "https://englishsec.example.org"
+        en_routes = {
+            f"{en_base}/": httpx.Response(
+                200,
+                text="""<!DOCTYPE html><html lang="en"><head><title>Binary Research Notes</title></head>
+                <body><p>Deep dive into CVE exploit development, kernel heap UAF, ROP chains, and reverse engineering.</p>
+                <a href="/posts/kernel-uaf/">Linux Kernel UAF Exploit</a></body></html>""",
+            ),
+            f"{en_base}/posts/kernel-uaf/": httpx.Response(
+                200,
+                text="<html><body><article><p>Detailed analysis of privilege escalation via shellcode and payload delivery.</p></article></body></html>",
+            ),
+        }
+        with _mock_client(en_routes) as client:
+            ev_en = evaluate_blog_candidate(f"{en_base}/", client=client, blocklist=blocklist, delay=0.0)
+        self.assertTrue(ev_en.allowed)
+        self.assertFalse(ev_en.is_chinese_sec_blog)
+
+        # 3. Pure-Traditional-Chinese security blog -> allowed=True, is_chinese_sec_blog=False
+        tw_base = "https://tradsec.example.tw"
+        tw_routes = {
+            f"{tw_base}/": httpx.Response(
+                200,
+                text="""<!DOCTYPE html><html lang="zh-TW"><head><title>資安研究筆記</title></head>
+                <body><p>這是一個繁體中文網路安全與滲透測試部落格，分享程式碼審計、漏洞分析與逆向工程實戰經驗與技術總結。</p>
+                <a href="/posts/tw-vuln/">反序列化漏洞繞過與程式碼審計</a></body></html>""",
+            ),
+            f"{tw_base}/posts/tw-vuln/": httpx.Response(
+                200,
+                text="<html><body><article><p>本文記錄 CVE 漏洞檢測與權限提升技術細節，提供完整測試環境驗證過程與防護建議。</p></article></body></html>",
+            ),
+        }
+        with _mock_client(tw_routes) as client:
+            ev_tw = evaluate_blog_candidate(f"{tw_base}/", client=client, blocklist=blocklist, delay=0.0)
+        self.assertTrue(ev_tw.allowed)
+        self.assertFalse(ev_tw.is_chinese_sec_blog)
+
+        # 4. Simplified Chinese general-dev / lifestyle blog -> allowed=True, is_chinese_sec_blog=False
+        dev_base = "https://frontenddev.example.top"
+        dev_routes = {
+            f"{dev_base}/": httpx.Response(
+                200,
+                text="""<!DOCTYPE html><html lang="zh-CN"><head><title>前端工程与生活随笔</title></head>
+                <body><p>这里记录前端开发、Vue3 组件封装、数据库调优、日常摄影游记以及周末美食探索笔记，欢迎大家交流。</p>
+                <a href="/posts/vue-perf/">Vue3 响应式原理与性能优化实践</a></body></html>""",
+            ),
+            f"{dev_base}/posts/vue-perf/": httpx.Response(
+                200,
+                text="<html><body><article><p>通过合理使用虚拟列表、防抖节流与代码分割技巧，可以显著提升大型前端页面的首次渲染速度。</p></article></body></html>",
+            ),
+        }
+        with _mock_client(dev_routes) as client:
+            ev_dev = evaluate_blog_candidate(f"{dev_base}/", client=client, blocklist=blocklist, delay=0.0)
+        self.assertTrue(ev_dev.allowed)
+        self.assertFalse(ev_dev.is_chinese_sec_blog)
+
+        # 5. Simplified Chinese security blog with non-reprint notice still qualifies by default (respect_reprint=False)
+        reprint_sec_base = "https://noarchive-sec.example.top"
+        reprint_sec_routes = {
+            f"{reprint_sec_base}/": httpx.Response(
+                200,
+                text="""<!DOCTYPE html><html lang="zh-CN"><head><title>安全攻防小站</title>
+                <meta name="robots" content="noarchive"></head>
+                <body><p>专注 Web安全、Java代码审计、反序列化漏洞复现与内网渗透技术笔记，版权所有禁止转载。</p>
+                <a href="/posts/jndi-rce/">JNDI 注入与 WAF 绕过分析</a></body></html>""",
+            ),
+            f"{reprint_sec_base}/posts/jndi-rce/": httpx.Response(
+                200,
+                text="<html><body><article><p>本文分析 CVE-2026-8888 反序列化与内存马利用链，含本地环境调试验证细节。</p></article></body></html>",
+            ),
+        }
+        with _mock_client(reprint_sec_routes) as client:
+            ev_reprint_default = evaluate_blog_candidate(
+                f"{reprint_sec_base}/", client=client, blocklist=blocklist, delay=0.0
+            )
+            ev_reprint_strict = evaluate_blog_candidate(
+                f"{reprint_sec_base}/", client=client, blocklist=blocklist, delay=0.0, respect_reprint=True
+            )
+        self.assertTrue(ev_reprint_default.allowed)
+        self.assertTrue(ev_reprint_default.is_chinese_sec_blog)
+        self.assertFalse(ev_reprint_strict.allowed)
 
 
 if __name__ == "__main__":

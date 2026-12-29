@@ -15,18 +15,24 @@ import httpx
 from PIL import Image
 
 from scripts import collect as collect_mod
+from scripts import image_handler as image_handler_mod
 from scripts.collect import (
     BlockedDomainError,
     CollectError,
     DuplicateArticleError,
+    MAX_INDEX_MD_BYTES,
     NonReprintError,
     RepoBudgetError,
+    _detect_stub_or_functional_page,
     collect_one,
+    enforce_blog_opt_out,
 )
-from scripts.common import REPO_ROOT, dump_frontmatter, parse_frontmatter
+from scripts.common import REPO_ROOT, dump_frontmatter, parse_frontmatter, scan_push_protection_secrets
 from scripts.image_handler import (
     MAX_IMAGE_WIDTH,
+    MAX_SAVED_IMAGE_BYTES,
     WEBP_QUALITY,
+    _save_image_bytes,
     recompress_articles_images,
     rewrite_markdown_images,
 )
@@ -530,6 +536,184 @@ class TestCollect(unittest.TestCase):
         self.assertEqual(len(remaining_dirs), 1)
         self.assertIn("Clean-Next-Article", remaining_dirs[0])
 
+    def test_frontmatter_and_attribution_secret_redaction(self) -> None:
+        fake_ghp = "ghp_" + "A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8"
+        fake_aws = "AKIA" + "IOSFODNN7TEST999"
+        secret_html = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>泄露密钥分析 {fake_ghp}</title>
+  <meta name="author" content="Author-{fake_ghp}">
+  <meta property="og:site_name" content="SecNotes-{fake_aws}">
+  <meta name="description" content="摘要中的密钥 {fake_aws} 与 {fake_ghp}">
+  <meta property="article:tag" content="Tag-{fake_ghp}">
+</head>
+<body>
+  <div class="post-content">
+    <p>正文中的凭据测试 {fake_ghp} 以及云密钥 {fake_aws}，应当在 frontmatter、引用头与正文中全部脱敏。</p>
+  </div>
+</body>
+</html>
+"""
+
+        def _handler(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(200, text=secret_html, headers={"content-type": "text/html; charset=utf-8"})
+
+        with httpx.Client(transport=httpx.MockTransport(_handler), follow_redirects=True) as client:
+            res = collect_one(
+                "https://secret-leak.example.org/2026/06/22/secret-test/",
+                category="01-web-security",
+                tags=[f"UserTag-{fake_aws}"],
+                repo_root=self.tmp_dir,
+                http_client=client,
+            )
+
+        raw_md = Path(res["index_path"]).read_text(encoding="utf-8")
+        self.assertNotIn(fake_ghp, raw_md)
+        self.assertNotIn(fake_aws, raw_md)
+        self.assertIn("[REDACTED_GITHUB_TOKEN]", raw_md)
+        self.assertIn("[REDACTED_AWS_ACCESS_KEY]", raw_md)
+        self.assertEqual(scan_push_protection_secrets(raw_md), [])
+
+        meta, body = parse_frontmatter(raw_md)
+        for field_val in (meta["title"], meta["author"], meta["blog_name"], meta["summary"]):
+            self.assertNotIn(fake_ghp, str(field_val))
+            self.assertNotIn(fake_aws, str(field_val))
+        for tag in meta["tags"]:
+            self.assertNotIn(fake_ghp, tag)
+            self.assertNotIn(fake_aws, tag)
+        self.assertNotIn(fake_ghp, body)
+        self.assertNotIn(fake_aws, body)
+
+    def test_enforce_blog_opt_out_preserves_2space_yaml_indentation(self) -> None:
+        blogs_yml = self.tmp_dir / "config" / "blogs.yml"
+        blogs_yml.write_text(
+            "# Header comment\n\n"
+            "blogs:\n"
+            "  - domain: keep.example.top\n"
+            "    author: KeepAuthor\n"
+            "    blog_name: Keep Blog\n"
+            "    blog_url: https://keep.example.top/\n"
+            "    focus:\n"
+            "      - Web安全\n"
+            "    allow_archive: true\n"
+            "  - domain: optout-target.example.top\n"
+            "    author: TargetAuthor\n"
+            "    blog_name: Target Blog\n"
+            "    blog_url: https://optout-target.example.top/\n"
+            "    focus:\n"
+            "      - 代码审计\n"
+            "    allow_archive: true\n",
+            encoding="utf-8",
+        )
+        purged_dir = self.tmp_dir / "articles" / "01-web-security" / "2026-06-01_TargetAuthor_demo"
+        purged_dir.mkdir(parents=True, exist_ok=True)
+        (purged_dir / "index.md").write_text(
+            dump_frontmatter(
+                {
+                    "title": "待清理文章",
+                    "author": "TargetAuthor",
+                    "source_url": "https://optout-target.example.top/posts/1",
+                    "published_at": "2026-06-01",
+                    "archived_at": "2026-12-28",
+                    "category": "01-web-security",
+                    "tags": [],
+                },
+                "正文\n",
+            ),
+            encoding="utf-8",
+        )
+
+        removed = enforce_blog_opt_out("optout-target.example.top", "作者要求移除", repo_root=self.tmp_dir)
+        self.assertEqual(len(removed), 1)
+        self.assertFalse(purged_dir.exists())
+
+        updated_text = blogs_yml.read_text(encoding="utf-8")
+        self.assertIn("  - domain: keep.example.top", updated_text)
+        self.assertIn("  - domain: optout-target.example.top", updated_text)
+        self.assertIn("      - Web安全", updated_text)
+        self.assertIn("allow_archive: false", updated_text)
+        self.assertNotRegex(updated_text, r"(?m)^- domain:")
+
+        errors, _ = validate_repo(self.tmp_dir)
+        self.assertEqual(errors, [])
+
+    def test_stub_and_functional_page_rejection_and_legitimate_about_cve(self) -> None:
+        reject_cases = [
+            ("普通文章标题", "https://example.top/404", "足够长的正文内容" * 10),
+            ("Redirecting to: /404/", "https://example.top/old", "足够长的正文内容" * 10),
+            ("#", "https://example.top/randomacg", "足够长的正文内容" * 10),
+            ("歌单", "https://example.top/life/music/", "足够长的正文内容" * 10),
+            ("Web 分类", "https://example.top/blog/index.php/category/web", "足够长的正文内容" * 10),
+            ("归档 - w1ndys 的博客", "https://example.top/archives-page", "足够长的正文内容" * 10),
+        ]
+        for title, url, body in reject_cases:
+            with self.subTest(title=title, url=url):
+                self.assertTrue(bool(_detect_stub_or_functional_page(title, url, body)))
+
+        stub_routes = {
+            "https://stub.example.top/404": "<html><head><title>404 Not Found</title></head><body><div class='post-content'><p>页面未找到，自动跳转或返回首页查看更多文章内容。</p></div></body></html>",
+            "https://stub.example.top/redirect": "<html><head><title>Redirecting to: /404/</title></head><body><div class='post-content'><p>Redirecting to /404/ please wait a moment while loading.</p></div></body></html>",
+            "https://stub.example.top/randomacg": "<html><head><title>#</title></head><body><div class='post-content'><p>随机二次元图片展示页，包含较长占位说明文本以测试标题拦截逻辑。</p></div></body></html>",
+            "https://stub.example.top/life/music/": "<html><head><title>我的歌单</title></head><body><div class='post-content'><p>个人日常歌单分享页面，记录平常听的一些纯音乐与摇滚曲目。</p></div></body></html>",
+            "https://stub.example.top/blog/index.php/category/web": "<html><head><title>Web 分类</title></head><body><div class='post-content'><p>Typecho 分类列表页，展示该分类下的历史文章摘要与链接。</p></div></body></html>",
+            "https://stub.example.top/w1ndys-archive": "<html><head><title>归档 - w1ndys 的博客</title></head><body><div class='post-content'><p>历史文章归档时间轴页面，列出所有年份与月份下的文章标题。</p></div></body></html>",
+            "https://stub.example.top/posts/about-cve-2026-1234/": (
+                "<!DOCTYPE html><html lang='zh-CN'><head><title>关于 CVE-2026-1234 的分析</title>"
+                "<meta name='author' content='StubTester'><meta property='article:published_time' content='2026-06-25T10:00:00+08:00'>"
+                "</head><body><article class='post-content'>"
+                "<p>本文详细分析 CVE-2026-1234 远程代码执行漏洞的触发路径、补丁绕过点与安全修复建议，仅供安全学习研究。</p>"
+                "<div class='post-copyright'>未经授权，禁止转载</div>"
+                "</article></body></html>"
+            ),
+        }
+
+        def _handler(request: httpx.Request) -> httpx.Response:
+            html_doc = stub_routes.get(str(request.url), "")
+            return httpx.Response(200, text=html_doc, headers={"content-type": "text/html; charset=utf-8"})
+
+        with httpx.Client(transport=httpx.MockTransport(_handler), follow_redirects=True) as client:
+            for bad_url in (
+                "https://stub.example.top/404",
+                "https://stub.example.top/redirect",
+                "https://stub.example.top/randomacg",
+                "https://stub.example.top/life/music/",
+                "https://stub.example.top/blog/index.php/category/web",
+                "https://stub.example.top/w1ndys-archive",
+            ):
+                with self.subTest(bad_url=bad_url):
+                    with self.assertRaises(CollectError):
+                        collect_one(bad_url, repo_root=self.tmp_dir, http_client=client)
+
+            res = collect_one(
+                "https://stub.example.top/posts/about-cve-2026-1234/",
+                category="01-web-security",
+                repo_root=self.tmp_dir,
+                http_client=client,
+            )
+            self.assertEqual(res["title"], "关于 CVE-2026-1234 的分析")
+            self.assertTrue(Path(res["index_path"]).exists())
+
+    def test_index_md_max_bytes_guard_cleans_up_bundle(self) -> None:
+        self.assertEqual(MAX_INDEX_MD_BYTES, 44_500_000)
+
+        def _handler(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(200, text=SAMPLE_POST_HTML, headers={"content-type": "text/html; charset=utf-8"})
+
+        with (
+            httpx.Client(transport=httpx.MockTransport(_handler), follow_redirects=True) as client,
+            mock.patch.object(collect_mod, "MAX_INDEX_MD_BYTES", 100),
+        ):
+            with self.assertRaises(CollectError) as ctx:
+                collect_one(
+                    "https://alice-sec.example.org/2026/06/28/too-big-md/",
+                    category="01-web-security",
+                    repo_root=self.tmp_dir,
+                    http_client=client,
+                )
+        self.assertIn("上限", str(ctx.exception))
+        self.assertEqual(list((self.tmp_dir / "articles").glob("*/*")), [])
+
 
 class TestImageCompressionAndRecompress(unittest.TestCase):
     def setUp(self) -> None:
@@ -659,6 +843,22 @@ class TestImageCompressionAndRecompress(unittest.TestCase):
         self.assertIn('![p4](./images/04.webp "my title")', rewritten)
         self.assertIn(r"![\[海螺\] img](./images/05.webp)", rewritten)
         self.assertIn("![keep](https://img.example.com/keep.png)", rewritten)
+
+    def test_saved_image_max_bytes_guard(self) -> None:
+        self.assertEqual(MAX_SAVED_IMAGE_BYTES, 44_500_000)
+        png_data = self._make_noisy_image(600, 300, "PNG")
+        images_dir = self.tmp_dir / "img_guard_test"
+        with mock.patch.object(image_handler_mod, "MAX_SAVED_IMAGE_BYTES", 128):
+            with self.assertRaises(ValueError):
+                _save_image_bytes(
+                    data=png_data,
+                    content_type="image/png",
+                    url="https://example.org/big.png",
+                    images_dir=images_dir,
+                    index=1,
+                    compress_webp=False,
+                )
+        self.assertFalse((images_dir / "01.png").exists())
 
 
 if __name__ == "__main__":

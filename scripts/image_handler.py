@@ -25,6 +25,7 @@ DEFAULT_USER_AGENT = (
 MAX_IMAGE_WIDTH = 1080
 WEBP_QUALITY = 65
 MAX_IMAGE_BYTES = 25 * 1024 * 1024  # 25 MB safety limit per image
+MAX_SAVED_IMAGE_BYTES = 44_500_000  # Must fit cleanly inside <= 45 MB git batch commits
 ANIMATED_GIF_WEBP_THRESHOLD = 512 * 1024  # 512 KB
 
 EXT_BY_CONTENT_TYPE = {
@@ -140,6 +141,24 @@ def _encode_static_webp(img: Image.Image) -> tuple[bytes, int]:
     return buf.getvalue(), orig_width
 
 
+def _write_validated_image(target_path: Path, payload: bytes) -> None:
+    if len(payload) > MAX_SAVED_IMAGE_BYTES:
+        raise ValueError(
+            f"saved image exceeds {MAX_SAVED_IMAGE_BYTES:,} byte limit ({len(payload):,} bytes)"
+        )
+    target_path.write_bytes(payload)
+    try:
+        actual_size = target_path.stat().st_size
+        if actual_size > MAX_SAVED_IMAGE_BYTES:
+            target_path.unlink(missing_ok=True)
+            raise ValueError(
+                f"saved image file exceeds {MAX_SAVED_IMAGE_BYTES:,} byte limit ({actual_size:,} bytes)"
+            )
+    except OSError:
+        target_path.unlink(missing_ok=True)
+        raise
+
+
 def _save_image_bytes(
     data: bytes,
     content_type: str,
@@ -153,6 +172,8 @@ def _save_image_bytes(
         raise ValueError("empty response body")
     if len(data) > MAX_IMAGE_BYTES:
         raise ValueError(f"image exceeds safety limit ({len(data)} bytes)")
+    if len(data) > MAX_SAVED_IMAGE_BYTES:
+        raise ValueError(f"image exceeds {MAX_SAVED_IMAGE_BYTES:,} byte limit ({len(data):,} bytes)")
     if _looks_like_html_or_text(data, content_type):
         raise ValueError(f"non-image payload returned (Content-Type={content_type!r})")
 
@@ -162,7 +183,7 @@ def _save_image_bytes(
     # Keep SVG untouched
     if _is_svg_bytes(data, content_type, url):
         filename = f"{prefix}.svg"
-        (images_dir / filename).write_bytes(data)
+        _write_validated_image(images_dir / filename, data)
         return filename, 0
 
     # Validate raster image with Pillow
@@ -180,16 +201,16 @@ def _save_image_bytes(
             anim_webp = _encode_animated_webp(img)
             if anim_webp is not None and len(anim_webp) < len(data):
                 filename = f"{prefix}.webp"
-                (images_dir / filename).write_bytes(anim_webp)
+                _write_validated_image(images_dir / filename, anim_webp)
                 return filename, len(data) - len(anim_webp)
         filename = f"{prefix}{raw_ext}"
-        (images_dir / filename).write_bytes(data)
+        _write_validated_image(images_dir / filename, data)
         return filename, 0
 
     # Preserve original format when compression is explicitly disabled
     if not compress_webp:
         filename = f"{prefix}{raw_ext}"
-        (images_dir / filename).write_bytes(data)
+        _write_validated_image(images_dir / filename, data)
         return filename, 0
 
     webp_bytes, orig_width = _encode_static_webp(img)
@@ -197,11 +218,11 @@ def _save_image_bytes(
     # If the source was already a smaller WebP/PNG/JPG within width limit, keep whichever is smaller
     if raw_ext in (".webp", ".png", ".jpg") and len(data) < len(webp_bytes) and orig_width <= MAX_IMAGE_WIDTH:
         filename = f"{prefix}{raw_ext}"
-        (images_dir / filename).write_bytes(data)
+        _write_validated_image(images_dir / filename, data)
         return filename, 0
 
     filename = f"{prefix}.webp"
-    (images_dir / filename).write_bytes(webp_bytes)
+    _write_validated_image(images_dir / filename, webp_bytes)
     saved = max(0, len(data) - len(webp_bytes))
     return filename, saved
 

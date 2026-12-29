@@ -8,6 +8,8 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
+import yaml
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
@@ -23,6 +25,7 @@ from scripts.common import (
     load_blogs,
     load_categories,
     normalize_url,
+    scan_push_protection_secrets,
 )
 
 REQUIRED_FIELDS = ("title", "author", "source_url", "published_at", "archived_at", "category")
@@ -31,6 +34,7 @@ LOCAL_IMG_RE = re.compile(r"!\[[^\]]*\]\((\./images/[^)\s]+)")
 WINDOWS_INVALID_CHARS_RE = re.compile(r'[<>:"/\\|?*]')
 REPO_WARN_BYTES = 3_600_000_000
 REPO_ERROR_BYTES = 4_000_000_000
+FILE_ERROR_BYTES = 50_000_000
 
 
 def _check_windows_path_safety(path: Path, repo_root: Path, errors: list[str]) -> None:
@@ -46,6 +50,139 @@ def _check_windows_path_safety(path: Path, repo_root: Path, errors: list[str]) -
             errors.append(f"{rel_posix}: 路径组件命中 Windows 保留名称 ({part!r})")
         if part.endswith((".", " ")):
             errors.append(f"{rel_posix}: 路径组件以点号或空格结尾 ({part!r})")
+
+
+def _check_file_size_limits(repo_root: Path, errors: list[str]) -> None:
+    """Enforce strictly < 50,000,000 bytes on every file in articles/, indexes/, config/, scripts/, README.md."""
+    targets: list[Path] = []
+    for sub in ("articles", "indexes", "config", "scripts"):
+        d = repo_root / sub
+        if d.is_dir():
+            for p in sorted(d.rglob("*")):
+                if p.is_file() and not p.is_symlink():
+                    targets.append(p)
+    readme = repo_root / "README.md"
+    if readme.is_file() and not readme.is_symlink():
+        targets.append(readme)
+
+    for path in targets:
+        try:
+            size = path.stat().st_size
+        except OSError:
+            continue
+        if size >= FILE_ERROR_BYTES:
+            rel = path.relative_to(repo_root).as_posix()
+            errors.append(
+                f"{rel}: 单文件体积 ({size:,} bytes) 达到或超过 {FILE_ERROR_BYTES:,} bytes (50 MB) 上限"
+            )
+
+
+def _check_blogs_yml_indentation(repo_root: Path, errors: list[str]) -> None:
+    """Verify config/blogs.yml uses strict 2-space sequence indentation under blogs:."""
+    blogs_yml = repo_root / "config" / "blogs.yml"
+    if not blogs_yml.is_file():
+        return
+    rel = blogs_yml.relative_to(repo_root).as_posix()
+    try:
+        raw_text = blogs_yml.read_text(encoding="utf-8")
+    except OSError as exc:
+        errors.append(f"{rel}: 无法读取 ({exc})")
+        return
+
+    try:
+        parsed = yaml.safe_load(raw_text)
+    except yaml.YAMLError as exc:
+        errors.append(f"{rel}: YAML 解析失败 ({exc})")
+        return
+
+    if not isinstance(parsed, dict) or not isinstance(parsed.get("blogs"), list):
+        errors.append(f"{rel}: 必须包含顶层 'blogs' 列表")
+        return
+
+    in_blogs = False
+    expect_nested_seq = False
+    block_scalar_indent: int | None = None
+
+    for lineno, line in enumerate(raw_text.splitlines(), start=1):
+        if not line.strip():
+            continue
+        if "\t" in line[: len(line) - len(line.lstrip())]:
+            errors.append(f"{rel}:{lineno}: 缩进不允许包含 Tab 制表符")
+            continue
+
+        indent = len(line) - len(line.lstrip(" "))
+        stripped = line.lstrip(" ")
+        if stripped.startswith("#"):
+            continue
+
+        if block_scalar_indent is not None:
+            if indent > block_scalar_indent:
+                continue
+            block_scalar_indent = None
+
+        if indent == 0:
+            if re.match(r"^blogs:\s*(?:\[\])?\s*(?:#.*)?$", stripped):
+                in_blogs = True
+                expect_nested_seq = False
+                continue
+            if not (stripped == "-" or stripped.startswith("- ")):
+                in_blogs = False
+                expect_nested_seq = False
+                continue
+
+        if not in_blogs:
+            continue
+
+        if stripped == "-" or stripped.startswith("- "):
+            if indent == 2:
+                expect_nested_seq = False
+            elif indent == 6 and expect_nested_seq:
+                pass
+            else:
+                errors.append(
+                    f"{rel}:{lineno}: YAML 序列缩进不符合 2 空格规范（期望顶层 2 空格 '  - ' 或嵌套 6 空格 '      - '，实际 {indent} 空格）"
+                )
+            continue
+
+        if indent == 4:
+            if re.match(r"^[A-Za-z0-9_.-]+:\s*(?:\||>)[+-]?\s*(?:#.*)?$", stripped):
+                expect_nested_seq = False
+                block_scalar_indent = indent
+            elif re.match(r"^[A-Za-z0-9_.-]+:\s*(?:#.*)?$", stripped):
+                expect_nested_seq = True
+            else:
+                expect_nested_seq = False
+
+
+def _scan_scoped_text_secrets(repo_root: Path, errors: list[str]) -> None:
+    """Scan articles/*.md, indexes/*.md, config/*.yml, and README.md for Push Protection secrets."""
+    scan_targets: list[Path] = []
+    articles_dir = repo_root / "articles"
+    if articles_dir.is_dir():
+        scan_targets.extend(sorted(articles_dir.rglob("*.md")))
+    indexes_dir = repo_root / "indexes"
+    if indexes_dir.is_dir():
+        scan_targets.extend(sorted(indexes_dir.rglob("*.md")))
+    config_dir = repo_root / "config"
+    if config_dir.is_dir():
+        scan_targets.extend(sorted(config_dir.rglob("*.yml")))
+    readme = repo_root / "README.md"
+    if readme.is_file():
+        scan_targets.append(readme)
+
+    for path in scan_targets:
+        if not path.is_file() or path.is_symlink():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        findings = scan_push_protection_secrets(text)
+        if findings:
+            rel = path.relative_to(repo_root).as_posix()
+            preview = ", ".join(findings[:3])
+            suffix = f" 等 {len(findings)} 处" if len(findings) > 3 else ""
+            errors.append(f"{rel}: 检测到未脱敏敏感凭据/Push Protection 密钥 ({preview}{suffix})")
 
 
 def validate_repo(repo_root: Path = REPO_ROOT, check_size: bool = False) -> tuple[list[str], list[str]]:
@@ -140,8 +277,11 @@ def validate_repo(repo_root: Path = REPO_ROOT, check_size: bool = False) -> tupl
                         f"{rel}: 发现未被正文引用的孤立图片 ({existing_img.relative_to(rec.article_dir).as_posix()})"
                     )
 
-    # Check 9: Credential hygiene (always) & optional repo size gate
+    # Check 9: Credential hygiene, scoped secret scan, blogs.yml 2-space indent, < 50 MB file cap, & optional repo size gate
     errors.extend(check_credential_hygiene(repo_root))
+    _check_file_size_limits(repo_root, errors)
+    _check_blogs_yml_indentation(repo_root, errors)
+    _scan_scoped_text_secrets(repo_root, errors)
 
     if check_size:
         size_info = get_repo_size_bytes(repo_root)

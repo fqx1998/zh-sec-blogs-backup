@@ -190,71 +190,275 @@ def _get_meta(soup: BeautifulSoup, *names: str) -> list[str]:
     return results
 
 
-def _extract_title(soup: BeautifulSoup) -> str:
-    site_names = {
-        _clean_text(v).lower()
-        for v in _get_meta(soup, "og:site_name", "application-name")
-        if _clean_text(v)
-    }
-    if soup.title and soup.title.string:
-        raw_doc_title = _clean_text(soup.title.string)
-        title_parts = re.split(r"\s+[-|—–·]\s+", raw_doc_title, maxsplit=1)
-        if len(title_parts) == 2 and title_parts[1].strip():
-            site_names.add(title_parts[1].strip().lower())
+GENERIC_SITE_TITLES = {
+    "home",
+    "index",
+    "blog",
+    "首页",
+    "个人博客",
+    "博客",
+    "untitled",
+    "未命名",
+}
+
+EXPLICIT_TITLE_SELECTORS = [
+    "h1.single-title",
+    "h1.post-title",
+    "h1.posttitle",
+    "h1.article-title",
+    "h1.entry-title",
+    "h1#seo-header",
+    "h1.joe_detail__title",
+    "header .post-title",
+    ".post-header .post-title",
+    "h2.post-title",
+    ".post-title",
+    ".article-title",
+    ".entry-title",
+    "[itemprop='headline']",
+    "[itemprop='name headline']",
+]
+
+_CONTENT_CONTAINER_CLASSES = {
+    "markdown-body",
+    "post-content",
+    "entry-content",
+    "article-content",
+    "e-content",
+    "post-body",
+    "vp-doc",
+    "theme-default-content",
+    "typo",
+    "post-container",
+}
+
+_NON_TITLE_REGION_CLASSES = {
+    "sidebar",
+    "widget",
+    "related-posts",
+    "related-content",
+    "post-nav",
+    "comments",
+    "post-copyright",
+    "copyright-info",
+}
+
+_TITLE_SEP_RE = re.compile(r"\s+(?:\||-|–|—|·)\s+")
+
+
+def _element_classes(node: Tag) -> set[str]:
+    cls = node.get("class") or []
+    if isinstance(cls, str):
+        return set(cls.split())
+    return {str(c) for c in cls}
+
+
+def _is_inside_content_container(node: Tag, *, allow_article_tag_wrapper: bool) -> bool:
+    for parent in node.parents:
+        if not isinstance(parent, Tag):
+            continue
+        p_id = str(parent.get("id") or "")
+        p_classes = _element_classes(parent)
+        if p_id == "article-container":
+            return True
+        if parent.name == "div" and p_id == "content" and "content" in p_classes:
+            return True
+        matched = p_classes & _CONTENT_CONTAINER_CLASSES
+        if matched:
+            if (
+                allow_article_tag_wrapper
+                and parent.name == "article"
+                and matched <= {"post-content", "entry-content", "article-content", "e-content"}
+            ):
+                continue
+            return True
+    return False
+
+
+def _is_inside_non_title_region(node: Tag) -> bool:
+    for el in (node, *node.parents):
+        if not isinstance(el, Tag):
+            continue
+        if el.name in ("aside", "nav", "footer"):
+            return True
+        if str(el.get("id") or "") in ("comments", "gitalk-container", "waline", "twikoo", "vcomments"):
+            return True
+        if _element_classes(el) & _NON_TITLE_REGION_CLASSES:
+            return True
+    return False
+
+
+def _is_site_title_node(node: Tag) -> bool:
+    for el in (node, *node.parents):
+        if not isinstance(el, Tag):
+            continue
+        if _element_classes(el) & {"site-title", "blog-title"}:
+            return True
+    return False
+
+
+def _rsplit_title_suffix(text: str) -> tuple[str, str]:
+    matches = list(_TITLE_SEP_RE.finditer(text))
+    if not matches:
+        return text.strip(), ""
+    last = matches[-1]
+    return text[: last.start()].strip(), text[last.end() :].strip()
+
+
+def _is_rejected_title(text: str, site_names: set[str]) -> bool:
+    low = text.strip().lower()
+    return not low or low in site_names or low in GENERIC_SITE_TITLES
+
+
+def _strip_site_suffix(
+    text: str,
+    blog_site_names: set[str],
+    all_site_names: set[str],
+    *,
+    allow_generic_rsplit: bool = False,
+) -> str:
+    candidate = text.strip()
+    if not candidate:
+        return ""
+
+    # First strip exact known site suffixes (including space-less `-SiteName` for blog names)
+    for sname in sorted(all_site_names, key=len, reverse=True):
+        if not sname:
+            continue
+        allow_spaceless = sname in blog_site_names and len(sname) >= 3
+        sep_pattern = r"\s*[-|—–·]\s*" if allow_spaceless else r"\s+[-|—–·]\s+"
+        m = re.match(r"^(.*?)" + sep_pattern + re.escape(sname) + r"$", candidate, re.IGNORECASE)
+        if m and m.group(1).strip():
+            return m.group(1).strip()
+
+    if allow_generic_rsplit:
+        left, right = _rsplit_title_suffix(candidate)
+        if left and right and right.lower() in all_site_names:
+            return left
+
+    return candidate
+
+
+def _extract_title(soup: BeautifulSoup, profile: dict[str, Any] | None = None) -> str:
+    explicit_blog_names: set[str] = set()
+    site_names: set[str] = set()
+
+    def _add_site(val: str | None, *, is_blog_name: bool) -> None:
+        cleaned = _clean_text(val).lower()
+        if not cleaned:
+            return
+        site_names.add(cleaned)
+        if is_blog_name:
+            explicit_blog_names.add(cleaned)
+            if cleaned.endswith("-null") and len(cleaned) > 5:
+                base = cleaned[:-5].strip()
+                if base:
+                    site_names.add(base)
+                    explicit_blog_names.add(base)
+
+    for v in _get_meta(soup, "og:site_name", "application-name"):
+        _add_site(v, is_blog_name=True)
+
+    if profile:
+        _add_site(str(profile.get("blog_name") or ""), is_blog_name=True)
+        _add_site(str(profile.get("author") or ""), is_blog_name=False)
+
+    raw_doc_title = _clean_text(soup.title.get_text(" ", strip=True)) if soup.title else ""
+    if raw_doc_title:
+        left, right = _rsplit_title_suffix(raw_doc_title)
+        if left and right:
+            r_low = right.lower()
+            if (
+                not explicit_blog_names
+                or r_low in explicit_blog_names
+                or any(s in r_low for s in explicit_blog_names if len(s) >= 3)
+                or re.search(r"(?:blog|博客|笔记|小站|空间)", right, re.IGNORECASE)
+            ):
+                _add_site(right, is_blog_name=True)
 
     fallback_meta_title = ""
+    # 1) og:title / twitter:title
     for meta_val in _get_meta(soup, "og:title", "twitter:title"):
         t = _clean_text(meta_val)
-        if t:
-            if t.lower() not in site_names:
-                return t
-            if not fallback_meta_title:
-                fallback_meta_title = t
+        if not t:
+            continue
+        if not fallback_meta_title:
+            fallback_meta_title = t
+        if _is_rejected_title(t, site_names):
+            continue
+        stripped = _strip_site_suffix(t, explicit_blog_names, site_names, allow_generic_rsplit=False)
+        if not _is_rejected_title(stripped, site_names):
+            return stripped
 
-    for sel in [
-        "h1.single-title",
-        "h1.post-title",
-        "h1.posttitle",
-        "h1.article-title",
-        "h1.entry-title",
-        "h1#seo-header",
-        "article h1",
-        ".post-title",
-        ".article-title",
-        ".entry-title",
-        "h1",
-    ]:
-        node = soup.select_one(sel)
-        if node:
+    # 2) Explicit article title selectors ONLY (never body section headings)
+    for sel in EXPLICIT_TITLE_SELECTORS:
+        for node in soup.select(sel):
+            if _is_site_title_node(node):
+                continue
+            if _is_inside_content_container(node, allow_article_tag_wrapper=True):
+                continue
+            if _is_inside_non_title_region(node):
+                continue
             t = _clean_text(node.get_text(" ", strip=True))
-            if t and t.lower() not in site_names:
+            if t and not _is_rejected_title(t, site_names):
                 return t
 
-    if soup.title and soup.title.string:
-        raw_title = _clean_text(soup.title.string)
-        # Strip common "Title - Blog Name" or "Title | Blog Name" suffix
-        parts = re.split(r"\s+[-|—–·]\s+", raw_title, maxsplit=1)
-        candidate = parts[0].strip() if parts[0].strip() else raw_title
-        if candidate.lower() not in site_names:
+    # 3) <title> with right-side site-name stripping
+    if raw_doc_title:
+        candidate = _strip_site_suffix(
+            raw_doc_title,
+            explicit_blog_names,
+            site_names,
+            allow_generic_rsplit=True,
+        )
+        if not _is_rejected_title(candidate, site_names):
             return candidate
-        return candidate
 
-    return fallback_meta_title or "未命名文章"
+    # 4) Bare <h1> fallback outside content containers and site-title/blog-title
+    for h1 in soup.find_all("h1"):
+        if _is_site_title_node(h1):
+            continue
+        if _is_inside_content_container(h1, allow_article_tag_wrapper=False):
+            continue
+        if _is_inside_non_title_region(h1):
+            continue
+        t = _clean_text(h1.get_text(" ", strip=True))
+        if t and not _is_rejected_title(t, site_names):
+            return t
+
+    return fallback_meta_title or raw_doc_title or "未命名文章"
+
+
+def _is_inside_date_noise_region(node: Tag) -> bool:
+    for parent in node.parents:
+        if not isinstance(parent, Tag):
+            continue
+        if parent.name in ("aside", "nav"):
+            return True
+        if str(parent.get("id") or "") in ("comments", "gitalk-container", "waline", "twikoo", "vcomments"):
+            return True
+        if _element_classes(parent) & {"comments", "related-posts", "related-content", "post-copyright", "copyright-info", "post-footer"}:
+            return True
+    return False
 
 
 def _extract_published_at(soup: BeautifulSoup, source_url: str) -> str:
     for meta_val in _get_meta(
         soup,
         "article:published_time",
+        "og:article:published_time",
         "datePublished",
         "publishdate",
         "pubdate",
+        "DC.date.issued",
         "date",
     ):
         dt = _extract_date_str(meta_val)
         if dt:
             return dt
     for time_tag in soup.find_all("time"):
+        if _is_inside_date_noise_region(time_tag):
+            continue
         for candidate in (time_tag.get("datetime"), time_tag.get_text(" ", strip=True)):
             dt = _extract_date_str(str(candidate or ""))
             if dt:
@@ -271,20 +475,29 @@ def _extract_published_at(soup: BeautifulSoup, source_url: str) -> str:
         dt = _extract_date_from_json_ld(payload)
         if dt:
             return dt
-    # Visible post-date / post-meta selectors fallback
+    # Visible post-date / post-meta / post-info selectors fallback
     for sel in (
         ".post-date",
         ".post-time",
         "span.date",
         ".date",
         "[class*='publish']",
+        ".post-info",
+        ".article-info",
+        ".entry-info",
+        ".joe_detail__count",
+        ".joe_detail__meta",
         ".post-meta-item",
         ".post-meta",
         ".article-meta",
         ".entry-meta",
         ".post-header",
+        ".intro-header",
+        ".post-heading",
     ):
         for node in soup.select(sel):
+            if _is_inside_date_noise_region(node) or node.find_parent("footer"):
+                continue
             dt = _extract_date_str(node.get_text(" ", strip=True))
             if dt:
                 return dt
@@ -665,11 +878,10 @@ def extract_article(
     """Parse an independent personal blog HTML page into clean Markdown + metadata."""
     soup = BeautifulSoup(html_content, "lxml")
 
-    title = _extract_title(soup)
+    profile = find_blog_profile(source_url, blogs_config)
+    title = _extract_title(soup, profile=profile)
     published_at = _extract_published_at(soup, source_url)
     tags = _extract_tags(soup)
-
-    profile = find_blog_profile(source_url, blogs_config)
     parsed_url = urlsplit(source_url)
     default_blog_url = f"{parsed_url.scheme or 'https'}://{parsed_url.netloc}/" if parsed_url.netloc else ""
     domain = extract_domain(source_url)

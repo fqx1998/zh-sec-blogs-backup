@@ -5,12 +5,14 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import shutil
 import sys
 import time
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlsplit
 
 import httpx
 import yaml
@@ -25,6 +27,7 @@ from scripts.common import (
     CONFIG_DIR,
     ArticleRecord,
     dump_frontmatter,
+    dump_yaml_indented,
     extract_domain,
     find_blog_profile,
     get_repo_size_bytes,
@@ -46,6 +49,129 @@ from scripts.image_handler import (
     download_and_localize_images,
     rewrite_markdown_images,
 )
+
+
+MAX_INDEX_MD_BYTES = 44_500_000
+
+_FUNCTIONAL_PAGE_TITLES = {
+    "关于",
+    "关于我",
+    "友链",
+    "友情链接",
+    "归档",
+    "文章归档",
+    "留言板",
+    "标签",
+    "分类",
+    "目录",
+    "歌单",
+    "影单",
+    "追番",
+    "相册",
+    "招聘",
+    "招新",
+    "about",
+    "about me",
+    "friends",
+    "friend links",
+    "links",
+    "archive",
+    "archives",
+    "tags",
+    "categories",
+    "guestbook",
+    "recruitment",
+}
+
+_FUNCTIONAL_PATH_SEGMENT_RE = re.compile(
+    r"(?:^|/)(?:about|about-me|friends?|friendlinks?|links?|archive|archives|tags?|categor(?:y|ies)|"
+    r"guestbook|comments?|recruitment|recruit|careers?|life|social|box|personal|randomacg|"
+    r"关于|关于我|友链|友情链接|归档|留言板|招聘)(?:\.html?)?$",
+    re.IGNORECASE,
+)
+
+
+_FUNCTIONAL_PAGE_PATTERNS = (
+    re.compile(r"^/index\.php/?$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/index(?:\.html?)?/?$", re.IGNORECASE),
+    re.compile(
+        r"^(?:.*/)?index\.php/(?:category|categories|tag|tags|author|authors|search|feed|rss|page/\d+)(?:/.*)?$",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^(?:.*/)?index\.php/(?:archive|archives)(?:/(?:page/\d+|(?:19|20)\d{2}(?:/\d{2})?)?)?/?$",
+        re.IGNORECASE,
+    ),
+    re.compile(r"^(?:/index\.php)?/(?:archive|archives)(?:/(?:page/\d+|(?:19|20)\d{2}(?:/\d{2})?)?)?/?$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/page/\d+/?$", re.IGNORECASE),
+    re.compile(
+        r"^(?:/index\.php)?/(?:tags?|categories|category|collections?|series?|about|about-me|"
+        r"friends?|friendlinks?|links?|comments?|guestbook|games?|movies?|music|cinemas?|"
+        r"bangumis?|authors?|search|feed|rss|404|recruitment|recruit|careers?|join-?us|hiring|"
+        r"fcircle|moments?|gallery|bb|shuoshuo|randomacg)(?:\.html?|/.*)?$",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^(?:/index\.php)?/life(?:/(?:music|movies|games?|bangumis?|anime|acg|gallery|photos?|bb|shuoshuo)(?:\.html?|/.*)?)?/?$",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^(?:/index\.php)?/social(?:/(?:link|links|friends?|fcircle|moments?)(?:\.html?|/.*)?)?/?$",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^(?:/index\.php)?/box(?:/(?:gallery|music|movies|games?|bangumis?)(?:\.html?|/.*)?)?/?$",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^(?:/index\.php)?/personal(?:/(?:bb|talk|shuoshuo|about|links?)(?:\.html?|/.*)?)?/?$",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^(?:/index\.php)?/(?:友链|友情链接|留言板|图片墙|关于|关于我|归档|资源库|追番|追剧|游戏库|歌单|影单|碎碎念|说说|招聘|招新|加入我们)(?:\.html?|/page/\d+|/.*)?$"
+    ),
+)
+
+_FUNCTIONAL_TITLE_PREFIX_RE = re.compile(
+    r"^(?:归档|文章归档|友链|友情链接|留言板|标签|分类|关于|关于我|Archives?|Tags?|Categories|Friends?|Links?|Guestbook|Recruitment)\s*[-–—|·]\s*\S+",
+    re.IGNORECASE,
+)
+
+
+def _detect_stub_or_functional_page(title: str, final_url: str, body: str) -> str:
+    title_str = (title or "").strip()
+    raw_path = re.sub(r"/{2,}", "/", unquote(urlsplit(final_url).path or "/"))
+    final_path = raw_path.rstrip("/").lower() or "/"
+
+    if final_path in ("/404", "/404.html", "/404.htm"):
+        return f"404 页面 ({final_url})"
+    for pat in _FUNCTIONAL_PAGE_PATTERNS:
+        if pat.match(raw_path):
+            return f"非文章功能页路径 ({final_url})"
+
+    if re.match(r"^Redirecting\s+to:\s*", title_str, re.IGNORECASE):
+        return f"重定向占位页 ({title_str!r})"
+    if title_str in {"#", "404", "404 Not Found", "Page Not Found", "Not Found", "页面未找到"} or re.match(
+        r"^404\b.*(?:not\s*found|未找到|不存在)", title_str, re.IGNORECASE
+    ):
+        return f"404/无效占位标题 ({title_str!r})"
+    if _FUNCTIONAL_TITLE_PREFIX_RE.match(title_str):
+        return f"非文章功能页标题 ({title_str!r})"
+
+    title_low = title_str.lower()
+    if title_low in _FUNCTIONAL_PAGE_TITLES:
+        always_functional = {
+            "友链", "友情链接", "归档", "文章归档", "留言板", "标签", "分类",
+            "friends", "friend links", "links", "archive", "archives",
+            "tags", "categories", "guestbook", "recruitment",
+        }
+        if (
+            title_low in always_functional
+            or _FUNCTIONAL_PATH_SEGMENT_RE.search(final_path)
+            or len(body.strip()) < 400
+        ):
+            return f"非文章功能页 ({title_str!r}, {final_url})"
+    return ""
 
 
 class CollectError(RuntimeError):
@@ -243,8 +369,15 @@ def enforce_blog_opt_out(domain: str, reason: str, repo_root: Path = REPO_ROOT) 
                         entry["skip_reason"] = reason
                     updated = True
             if updated:
+                header_lines: list[str] = []
+                for line in raw_text.splitlines():
+                    if line.startswith("#") or not line.strip():
+                        header_lines.append(line)
+                    else:
+                        break
+                header_prefix = ("\n".join(header_lines).rstrip() + "\n\n") if header_lines else ""
                 blogs_yml.write_text(
-                    yaml.safe_dump(data, allow_unicode=True, sort_keys=False, default_flow_style=False, width=120),
+                    header_prefix + dump_yaml_indented(data),
                     encoding="utf-8",
                 )
     return removed_paths
@@ -370,6 +503,9 @@ def collect_one(
 
     # 4. Extract Markdown + metadata
     extracted = extract_article(html_content, final_url, blogs_config=blogs)
+    stub_reason = _detect_stub_or_functional_page(extracted.title, final_url, extracted.markdown_body)
+    if stub_reason:
+        raise CollectError(f"跳过 404/重定向/功能页占位内容：{stub_reason}")
     if len(extracted.markdown_body.strip()) < 40:
         raise CollectError(
             "提取到的正文内容过短（<40 字符），该页面可能是纯前端动态渲染或需要人机验证。"
@@ -425,25 +561,39 @@ def collect_one(
     localized_body = rewrite_markdown_images(extracted.markdown_body, img_result.url_map)
     localized_body = redact_push_protection_secrets(localized_body)
 
+    clean_title = redact_push_protection_secrets(extracted.title)
+    clean_author = redact_push_protection_secrets(author)
+    clean_blog_name = redact_push_protection_secrets(blog_name)
+    clean_tags = [redact_push_protection_secrets(t) for t in merged_tags]
+    clean_summary = redact_push_protection_secrets(extracted.summary)
+
     meta: dict[str, Any] = {
-        "title": extracted.title,
-        "author": author,
-        "blog_name": blog_name,
+        "title": clean_title,
+        "author": clean_author,
+        "blog_name": clean_blog_name,
         "blog_url": extracted.blog_url,
         "source_url": normalize_url(final_url),
         "published_at": published_at or today_str,
         "archived_at": today_str,
         "category": chosen_category,
-        "tags": merged_tags,
-        "summary": extracted.summary,
+        "tags": clean_tags,
+        "summary": clean_summary,
         "license": extracted.license,
         "content_hash": sha256_text(localized_body),
     }
 
     full_body = _build_attribution_header(meta) + localized_body
+    rendered_md = dump_frontmatter(meta, full_body)
+    encoded_len = len(rendered_md.encode("utf-8"))
+    if encoded_len > MAX_INDEX_MD_BYTES:
+        shutil.rmtree(target_dir, ignore_errors=True)
+        raise CollectError(
+            f"生成的 index.md 体积 ({encoded_len:,} bytes) 超过单文件 {MAX_INDEX_MD_BYTES:,} bytes 上限"
+        )
+
     index_path = target_dir / "index.md"
     try:
-        index_path.write_text(dump_frontmatter(meta, full_body), encoding="utf-8")
+        index_path.write_text(rendered_md, encoding="utf-8")
         index_path.read_text(encoding="utf-8")
     except OSError as exc:
         shutil.rmtree(target_dir, ignore_errors=True)
@@ -453,9 +603,9 @@ def collect_one(
         existing_urls[meta["source_url"]] = target_dir
 
     return {
-        "title": extracted.title,
-        "author": author,
-        "blog_name": blog_name,
+        "title": clean_title,
+        "author": clean_author,
+        "blog_name": clean_blog_name,
         "category": chosen_category,
         "source_url": meta["source_url"],
         "index_path": index_path,

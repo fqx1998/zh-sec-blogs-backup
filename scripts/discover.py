@@ -78,21 +78,46 @@ class BlogEvaluation:
 
 
 _EXCLUDED_PATH_PATTERNS = [
-    re.compile(r"^/archives/?$", re.IGNORECASE),
-    re.compile(r"^/archives/page/\d+/?$", re.IGNORECASE),
-    re.compile(r"^/archives/(?:19|20)\d{2}(?:/\d{2})?/?$", re.IGNORECASE),
-    re.compile(r"^/page/\d+/?$", re.IGNORECASE),
-    re.compile(r"^/(?:posts|post|blog)/?$", re.IGNORECASE),
-    re.compile(r"^/(?:posts|post|blog)/page/\d+/?$", re.IGNORECASE),
+    re.compile(r"^/index\.php/?$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/index(?:\.html?)?/?$", re.IGNORECASE),
     re.compile(
-        r"^/(?:tags?|categories|category|collections?|series?|about|friends?|friendlinks?|links?|"
-        r"comments?|guestbook|games?|cinemas?|bangumis?|authors?|search|feed|rss)(?:/.*)?$",
+        r"^(?:.*/)?index\.php/(?:category|categories|tag|tags|author|authors|search|feed|rss|page/\d+)(?:/.*)?$",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^(?:.*/)?index\.php/(?:archive|archives)(?:/(?:page/\d+|(?:19|20)\d{2}(?:/\d{2})?)?)?/?$",
+        re.IGNORECASE,
+    ),
+    re.compile(r"^(?:/index\.php)?/(?:archive|archives)(?:/(?:page/\d+|(?:19|20)\d{2}(?:/\d{2})?)?)?/?$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/page/\d+/?$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/(?:posts|post|blog)/?$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/(?:posts|post|blog)/page/\d+/?$", re.IGNORECASE),
+    re.compile(
+        r"^(?:/index\.php)?/(?:tags?|categories|category|collections?|series?|about|about-me|"
+        r"friends?|friendlinks?|links?|comments?|guestbook|games?|movies?|music|cinemas?|"
+        r"bangumis?|authors?|search|feed|rss|404|recruitment|recruit|careers?|join-?us|hiring|"
+        r"fcircle|moments?|gallery|bb|shuoshuo|randomacg)(?:\.html?|/.*)?$",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^(?:/index\.php)?/life(?:/(?:music|movies|games?|bangumis?|anime|acg|gallery|photos?|bb|shuoshuo)(?:\.html?|/.*)?)?/?$",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^(?:/index\.php)?/social(?:/(?:link|links|friends?|fcircle|moments?)(?:\.html?|/.*)?)?/?$",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^(?:/index\.php)?/box(?:/(?:gallery|music|movies|games?|bangumis?)(?:\.html?|/.*)?)?/?$",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^(?:/index\.php)?/personal(?:/(?:bb|talk|shuoshuo|about|links?)(?:\.html?|/.*)?)?/?$",
         re.IGNORECASE,
     ),
     re.compile(r"^/baidu[-_]verify[-_].*", re.IGNORECASE),
     re.compile(
-        r"^/(?:友链|友情链接|留言板|图片墙|关于|归档|资源库|追番|追剧|游戏库)(?:\.html?|/page/\d+)?/?$",
-        re.IGNORECASE,
+        r"^(?:/index\.php)?/(?:友链|友情链接|留言板|图片墙|关于|关于我|归档|资源库|追番|追剧|游戏库|歌单|影单|碎碎念|说说|招聘|招新|加入我们)(?:\.html?|/page/\d+|/.*)?$"
     ),
     re.compile(r"^/(?:robots\.txt|sitemap[^/]*\.xml)$", re.IGNORECASE),
 ]
@@ -170,6 +195,77 @@ _NON_BLOG_DOMAINS = {
     "pypi.org",
     "docker.com",
     "apache.org",
+    "music.163.com",
+    "163.com",
+    "php.net",
+    "fluid-dev.com",
+    "python.org",
+    "rust-lang.org",
+    "golang.org",
+    "go.dev",
+    "kernel.org",
+    "debian.org",
+    "ubuntu.com",
+    "archlinux.org",
+    "redhat.com",
+    "microsoft.com",
+    "apple.com",
+    "oracle.com",
+    "wikipedia.org",
+    "wikimedia.org",
+    "stackoverflow.com",
+    "stackexchange.com",
+    "reddit.com",
+    "discord.com",
+    "discord.gg",
+    "linkedin.com",
+    "facebook.com",
+    "instagram.com",
+    "douban.com",
+    "xiaohongshu.com",
+    "tiktok.com",
+    "douyin.com",
+    "iqiyi.com",
+    "youku.com",
+    "v2ex.com",
+    "linux.do",
+    "hostloc.com",
+    "nodeseek.com",
+    "vercel.com",
+    "netlify.com",
+    "vuejs.org",
+    "reactjs.org",
+    "react.dev",
+    "vitejs.dev",
+    "vitepress.dev",
+    "getbootstrap.com",
+    "tailwindcss.com",
+    "fontawesome.com",
+    "iconfont.cn",
+    "butterfly.js.org",
+    "theme-next.js.org",
+    "theme-next.iissnan.com",
+    "waline.js.org",
+    "giscus.app",
+    "utteranc.es",
+    "disqus.com",
+    "valine.js.org",
+    "twikoo.js.org",
+    "cve.mitre.org",
+    "nvd.nist.gov",
+    "cvedetails.com",
+    "exploit-db.com",
+    "portswigger.net",
+    "owasp.org",
+    "kali.org",
+    "tenable.com",
+    "rapid7.com",
+    "aliyun.com",
+    "cloud.baidu.com",
+    "cloud.huawei.com",
+    "aws.amazon.com",
+    "spotify.com",
+    "soundcloud.com",
 }
 
 _PORTAL_DOMAINS = {
@@ -182,13 +278,41 @@ _PORTAL_DOMAINS = {
     "gitbook.io",
 }
 
-_SECURITY_KEYWORDS = (
-    "cve", "漏洞", "渗透", "安全", "ctf", "pwn", "reverse", "逆向",
-    "反序列化", "代码审计", "内网", "提权", "免杀", "xss", "sql注入", "sqli",
-    "rce", "ssrf", "bypass", "waf", "红队", "蓝队", "应急响应", "溯源",
-    "二进制", "供应链", "云原生", "docker", "k8s", "kubernetes", "exploit",
-    "payload", "poc", "kerberos", "域渗透", "密码学", "crypto", "misc",
-    "web安全", "网络安全", "信息安全", "木马", "webshell", "shellcode",
+_HIGH_SPEC_CJK_SEC_KEYWORDS = (
+    "漏洞", "渗透", "反序列化", "代码审计", "内网", "提权", "免杀",
+    "sql注入", "内存马", "红队", "蓝队", "应急响应", "溯源", "域渗透",
+    "绕过", "二进制", "缓冲区溢出", "堆溢出", "栈溢出", "加壳", "脱壳",
+    "web安全", "网络安全", "信息安全", "云安全", "容器逃逸", "沙箱逃逸",
+    "权限维持", "横向移动", "信息收集", "漏洞分析", "漏洞复现", "漏洞挖掘",
+    "渗透测试", "安全研究", "安全笔记", "逆向分析", "密码学", "木马",
+)
+
+_HIGH_SPEC_ASCII_SEC_RE = re.compile(
+    r"(?<![a-z0-9])("
+    r"cve(?:-\d{4}-\d+)?|pwn|xss|sqli|rce|ssrf|csrf|xxe|ssti|jndi|"
+    r"waf|ctf|webshell|shellcode|exploit|payload|kerberos|uaf|rop|frida|"
+    r"fuzz|poc|shiro|fastjson|log4j|weblogic|struts|thinkphp|"
+    r"cobalt\s*strike|metasploit|burp\s*suite|reverse\s*engineering|"
+    r"binary\s*exploitation|privilege\s*escalation"
+    r")(?![a-z0-9])",
+    re.IGNORECASE,
+)
+
+_SIMPLIFIED_MARKERS = set(
+    "这为国发说时来对开经与实学业动现体机点种将进问见给过长间话头门关设义认战图变应条从该记"
+    "网络码审绕击载权隐构数据库务统软协议证书钥签调试编译汇运环档笔录专总结术滤验证测阶传"
+    "执写读获节处扫伪恶细节"
+)
+
+_TRADITIONAL_MARKERS = set(
+    "這為國發說時來對開經與實學業動現體機點種將進問見給過長間話頭門關設義認戰圖變應條從該記"
+    "網絡碼審繞擊載權隱構數據庫務統軟協議證書鑰簽調試編譯匯運環檔筆錄專總結術濾驗證測階傳"
+    "執寫讀獲節處掃偽惡細節"
+)
+
+_THEME_OR_DOC_TITLE_RE = re.compile(
+    r"(?:theme\s*doc|使用指南|官方文档|manual|reference\s*manual|网易云音乐|hexo-theme-)",
+    re.IGNORECASE,
 )
 
 
@@ -505,8 +629,13 @@ def _extract_archive_and_pagination_links(
 
 
 def _is_listing_page_html(html_text: str) -> bool:
-    """Return True if HTML is a Hugo/Hexo section or taxonomy listing page rather than a single post."""
+    """Return True if HTML is a Hugo/Hexo section, taxonomy listing, or 404/redirect stub page."""
     soup = BeautifulSoup(html_text, "lxml")
+    title_txt = _clean_text(soup.title.string) if soup.title and soup.title.string else ""
+    if re.match(r"^Redirecting\s+to:\s*", title_txt, re.IGNORECASE):
+        return True
+    if soup.find("meta", attrs={"http-equiv": re.compile(r"^refresh$", re.IGNORECASE)}):
+        return True
     has_strict_single_body = bool(
         soup.select_one(
             "article.post-single, .post-single, .post-content, .post-body, "
@@ -1031,6 +1160,9 @@ def evaluate_blog_candidate(
     if portal:
         return _reject(f"非独立个人博客（多人门户/笔记平台: {portal_rule}）")
 
+    if _is_non_blog_domain(blog_url):
+        return _reject(f"非独立个人博客域名/平台或官方文档 ({domain})")
+
     profile = find_blog_profile(blog_url, loaded_blogs)
     if profile and profile.get("allow_archive") is False:
         return _reject(str(profile.get("skip_reason") or "config/blogs.yml 标记为 allow_archive: false"))
@@ -1055,6 +1187,9 @@ def evaluate_blog_candidate(
         portal_final, p_rule_final = _is_portal_domain(final_url)
         if portal_final:
             return _reject(f"重定向后命中门户平台 ({p_rule_final})")
+
+        if _is_non_blog_domain(final_url):
+            return _reject(f"重定向后命中非独立博客平台/官方文档 ({final_domain})")
 
         profile_final = find_blog_profile(final_url, loaded_blogs)
         if profile_final and profile_final.get("allow_archive") is False:
@@ -1132,6 +1267,11 @@ def evaluate_blog_candidate(
             except Exception:
                 pass
 
+        html_tag = home_soup.find("html")
+        html_lang = str(html_tag.get("lang") or "").strip().lower() if html_tag else ""
+        for noise in home_soup.select("script, style, noscript, svg"):
+            noise.decompose()
+
         combined_texts = [home_soup.get_text(" ", strip=True)]
         for post_url in sample_links[:3]:
             try:
@@ -1141,15 +1281,51 @@ def evaluate_blog_candidate(
                     if p_prohibited:
                         return _reject(f"文章页 ({post_url}) 包含禁止转载声明: {p_reason}")
                 p_soup = BeautifulSoup(p_resp.text, "lxml")
+                for noise in p_soup.select("script, style, noscript, svg"):
+                    noise.decompose()
                 combined_texts.append(p_soup.get_text(" ", strip=True))
             except Exception:
                 continue
 
         corpus = " ".join(combined_texts)
         cjk_count = len(re.findall(r"[\u4e00-\u9fff]", corpus))
+        non_ws_len = len(re.sub(r"\s+", "", corpus))
+        ascii_word_count = len(re.findall(r"[A-Za-z]{2,}", corpus))
+        simp_count = sum(1 for ch in corpus if ch in _SIMPLIFIED_MARKERS)
+        trad_count = sum(1 for ch in corpus if ch in _TRADITIONAL_MARKERS)
+
+        is_trad_lang = html_lang.startswith(("zh-tw", "zh-hk", "zh-hant"))
+        has_simplified_chinese = (
+            cjk_count >= 45
+            and (non_ws_len > 0 and (cjk_count / non_ws_len) >= 0.05)
+            and cjk_count >= ascii_word_count * 0.20
+            and simp_count >= 2
+            and simp_count > trad_count
+            and not (is_trad_lang and simp_count <= trad_count * 2)
+        )
+
         corpus_low = corpus.lower()
-        sec_hits = sum(1 for kw in _SECURITY_KEYWORDS if kw in corpus_low)
-        is_chinese_sec = cjk_count >= 30 and sec_hits >= 2
+        distinct_sec_hits = 0
+        total_sec_hits = 0
+        for kw in _HIGH_SPEC_CJK_SEC_KEYWORDS:
+            cnt = corpus_low.count(kw)
+            if cnt > 0:
+                distinct_sec_hits += 1
+                total_sec_hits += min(cnt, 5)
+
+        ascii_sec_matches = [m.group(1).lower() for m in _HIGH_SPEC_ASCII_SEC_RE.finditer(corpus)]
+        if ascii_sec_matches:
+            distinct_ascii = set(ascii_sec_matches)
+            distinct_sec_hits += len(distinct_ascii)
+            for term in distinct_ascii:
+                total_sec_hits += min(ascii_sec_matches.count(term), 5)
+
+        min_distinct = 5 if _THEME_OR_DOC_TITLE_RE.search(blog_name) else 3
+        is_chinese_sec = (
+            has_simplified_chinese
+            and distinct_sec_hits >= min_distinct
+            and total_sec_hits >= 4
+        )
 
         return BlogEvaluation(
             blog_url=final_url,

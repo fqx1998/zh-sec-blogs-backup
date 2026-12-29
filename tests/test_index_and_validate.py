@@ -10,13 +10,17 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import yaml
+
 from scripts import validate as validate_mod
 from scripts.build_index import build_all_indexes
+from scripts.collect import enforce_blog_opt_out
 from scripts.common import (
     REPO_ROOT,
     ArticleRecord,
     check_credential_hygiene,
     dump_frontmatter,
+    dump_yaml_indented,
     get_repo_size_bytes,
     iter_articles,
 )
@@ -450,6 +454,149 @@ _No response_
         self.assertEqual(int(m_readme.group(1)), 2)
         self.assertEqual(int(m_by_tag.group(1)), 2)
         self.assertEqual(m_readme.group(1), m_by_tag.group(1))
+
+    def test_validate_catches_oversized_file_50mb_limit(self) -> None:
+        self.assertEqual(validate_mod.FILE_ERROR_BYTES, 50_000_000)
+        idx_path = self._create_article(
+            "01-web-security",
+            "2026-07-01_Alice_large-img",
+            {
+                "title": "大文件体积拦截测试",
+                "author": "Alice",
+                "source_url": "https://alice.example.top/large-img",
+                "published_at": "2026-07-01",
+                "archived_at": "2026-12-28",
+                "category": "01-web-security",
+                "tags": [],
+            },
+            "正文\n\n![big](./images/01.webp)\n",
+        )
+        big_img = idx_path.parent / "images" / "01.webp"
+        big_img.write_bytes(b"RIFF" + (b"\x00" * 2048))
+
+        with mock.patch.object(validate_mod, "FILE_ERROR_BYTES", 1024):
+            errors, _ = validate_repo(self.tmp_dir)
+        self.assertTrue(any("50 MB" in e or "单文件体积" in e for e in errors), errors)
+
+    def test_validate_blogs_yml_indentation_and_dump_yaml_indented_roundtrip(self) -> None:
+        blogs_yml = self.tmp_dir / "config" / "blogs.yml"
+        # 1. Valid 2-space blogs: + 6-space nested focus: + # comments passes
+        blogs_yml.write_text(
+            "# 注释行\n"
+            "# 第二行注释\n\n"
+            "blogs:\n"
+            "  - domain: valid.example.top\n"
+            "    author: ValidAuthor\n"
+            "    blog_name: Valid Blog\n"
+            "    blog_url: https://valid.example.top/\n"
+            "    focus:\n"
+            "      - Web安全\n"
+            "      - 代码审计\n"
+            "    allow_archive: true\n",
+            encoding="utf-8",
+        )
+        errors_ok, _ = validate_repo(self.tmp_dir)
+        self.assertEqual(errors_ok, [])
+
+        # 2. Malformed 0-space sequence indentation fails
+        blogs_yml.write_text(
+            "blogs:\n"
+            "- domain: bad-indent.example.top\n"
+            "  author: BadAuthor\n"
+            "  allow_archive: true\n",
+            encoding="utf-8",
+        )
+        errors_bad, _ = validate_repo(self.tmp_dir)
+        self.assertTrue(any("blogs.yml" in e and "缩进" in e for e in errors_bad), errors_bad)
+
+        # 3. Append entry via dump_yaml_indented() + update via enforce_blog_opt_out() passes
+        blogs_yml.write_text(
+            "# 顶部说明\n\n"
+            "blogs:\n"
+            "  - domain: existing.example.top\n"
+            "    author: Existing\n"
+            "    blog_name: Existing Blog\n"
+            "    blog_url: https://existing.example.top/\n"
+            "    focus:\n"
+            "      - 渗透测试\n"
+            "    allow_archive: true\n",
+            encoding="utf-8",
+        )
+        loaded = yaml.safe_load(blogs_yml.read_text(encoding="utf-8"))
+        loaded["blogs"].append(
+            {
+                "domain": "new-appended.example.top",
+                "author": "NewAuthor",
+                "blog_name": "New Blog",
+                "blog_url": "https://new-appended.example.top/",
+                "focus": ["漏洞分析", "逆向工程"],
+                "allow_archive": True,
+            }
+        )
+        blogs_yml.write_text("# 顶部说明\n\n" + dump_yaml_indented(loaded), encoding="utf-8")
+        errors_append, _ = validate_repo(self.tmp_dir)
+        self.assertEqual(errors_append, [])
+
+        enforce_blog_opt_out("new-appended.example.top", "博主请求不收录", repo_root=self.tmp_dir)
+        errors_optout, _ = validate_repo(self.tmp_dir)
+        self.assertEqual(errors_optout, [])
+        reloaded_text = blogs_yml.read_text(encoding="utf-8")
+        self.assertIn("  - domain: new-appended.example.top", reloaded_text)
+        self.assertIn("      - 漏洞分析", reloaded_text)
+
+    def test_validate_scoped_secret_scan_detects_articles_and_config_ignores_scripts_and_tests(self) -> None:
+        fake_ghp = "ghp_" + "Z9y8X7w6V5u4T3s2R1q0P9o8N7m6L5k4J3i2"
+        fake_aws = "AKIA" + "IOSFODNN7TEST123"
+
+        # 1. Clean article with [REDACTED_*] placeholder + scripts/ and tests/ containing tokens -> NO errors
+        self._create_article(
+            "01-web-security",
+            "2026-07-02_Alice_redacted-ok",
+            {
+                "title": "已脱敏文章",
+                "author": "Alice",
+                "source_url": "https://alice.example.top/redacted-ok",
+                "published_at": "2026-07-02",
+                "archived_at": "2026-12-28",
+                "category": "01-web-security",
+                "tags": [],
+            },
+            "示例占位符：[REDACTED_GITHUB_TOKEN]\n",
+            create_img=False,
+        )
+        (self.tmp_dir / "scripts").mkdir(exist_ok=True)
+        (self.tmp_dir / "scripts" / "rules.py").write_text(f'SAMPLE = "{fake_ghp}"\n', encoding="utf-8")
+        (self.tmp_dir / "tests").mkdir(exist_ok=True)
+        (self.tmp_dir / "tests" / "test_fixture.py").write_text(f'FIXTURE = "{fake_aws}"\n', encoding="utf-8")
+
+        errors_clean, _ = validate_repo(self.tmp_dir)
+        self.assertEqual(errors_clean, [])
+
+        # 2. Plaintext secret in articles/*.md -> MUST fail
+        leaked_md = self._create_article(
+            "01-web-security",
+            "2026-07-03_Alice_leaked-md",
+            {
+                "title": "未脱敏文章",
+                "author": "Alice",
+                "source_url": "https://alice.example.top/leaked-md",
+                "published_at": "2026-07-03",
+                "archived_at": "2026-12-28",
+                "category": "01-web-security",
+                "tags": [],
+            },
+            f"泄露 token: {fake_ghp}\n",
+            create_img=False,
+        )
+        errors_md, _ = validate_repo(self.tmp_dir)
+        self.assertTrue(any("leaked-md" in e and ("密钥" in e or "凭据" in e) for e in errors_md), errors_md)
+
+        # Remove leaked_md and check config/*.yml
+        shutil.rmtree(leaked_md.parent)
+        extra_cfg = self.tmp_dir / "config" / "extra.yml"
+        extra_cfg.write_text(f"api_key: {fake_aws}\n", encoding="utf-8")
+        errors_cfg, _ = validate_repo(self.tmp_dir)
+        self.assertTrue(any("config/extra.yml" in e and ("密钥" in e or "凭据" in e) for e in errors_cfg), errors_cfg)
 
 
 if __name__ == "__main__":

@@ -259,6 +259,84 @@ class TestExtractor(unittest.TestCase):
         res_pt = extract_article(html_post_time, "https://example.top/posts/post-time-demo/")
         self.assertEqual(res_pt.published_at, "2025-11-09")
 
+    def test_su18_and_kingkk_preserve_body_h1_headings(self) -> None:
+        su18_html = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>[旧文归档] FRP 内网穿透 | 素十八</title>
+  <meta name="author" content="su18">
+</head>
+<body>
+  <header><h1 class="site-title">素十八</h1></header>
+  <main>
+    <article class="post">
+      <h2 class="post-title">[旧文归档] FRP 内网穿透</h2>
+      <div class="post-info"><span>2019-08-14</span></div>
+      <div class="post-content">
+        <h1 id="一-前言">一、前言</h1>
+        <p>本文介绍 FRP 内网穿透的常见配置方式与渗透测试场景下的代理转发实战。</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
+"""
+        su18_blogs = [{"domain": "su18.org", "author": "su18", "blog_name": "素十八"}]
+        res_su18 = extract_article(su18_html, "https://su18.org/post/frp/", su18_blogs)
+        self.assertEqual(res_su18.title, "[旧文归档] FRP 内网穿透")
+        self.assertEqual(res_su18.published_at, "2019-08-14")
+        self.assertIn("# 一、前言", res_su18.markdown_body)
+
+        kingkk_html = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>Java 代码审计入门技巧 | Kingkk&#39;s Blog</title>
+</head>
+<body>
+  <article class="post-content">
+    <h1>前言</h1>
+    <p>记录常见 Java Web 应用代码审计入口定位与危险函数排查思路。</p>
+  </article>
+</body>
+</html>
+"""
+        res_kk = extract_article(kingkk_html, "https://kingkk.com/2020/03/java-audit/")
+        self.assertEqual(res_kk.title, "Java 代码审计入门技巧")
+        self.assertIn("# 前言", res_kk.markdown_body)
+
+    def test_title_right_suffix_stripping_and_fup1p1_spaceless_og_title(self) -> None:
+        html_hyphen = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>A - B - SecNotes Blog</title>
+</head>
+<body>
+  <div class="post-content">
+    <p>测试标题内部包含连字符时右侧站点名剥离不会误切正文标题中的连字符部分。</p>
+  </div>
+</body>
+</html>
+"""
+        res_hyphen = extract_article(html_hyphen, "https://secnotes.example.top/posts/1/")
+        self.assertEqual(res_hyphen.title, "A - B")
+
+        fup_html = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>某框架反序列化漏洞分析 - Fup1p1 &#39;s Blog</title>
+  <meta property="og:title" content="某框架反序列化漏洞分析-Fup1p1 &#39;s Blog">
+</head>
+<body>
+  <div class="post-content">
+    <p>验证 Halo 主题 og:title 无空格连字符站点名后缀在提供 profile 时能被正确剥离。</p>
+  </div>
+</body>
+</html>
+"""
+        fup_blogs = [{"domain": "fup1p1.cn", "author": "Fup1p1", "blog_name": "Fup1p1 's Blog-null"}]
+        res_fup = extract_article(fup_html, "https://www.fup1p1.cn/archives/vuln-1", fup_blogs)
+        self.assertEqual(res_fup.title, "某框架反序列化漏洞分析")
+
 
 if __name__ == "__main__":
     unittest.main()

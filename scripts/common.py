@@ -169,6 +169,25 @@ def parse_frontmatter(markdown_text: str) -> tuple[dict[str, Any], str]:
     return meta, body
 
 
+class _IndentDumper(yaml.SafeDumper):
+    """YAML dumper that indents sequence items under mappings by 2 spaces."""
+
+    def increase_indent(self, flow: bool = False, indentless: bool = False) -> Any:
+        return super().increase_indent(flow, False)
+
+
+def dump_yaml_indented(data: Any) -> str:
+    """Serialize data to YAML with 2-space sequence indentation under mappings."""
+    return yaml.dump(
+        data,
+        Dumper=_IndentDumper,
+        allow_unicode=True,
+        sort_keys=False,
+        default_flow_style=False,
+        width=120,
+    )
+
+
 def dump_frontmatter(meta: dict[str, Any], body: str) -> str:
     """Serialize frontmatter dict and Markdown body into canonical UTF-8 text."""
     fm = yaml.safe_dump(
@@ -421,6 +440,47 @@ def redact_push_protection_secrets(text: str) -> str:
 
 _CREDENTIAL_URL_RE = re.compile(r"https?://[^/\s:@]+:[^/\s@]+@|https?://[^/\s@]*(?:token|auth|pat)[^/\s@]*@", re.IGNORECASE)
 _TOKEN_SECRET_RE = re.compile(r"(?:ghp_[A-Za-z0-9_]{10,}|github_pat_[A-Za-z0-9_]{10,}|gho_[A-Za-z0-9_]{10,}|ghu_[A-Za-z0-9_]{10,}|ghs_[A-Za-z0-9_]{10,})")
+
+
+def _rule_name_from_replacement(replacement: str) -> str:
+    m = re.search(r"\[REDACTED_([A-Z0-9_]+)\]", replacement)
+    return m.group(1) if m else "PUSH_PROTECTION_SECRET"
+
+
+def _mask_secret_snippet(secret: str) -> str:
+    if len(secret) > 16:
+        return f"{secret[:8]}...{secret[-4:]}"
+    if len(secret) > 8:
+        return f"{secret[:6]}..."
+    return "***"
+
+
+def scan_push_protection_secrets(text: str) -> list[str]:
+    """Scan text for Push Protection secrets and GitHub tokens, ignoring [REDACTED_*] placeholders."""
+    if not text:
+        return []
+    findings: list[str] = []
+    matched_spans: list[tuple[int, int]] = []
+
+    for pattern, replacement in _PUSH_PROTECTION_REDACTION_RULES:
+        rule_name = _rule_name_from_replacement(replacement)
+        for match in pattern.finditer(text):
+            val = match.group(0)
+            if "[REDACTED_" in val:
+                continue
+            matched_spans.append((match.start(), match.end()))
+            findings.append(f"{rule_name}: {_mask_secret_snippet(val)}")
+
+    for match in _TOKEN_SECRET_RE.finditer(text):
+        val = match.group(0)
+        if "[REDACTED_" in val:
+            continue
+        start, end = match.start(), match.end()
+        if any(s <= start and end <= e for s, e in matched_spans):
+            continue
+        findings.append(f"GITHUB_TOKEN: {_mask_secret_snippet(val)}")
+
+    return findings
 
 
 def check_credential_hygiene(repo_root: Path = REPO_ROOT) -> list[str]:
