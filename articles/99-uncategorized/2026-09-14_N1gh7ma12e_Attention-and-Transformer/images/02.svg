@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+  <title id="title">Seq2Seq 与 Attention 信息流</title>
+  <desc id="desc">编码器把源词转换为隐藏状态，解码器当前状态对隐藏状态计算注意力权重并得到上下文向量。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#4b5563"/>
+    </marker>
+    <style>
+      text{font-family:PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;fill:#334155}
+      .box{fill:#fff;stroke:#64748b;stroke-width:2;rx:10}
+      .blue{fill:#eff6ff;stroke:#2563eb}
+      .green{fill:#ecfdf5;stroke:#059669}
+      .purple{fill:#f5f3ff;stroke:#7c3aed}
+      .title{font-size:20px;font-weight:700}
+      .label{font-size:16px}
+      .small{font-size:13px;fill:#64748b}
+    </style>
+  </defs>
+  <rect width="960" height="460" fill="#fff"/>
+  <text x="40" y="45" class="title">编码器隐藏状态不再被压缩成一个固定向量</text>
+
+  <rect x="60" y="90" width="190" height="44" class="box blue"/>
+  <text x="155" y="118" text-anchor="middle" class="label">源词：我</text>
+  <rect x="60" y="165" width="190" height="44" class="box blue"/>
+  <text x="155" y="193" text-anchor="middle" class="label">源词：爱</text>
+  <rect x="60" y="240" width="190" height="44" class="box blue"/>
+  <text x="155" y="268" text-anchor="middle" class="label">源词：猫</text>
+
+  <rect x="320" y="90" width="170" height="44" class="box"/>
+  <text x="405" y="118" text-anchor="middle" class="label">h₁</text>
+  <rect x="320" y="165" width="170" height="44" class="box"/>
+  <text x="405" y="193" text-anchor="middle" class="label">h₂</text>
+  <rect x="320" y="240" width="170" height="44" class="box"/>
+  <text x="405" y="268" text-anchor="middle" class="label">h₃</text>
+
+  <rect x="620" y="165" width="230" height="54" class="box purple"/>
+  <text x="735" y="188" text-anchor="middle" class="label">解码器状态 s</text>
+  <text x="735" y="209" text-anchor="middle" class="small">正在生成目标词</text>
+
+  <path d="M250 112 C305 112,295 112,318 112" stroke="#4b5563" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M250 187 C305 187,295 187,318 187" stroke="#4b5563" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M250 262 C305 262,295 262,318 262" stroke="#4b5563" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <path d="M490 112 C575 112,620 178,618 188" stroke="#2563eb" stroke-width="6" opacity=".20" fill="none"/>
+  <path d="M490 187 C555 187,575 184,618 186" stroke="#2563eb" stroke-width="3" opacity=".45" fill="none"/>
+  <path d="M490 262 C575 262,620 202,618 194" stroke="#2563eb" stroke-width="8" opacity=".20" fill="none"/>
+
+  <text x="527" y="91" class="small">α₁ 小</text>
+  <text x="527" y="172" class="small">α₂ 中</text>
+  <text x="527" y="285" class="small">α₃ 大</text>
+
+  <path d="M735 219 L735 285" stroke="#4b5563" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <rect x="620" y="290" width="230" height="54" class="box green"/>
+  <text x="735" y="313" text-anchor="middle" class="label">上下文向量 c</text>
+  <text x="735" y="334" text-anchor="middle" class="small">c = α₁h₁ + α₂h₂ + α₃h₃</text>
+
+  <rect x="60" y="385" width="840" height="46" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="480" y="414" text-anchor="middle" class="label">Attention 让每个生成步按需选择源句信息：权重越大，对应隐藏状态的贡献越大。</text>
+</svg>

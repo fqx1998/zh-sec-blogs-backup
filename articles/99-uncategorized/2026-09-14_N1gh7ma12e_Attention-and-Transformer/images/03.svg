@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">缩放点积注意力与多头注意力</title>
+  <desc id="desc">Q 与 K 计算相似度，经过缩放和 softmax 得到权重，再对 V 加权求和；多头注意力并行重复该过程。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#475569"/>
+    </marker>
+    <style>
+      text{font-family:PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;fill:#334155}
+      .box{fill:#fff;stroke:#64748b;stroke-width:2}
+      .blue{fill:#eff6ff;stroke:#2563eb}
+      .green{fill:#ecfdf5;stroke:#059669}
+      .orange{fill:#fff7ed;stroke:#ea580c}
+      .purple{fill:#f5f3ff;stroke:#7c3aed}
+      .title{font-size:21px;font-weight:700}
+      .label{font-size:16px}
+      .small{font-size:13px;fill:#64748b}
+    </style>
+  </defs>
+  <rect width="980" height="560" fill="#fff"/>
+  <text x="42" y="44" class="title">Attention：一次可微分的“查资料”</text>
+
+  <rect x="55" y="100" width="125" height="46" rx="10" class="box blue"/>
+  <text x="117" y="130" text-anchor="middle" class="label">Q 查询</text>
+  <rect x="55" y="215" width="125" height="46" rx="10" class="box green"/>
+  <text x="117" y="245" text-anchor="middle" class="label">K 键</text>
+  <rect x="55" y="330" width="125" height="46" rx="10" class="box orange"/>
+  <text x="117" y="360" text-anchor="middle" class="label">V 值</text>
+
+  <rect x="245" y="90" width="155" height="52" rx="10" class="box"/>
+  <text x="322" y="112" text-anchor="middle" class="label">QKᵀ</text>
+  <text x="322" y="132" text-anchor="middle" class="small">相似度分数</text>
+  <rect x="445" y="90" width="150" height="52" rx="10" class="box"/>
+  <text x="520" y="112" text-anchor="middle" class="label">÷ √dₖ</text>
+  <text x="520" y="132" text-anchor="middle" class="small">缩放分数</text>
+  <rect x="640" y="90" width="155" height="52" rx="10" class="box"/>
+  <text x="717" y="112" text-anchor="middle" class="label">softmax</text>
+  <text x="717" y="132" text-anchor="middle" class="small">权重 α</text>
+  <rect x="850" y="90" width="100" height="52" rx="10" class="box purple"/>
+  <text x="900" y="122" text-anchor="middle" class="label">αV</text>
+
+  <path d="M180 123 C215 123,225 116,242 116" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M180 238 C225 238,205 145,242 130" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M400 116 L442 116" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M595 116 L637 116" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M795 116 L847 116" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M180 353 C410 350,740 330,900 142" stroke="#ea580c" stroke-width="2" opacity=".75" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="55" y="440" width="435" height="72" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="272" y="468" text-anchor="middle" class="label">Attention(Q,K,V)=softmax(QKᵀ/√dₖ)V</text>
+  <text x="272" y="493" text-anchor="middle" class="small">每个查询得到一行权重；同一行权重相加为 1。</text>
+
+  <rect x="535" y="425" width="415" height="103" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="742" y="452" text-anchor="middle" class="label">多头注意力</text>
+  <text x="742" y="478" text-anchor="middle" class="small">headᵢ = Attention(QWᵢQ, KWᵢK, VWᵢV)</text>
+  <text x="742" y="502" text-anchor="middle" class="small">不同头可以关注不同位置、语法或语义关系</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-labelledby="title desc">
+  <title id="title">Transformer 编码器与解码器结构</title>
+  <desc id="desc">输入经过词嵌入和位置编码进入编码器；目标序列经过同样处理后进入解码器，解码器包含掩码自注意力、交叉注意力和前馈网络。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#475569"/>
+    </marker>
+    <style>
+      text{font-family:PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;fill:#334155}
+      .box{fill:#fff;stroke:#64748b;stroke-width:2}
+      .enc{fill:#eff6ff;stroke:#2563eb}
+      .dec{fill:#fff7ed;stroke:#ea580c}
+      .io{fill:#f8fafc;stroke:#94a3b8}
+      .title{font-size:21px;font-weight:700}
+      .h2{font-size:18px;font-weight:700}
+      .label{font-size:15px}
+      .small{font-size:12px;fill:#64748b}
+      .stack{fill:#f8fafc;stroke:#cbd5e1;stroke-dasharray:7 6}
+    </style>
+  </defs>
+  <rect width="1000" height="700" fill="#fff"/>
+  <text x="43" y="45" class="title">Transformer：注意力叠成深层网络</text>
+
+  <rect x="80" y="95" width="340" height="465" rx="18" class="stack"/>
+  <text x="250" y="126" text-anchor="middle" class="h2">编码器 × N</text>
+  <rect x="115" y="155" width="270" height="56" rx="10" class="io"/>
+  <text x="250" y="179" text-anchor="middle" class="label">输入词嵌入 + 位置编码</text>
+  <text x="250" y="200" text-anchor="middle" class="small">让每个词同时携带词义和位置信息</text>
+  <rect x="115" y="235" width="270" height="58" rx="10" class="box enc"/>
+  <text x="250" y="260" text-anchor="middle" class="label">多头自注意力</text>
+  <text x="250" y="281" text-anchor="middle" class="small">Q、K、V 都来自源序列</text>
+  <rect x="115" y="318" width="270" height="50" rx="10" class="box"/>
+  <text x="250" y="341" text-anchor="middle" class="label">Add &amp; Norm</text>
+  <text x="250" y="360" text-anchor="middle" class="small">残差连接 + LayerNorm</text>
+  <rect x="115" y="391" width="270" height="58" rx="10" class="box enc"/>
+  <text x="250" y="416" text-anchor="middle" class="label">逐位置前馈网络</text>
+  <text x="250" y="437" text-anchor="middle" class="small">先升维、ReLU、再降维</text>
+  <rect x="115" y="474" width="270" height="50" rx="10" class="box"/>
+  <text x="250" y="497" text-anchor="middle" class="label">Add &amp; Norm</text>
+
+  <path d="M250 211 L250 232" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M250 293 L250 317" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M250 368 L250 390" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M250 449 L250 473" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="580" y="95" width="345" height="465" rx="18" class="stack"/>
+  <text x="752" y="126" text-anchor="middle" class="h2">解码器 × N</text>
+  <rect x="615" y="155" width="275" height="56" rx="10" class="io"/>
+  <text x="752" y="179" text-anchor="middle" class="label">目标词嵌入 + 位置编码</text>
+  <text x="752" y="200" text-anchor="middle" class="small">训练时输入右移后的已知前缀</text>
+  <rect x="615" y="235" width="275" height="58" rx="10" class="box dec"/>
+  <text x="752" y="260" text-anchor="middle" class="label">掩码多头自注意力</text>
+  <text x="752" y="281" text-anchor="middle" class="small">每个位置只能看左侧已生成内容</text>
+  <rect x="615" y="318" width="275" height="50" rx="10" class="box"/>
+  <text x="752" y="341" text-anchor="middle" class="label">Add &amp; Norm</text>
+  <rect x="615" y="391" width="275" height="58" rx="10" class="box dec"/>
+  <text x="752" y="416" text-anchor="middle" class="label">编码器-解码器注意力</text>
+  <text x="752" y="437" text-anchor="middle" class="small">Q 来自解码器，K/V 来自编码器</text>
+  <rect x="615" y="474" width="275" height="50" rx="10" class="box"/>
+  <text x="752" y="497" text-anchor="middle" class="label">Add &amp; Norm + FFN</text>
+
+  <path d="M752 211 L752 232" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M752 293 L752 317" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M752 368 L752 390" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M752 449 L752 473" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M385 425 C490 425,495 420,612 420" stroke="#2563eb" stroke-width="3" opacity=".7" fill="none" marker-end="url(#arrow)"/>
+  <text x="498" y="404" text-anchor="middle" class="small">编码器输出作为 K、V</text>
+
+  <rect x="615" y="590" width="275" height="58" rx="10" class="box"/>
+  <text x="752" y="614" text-anchor="middle" class="label">Linear + softmax</text>
+  <text x="752" y="636" text-anchor="middle" class="small">输出下一个词的概率分布</text>
+  <path d="M752 560 L752 587" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="80" y="590" width="340" height="58" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="250" y="614" text-anchor="middle" class="label">残差：F(x)+x</text>
+  <text x="250" y="636" text-anchor="middle" class="small">保留原信息，让深层网络更容易训练</text>
+</svg>
