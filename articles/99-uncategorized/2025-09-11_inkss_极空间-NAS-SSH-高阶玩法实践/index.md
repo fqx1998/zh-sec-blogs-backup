@@ -1,7 +1,7 @@
 ---
 title: 极空间 NAS：SSH 高阶玩法实践
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/3af25609
 published_at: '2025-09-11'
@@ -22,7 +22,7 @@ content_hash: sha256:d330a75ea71172b8f565990efa80c485e1e15b86a83ed93f314380777b6
 ---
 
 > **原文标题**：极空间 NAS：SSH 高阶玩法实践
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/3af25609>
 > **发布日期**：2025-09-11 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

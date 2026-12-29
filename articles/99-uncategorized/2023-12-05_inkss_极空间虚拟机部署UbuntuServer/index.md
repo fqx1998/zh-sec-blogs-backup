@@ -1,7 +1,7 @@
 ---
 title: 极空间虚拟机部署UbuntuServer
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/4e35fed5
 published_at: '2023-12-05'
@@ -23,7 +23,7 @@ content_hash: sha256:68b1d5b5d194ee76637762f8c70ef24b93d1f41c4b35ef60dee8452d65f
 ---
 
 > **原文标题**：极空间虚拟机部署UbuntuServer
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/4e35fed5>
 > **发布日期**：2023-12-05 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

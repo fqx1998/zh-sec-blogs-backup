@@ -2,7 +2,7 @@
 title: 浅记
 author: s1mh0
 blog_name: S1mh0's Blog
-blog_url: https://www.s1mh0.cn/
+blog_url: https://www.s1mh0.cn/blog/
 source_url: https://www.s1mh0.cn/blog/index.php/2023/10/01/note
 published_at: '2023-10-01'
 archived_at: '2026-12-29'
@@ -14,7 +14,7 @@ content_hash: sha256:36a6db171317037a280d859a44d96a596778609179ba9d8dedbd16c95cc
 ---
 
 > **原文标题**：浅记
-> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/)）
+> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/blog/)）
 > **原文链接**：<https://www.s1mh0.cn/blog/index.php/2023/10/01/note>
 > **发布日期**：2023-10-01 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

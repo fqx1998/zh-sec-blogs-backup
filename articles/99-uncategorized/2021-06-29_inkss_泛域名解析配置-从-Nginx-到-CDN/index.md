@@ -1,7 +1,7 @@
 ---
 title: 泛域名解析配置：从 Nginx 到 CDN
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/e7617c8b
 published_at: '2021-06-29'
@@ -22,7 +22,7 @@ content_hash: sha256:598fe0b1ec2b55ef3e76045f9ae11a89d46185223baffb452fe732b4f10
 ---
 
 > **原文标题**：泛域名解析配置：从 Nginx 到 CDN
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/e7617c8b>
 > **发布日期**：2021-06-29 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

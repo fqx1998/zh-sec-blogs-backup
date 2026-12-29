@@ -1,7 +1,7 @@
 ---
 title: 微信小程序之分页模型
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/24abf2bd
 published_at: '2020-04-01'
@@ -20,7 +20,7 @@ content_hash: sha256:b4a2fdcb8f21e40d0d80788743ecbbfb507ee8f2837a8bd45ea241aa422
 ---
 
 > **原文标题**：微信小程序之分页模型
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/24abf2bd>
 > **发布日期**：2020-04-01 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

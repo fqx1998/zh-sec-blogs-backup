@@ -1,7 +1,7 @@
 ---
 title: 极空间防火墙配置避坑：IPv6 地址丢失（DHCPv6）教程
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/f2d9f349
 published_at: '2025-09-05'
@@ -22,7 +22,7 @@ content_hash: sha256:2a65e04ef4ef550f8f19759b397f5c23d97c1b3cd7282f642730b335ba3
 ---
 
 > **原文标题**：极空间防火墙配置避坑：IPv6 地址丢失（DHCPv6）教程
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/f2d9f349>
 > **发布日期**：2025-09-05 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

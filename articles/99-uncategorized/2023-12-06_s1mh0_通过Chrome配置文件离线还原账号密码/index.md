@@ -2,7 +2,7 @@
 title: 通过Chrome配置文件离线还原账号密码
 author: s1mh0
 blog_name: S1mh0's Blog
-blog_url: https://www.s1mh0.cn/
+blog_url: https://www.s1mh0.cn/blog/
 source_url: https://www.s1mh0.cn/blog/index.php/2023/12/06/chromepass_restored
 published_at: '2023-12-06'
 archived_at: '2026-12-29'
@@ -15,7 +15,7 @@ content_hash: sha256:39be5b5a46f348c373ffcad5fa13244dd026c4d34633037e308b0ba31b8
 ---
 
 > **原文标题**：通过Chrome配置文件离线还原账号密码
-> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/)）
+> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/blog/)）
 > **原文链接**：<https://www.s1mh0.cn/blog/index.php/2023/12/06/chromepass_restored>
 > **发布日期**：2023-12-06 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

@@ -1,7 +1,7 @@
 ---
 title: 建站史
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/page/timeline
 published_at: '2026-12-29'
@@ -19,7 +19,7 @@ content_hash: sha256:fa8dafa9330ace6ef5e27421d373e9eb96df7a2809b9a710c7c28363fc5
 ---
 
 > **原文标题**：建站史
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/page/timeline>
 > **发布日期**：2026-12-29 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

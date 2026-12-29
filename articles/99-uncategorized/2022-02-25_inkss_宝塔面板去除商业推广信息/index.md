@@ -1,7 +1,7 @@
 ---
 title: 宝塔面板去除商业推广信息
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/79c5da70
 published_at: '2022-02-25'
@@ -20,7 +20,7 @@ content_hash: sha256:5173d42a4313c1d4bc9b7c47c282f5130ab688931afd727be423749f9bd
 ---
 
 > **原文标题**：宝塔面板去除商业推广信息
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/79c5da70>
 > **发布日期**：2022-02-25 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

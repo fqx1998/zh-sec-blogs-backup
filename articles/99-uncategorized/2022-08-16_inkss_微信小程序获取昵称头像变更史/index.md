@@ -1,7 +1,7 @@
 ---
 title: 微信小程序获取昵称头像变更史
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/e0d394da
 published_at: '2022-08-16'
@@ -20,7 +20,7 @@ content_hash: sha256:22131c9a92b8daa05e0a650170bb891db135011ed59dde607ca04954fc6
 ---
 
 > **原文标题**：微信小程序获取昵称头像变更史
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/e0d394da>
 > **发布日期**：2022-08-16 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

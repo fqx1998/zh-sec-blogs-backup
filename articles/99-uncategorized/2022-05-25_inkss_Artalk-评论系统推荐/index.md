@@ -1,7 +1,7 @@
 ---
 title: Artalk 评论系统推荐
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/8f37d8c3
 published_at: '2022-05-25'
@@ -22,7 +22,7 @@ content_hash: sha256:6579fa261803c01403341691e297f59e2d96cc3a8436714fc4f3612f4ac
 ---
 
 > **原文标题**：Artalk 评论系统推荐
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/8f37d8c3>
 > **发布日期**：2022-05-25 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

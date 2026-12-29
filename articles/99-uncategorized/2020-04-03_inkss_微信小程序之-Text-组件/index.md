@@ -1,7 +1,7 @@
 ---
 title: 微信小程序之 Text 组件
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/d24a2bc6
 published_at: '2020-04-03'
@@ -20,7 +20,7 @@ content_hash: sha256:8c6b78e022dca2393aa6e787280fb1578b285d987cfa2b6b9f0cf3a1b04
 ---
 
 > **原文标题**：微信小程序之 Text 组件
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/d24a2bc6>
 > **发布日期**：2020-04-03 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。
