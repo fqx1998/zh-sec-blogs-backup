@@ -1702,3 +1702,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: rocketma.dev
+    author: RocketDev
+    blog_name: RocketDevlog
+    blog_url: https://rocketma.dev/
+    rss: https://rocketma.dev/atom.xml
+    sitemap: ''
+    archives_url: https://rocketma.dev/archives/
+    framework: hexo-next
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
