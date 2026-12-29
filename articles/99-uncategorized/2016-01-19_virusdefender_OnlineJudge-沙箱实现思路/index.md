@@ -1,0 +1,289 @@
+---
+title: OnlineJudge 沙箱实现思路
+author: virusdefender
+blog_name: virusdefender's blog
+blog_url: https://strcpy.me/
+source_url: https://strcpy.me/index.php/archives/652
+published_at: '2016-01-19'
+archived_at: '2026-12-29'
+category: 99-uncategorized
+tags: []
+summary: 2016-01-19 有一个在线运行用户提交代码的功能，为了保证服务器安全，沙箱是必不可少的，主要是用来限制系统调用和资源消耗。 目前常用的有 ptrace 和 seccomp。 听说 ptrace 存在效率问题，可能会让你的代码运行时间增加很多，这个是可以简单测试看出来的。
+  而加载 seccomp 需要主动的在自己的...
+license: 版权归原作者所有
+content_hash: sha256:cb5d4ff2faf8599f59411e2ffafb4be44784ec86d7e45ccebcc3f47d541111d9
+---
+
+> **原文标题**：OnlineJudge 沙箱实现思路
+> **作者 / 博客**：virusdefender（[virusdefender's blog](https://strcpy.me/)）
+> **原文链接**：<https://strcpy.me/index.php/archives/652>
+> **发布日期**：2016-01-19 ｜ **归档日期**：2026-12-29
+> **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。
+
+---
+
+*2016-01-19*
+
+有一个在线运行用户提交代码的功能，为了保证服务器安全，沙箱是必不可少的，主要是用来限制系统调用和资源消耗。
+
+## 限制系统调用
+
+目前常用的有 `ptrace` 和 `seccomp`。
+
+### ptrace 很惨
+
+听说 `ptrace` 存在效率问题，可能会让你的代码运行时间增加很多，这个是可以[简单测试](https://github.com/virusdefender/UndergraduateThesis)看出来的。
+
+而加载 `seccomp` 需要主动的在自己的代码中加载策略，也就是说需要修改已有的代码，但是去修改用户提交的代码是不大可能的。然后就想到了下面几个方法：
+
+### LD_PRELOAD hook
+
+`LD_PRELOAD`加载动态链接库，然后在 so 中 hook `__libc_start_main`，然后就可以在用户的 `main` 函数前执行自己的代码了。但是如果在用户的代码中再定义`__lbc_start_main`函数就可以绕过，虽然网上有人说需要 `-nostdlib` 的编译参数，但是我实际测试并不需要。下面是沙箱的实现代码
+
+```c
+#define _BSD_SOURCE // readlink
+#include <dlfcn.h>
+#include <stdlib.h> // exit
+#include <string.h> // strstr, memset
+#include <link.h>   // ElfW
+#include <errno.h>  // EPERM
+#include <unistd.h> // readlink
+#include <seccomp.h>
+#include <stdio.h>
+int syscalls_whitelist[] = {SCMP_SYS(read), SCMP_SYS(write),
+                            SCMP_SYS(fstat), SCMP_SYS(mmap),
+                            SCMP_SYS(mprotect), SCMP_SYS(munmap),
+                            SCMP_SYS(brk), SCMP_SYS(access),
+                            SCMP_SYS(exit_group)};
+typedef int (*main_t)(int, char **, char **);
+
+#ifndef __unbounded
+# define __unbounded
+#endif
+
+int __libc_start_main(main_t main, int argc,
+    char *__unbounded *__unbounded ubp_av,
+    ElfW(auxv_t) *__unbounded auxvec,
+    __typeof (main) init,
+    void (*fini) (void),
+    void (*rtld_fini) (void), void *__unbounded
+    stack_end)
+{
+
+    int i;
+    ssize_t len;
+    void *libc;
+    int whitelist_length = sizeof(syscalls_whitelist) / sizeof(int);
+    scmp_filter_ctx ctx = NULL;
+    int (*libc_start_main)(main_t main,
+        int,
+        char *__unbounded *__unbounded,
+        ElfW(auxv_t) *,
+        __typeof (main),
+        void (*fini) (void),
+        void (*rtld_fini) (void),
+        void *__unbounded stack_end);
+
+    // Get __libc_start_main entry point
+    libc = dlopen("libc.so.6", RTLD_LOCAL  | RTLD_LAZY);
+    if (!libc) {
+        exit(1);
+    }
+
+    libc_start_main = dlsym(libc, "__libc_start_main");
+    if (!libc_start_main) {
+        exit(2);
+    }
+
+    ctx = seccomp_init(SCMP_ACT_KILL);
+    if (!ctx) {
+        exit(3);
+    }
+    for(i = 0; i < whitelist_length; i++) {
+        if (seccomp_rule_add(ctx, SCMP_ACT_ALLOW,
+                             syscalls_whitelist[i], 0)) {
+            exit(4);
+        }
+    }
+    if (seccomp_load(ctx)) {
+        exit(5);
+    }
+    seccomp_release(ctx);
+    return ((*libc_start_main)(main, argc, ubp_av, auxvec,
+                 init, fini, rtld_fini, stack_end));
+}
+```
+
+参考 <http://stackoverflow.com/a/27735456/2737403> 和 <https://github.com/daveho/EasySandbox>
+
+### 代码级别 hook
+
+编译的时候将两个文件编译在一起，`gcc sandbox.c user_code.c -ldl -lseccomp -o user_code`，虽然说直接定义`__libc_start_main`函数会提示重复定义，但是部分库函数还是可以通过定义同名函数覆盖绕过，比如 `seccomp` 里面的函数、`dlopen`函数。
+
+### execve 前面加载策略
+
+`exceve` 之前加载策略，就需要将 `exceve` 系统调用加白名单，有点不安全，但是可以在 `seccomp` 参数中指定 `exceve` 的执行参数，第一个参数就是文件路径，必须得匹配才行，否则就会 kill 掉。可以将指定的文件名加白名单。
+
+```c
+#include <stdio.h>
+#include <unistd.h>
+#include <seccomp.h>
+
+int main() {
+  char file_name[30] = "/bin/ls";
+  char file_name1[30] = "xxxxxx";
+  char *argv[] = {"/", NULL};
+  char *env[] = {NULL};
+  printf("unrestricted\n");
+
+  // Init the filter
+  scmp_filter_ctx ctx;
+  ctx = seccomp_init(SCMP_ACT_ALLOW);
+
+  seccomp_rule_add(ctx, SCMP_ACT_KILL, SCMP_SYS(execve), 1,
+                        SCMP_A0(SCMP_CMP_NE, file_name));
+
+  seccomp_load(ctx);
+  execve(file_name, argv, env);
+  return 0;
+}
+```
+
+如果改成`execve(file_name1, argv, env);`，就没法执行了。
+
+当然要注意的是，`execve` 第一个参数匹配是内存地址匹配，毕竟是一个指针，而不是字符串匹配。Linux 系统开启 ASLR 之后，内存地址会随机化，用户代码几乎不可能简单的在相同的地址下面再放置一个路径。但是如果 `file_name` 不在栈上或者是指定地址加载的，那用户代码也可能通过 mmap 来加载到同一个地址上，可以参考 [Google CTF](https://dangokyo.me/2018/07/12/googlectf-2018-qual-pwn-execve-sandbox-write-up/) 的一道题。
+
+## seccomp 应该怎么用
+
+文档看 <http://man7.org/linux/man-pages/man3/seccomp_rule_add.3.html> 就够了，可以看到 seccomp 是支持某个参数的原始数据大小比较和掩码后数据一致比较的。
+
+对于 C/C++ 等，我们可以开放[白名单](https://github.com/QingdaoU/Judger/blob/newnew/src/rules/c_cpp.c#L10)，类似 execve 这种需要特殊处理。
+
+### 控制写文件
+
+我们不期望这些程序可以写任何文件。这种想法的直觉是限制 `write` 的第一个参数 fd 不能大于 stderr，但是实际是可绕过的，那就是 `mmap`。 参考 <http://man7.org/linux/man-pages/man2/mmap.2.html>
+
+页面最下面的例子修改下然后 strace 运行就会发现只需要 open 然后 mmap 也可以写文件的。
+
+正确的方法是限制 `open`，不能带写权限。[open 的 man page](http://man7.org/linux/man-pages/man2/open.2.html) 中说
+
+> The argument flags must include one of the following access modes: O_RDONLY, O_WRONLY, or O_RDWR
+
+所以这里就需要之前的掩码后比较了，其实掩码操作就是使用掩码和原数据进行与操作，`SCMP_CMP(1, SCMP_CMP_MASKED_EQ, O_WRONLY | O_RDWR, 0)` 就是说这两位上都是0才可以通过。
+
+和 `mmap` 类似的是 `creat` 系统调用，也可以创建一个文件。
+
+这种问题的根本解决办法是修改文件系统的用户权限。
+
+### __x32_compat 系统调用
+
+<https://github.com/torvalds/linux/blob/master/arch/x86/entry/syscalls/syscall_64.tbl#L353> 有一些 `__x32_compat` 开头的系统调用，很容易忽略它们，没有加入黑名单，这些系统调用和不带 `_x32_compat` 的用法基本一致。
+
+## 资源占用的限制
+
+### CPU 时间限制，是 setrlimit 还是 setitimer
+
+主要是的区别是子进程能否继承限制，进程能否捕获超时错误。
+
+当 `setitimer` 定时器计时结束时,系统就会给进程发送一个信号。
+
+需要关心的两个计数器分别是 `ITIMER_REAL` 进程实际运行时间计数器，结束的时候发送 `SIGALRM` 信号；`ITIMER_VIRTUAL` 进程 CPU 时间计数器，结束的时候发送 `SIGVTALRM` 信号。我们设置好定时器之后，如果捕获到了对应的信号，说明当前进程运行超时。
+
+具体实现代码如下
+
+```
+int set_timer(int sec, int ms, int is_cpu_time) {
+    struct itimerval time_val;
+    time_val.it_interval.tv_sec = time_val.it_interval.tv_usec = 0;
+    time_val.it_value.tv_sec = sec;
+    time_val.it_value.tv_usec = ms * 1000;
+    if (setitimer(is_cpu_time?ITIMER_VIRTUAL:ITIMER_REAL, &time_val, NULL)) {
+        LOG_FATAL("setitimer failed, errno %d", errno);
+        return SETITIMER_FAILED;
+    }
+    return SUCCESS;
+}
+```
+
+但是有一点是需要注意的，[setitimer 不能限制子进程的 CPU 和实际运行时间](http://man7.org/linux/man-pages/man2/setitimer.2.html)。
+
+在部分只限制资源占用而不启用沙箱的场景下,这可能导致资源限制失效，因为进程可以取消这个设定。
+
+Linux 中 `setrlimit` 函数可以用来限制进程的资源占用, 其中支持 `RLIMIT_CPU`、`RLIMIT_AS` 等参数, 同时子进程会继承父进程的设置。RLIMIT_CPU 也可以控制进程 CPU 时间, 所以要设置为 CPU 时间向上取整的值，然后和最后获取的时间再比较。
+
+### 限制内存和最大输出大小
+
+`RLIMIT_AS` 是限制进程最大内存地址空间,超过这个地址空间的将不能 分配成功,影响 `brk`、`mmap`、`mremap` 等系统调用。
+`RLIMIT_FSIZE` 是限制进程最大输出或者写文件的大小，估计是限制了 `write` 等。
+
+### 实际运行时间
+
+这个也很重要，如果一个进程啥都不做只 `sleep` 的话，CPU 时间几乎不会超，这里我的方案是新开一个线程一直监视某个 PID，超时就 kill 掉。
+
+### RLIMIT_NPROC 有点坑
+
+很多人都知道 `while(1) fork()` 可以卡死机器，怎么防？尤其是 go 这类这种天生就要开线程的语言。
+
+> The maximum number of processes (or, more precisely on Linux, threads) that can be created for the real user ID of the calling process. Upon encountering this limit, fork(2) fails with the error EAGAIN
+
+如果简单的使用 `nproc` 限制是不可以的，原因是 `real user ID` 这个其实不仅仅是进程的，和用户也有关。一个用户已经有10个进程了，那你给进程设置 `nproc=10` 是没用的，因为已经满了，而设置更低的数字可能导致进程无法启动。
+
+也许给每个进程都设置一个单独的用户可破？没有试
+
+## 还有哪里容易出现问题
+
+### 编译器安全
+
+这是一个容易被忽视的方面,目前已知的主要有以下几种。
+
+- 引用某些可以无限输出的文件，比如 `#include</dev/random>`，编译器会一直读取, 导致卡死
+- 让编译器产生大量的错误信息，比如下面一段代码，可以让 g++ 编译器产生数 G 的错误日志
+
+```
+int main() {
+    struct x struct z<x(x(x(x(x(x(x(x(x(x(x(x(x(x(x(y,x(y><y*,x(y*w>v<y*,w,x{}
+    return 0;
+}
+```
+
+处理方法就是编译器运行的时候也要控制 CPU 时间和实际运行时间还有最大输出，同时使用编译器参数 `-fmax-errors=N` 来控制最大错误数量
+
+- C++ 的模板元编程，部分代码是编译期执行的，可以构造出让编译器产生大量计算的代码。类似的有 Python 的编译器常量优化等等。
+- 引用一些敏感文件可能导致信息泄露，比如 `#include</etc/shadow/>` 或者测试用例等，会在编译错误的信息中泄露文件开头的内容。需要给编译器和运行代码设置单独的用户。
+
+### 上面说的基础环境其实都在 Docker 里面
+
+Docker 默认会[屏蔽一些系统调用和 capability](https://docs.docker.com/engine/security/security/)，所以上面的很多方案都是基于这个前提的，否则需要自己处理 Docker 默认屏蔽的系统调用调用黑名单和降权。
+
+开源 <https://github.com/QingdaoU/Judger>
+
+参考
+
+- <http://manpages.ubuntu.com/manpages/saucy/man3/seccomp_rule_add.3.html>
+- <https://filippo.io/linux-syscall-table/>
+- <https://www.zhihu.com/question/23067497>
+
+---
+
+[#安全](https://strcpy.me/tags/%E5%AE%89%E5%85%A8/)
+|
+微信打赏 |
+转载必须注明原文链接
+
+![微信打赏二维码](./images/01.webp)
+
+## 评论区
+
+**Acmer_ly**
+
+2019-12-31 13:33:14
+
+请问博主，本人想做一个OJ，不是引用开源的OJ，就是自己写一个OJ，如果博主有时间，能否告知一下，需要哪些技术呢，从底层沙箱到前端。小白非常感谢！
+
+昵称
+
+邮箱
+
+评论内容
+
+提交

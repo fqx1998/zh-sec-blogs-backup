@@ -1198,3 +1198,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: strcpy.me
+    author: virusdefender
+    blog_name: virusdefender's blog
+    blog_url: https://strcpy.me/
+    rss: https://strcpy.me/feed/index.xml
+    sitemap: https://strcpy.me/sitemap.xml
+    archives_url: ''
+    framework: hugo
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
