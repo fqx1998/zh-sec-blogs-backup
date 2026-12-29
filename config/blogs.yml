@@ -1606,3 +1606,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: blog.hz2016.com
+    author: blog
+    blog_name: 正汰的学习笔记 - 即使某天正汰消失了，正太依旧是我的唯一
+    blog_url: https://blog.hz2016.com/
+    rss: ''
+    sitemap: https://blog.hz2016.com/sitemap.xml
+    archives_url: ''
+    framework: wordpress
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
