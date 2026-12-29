@@ -1570,3 +1570,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: kanade-chan.top
+    author: kanade-chan
+    blog_name: KanaDE Notes
+    blog_url: https://kanade-chan.top/
+    rss: https://kanade-chan.top/atom.xml
+    sitemap: https://kanade-chan.top/sitemap.xml
+    archives_url: ''
+    framework: custom
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
