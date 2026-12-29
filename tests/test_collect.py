@@ -27,7 +27,13 @@ from scripts.collect import (
     collect_one,
     enforce_blog_opt_out,
 )
-from scripts.common import REPO_ROOT, dump_frontmatter, parse_frontmatter, scan_push_protection_secrets
+from scripts.common import (
+    REPO_ROOT,
+    dump_frontmatter,
+    parse_frontmatter,
+    redact_push_protection_secrets,
+    scan_push_protection_secrets,
+)
 from scripts.image_handler import (
     MAX_IMAGE_WIDTH,
     MAX_SAVED_IMAGE_BYTES,
@@ -713,6 +719,114 @@ class TestCollect(unittest.TestCase):
                 )
         self.assertIn("上限", str(ctx.exception))
         self.assertEqual(list((self.tmp_dir / "articles").glob("*/*")), [])
+
+    def test_cjk_adjacent_secret_detection_and_redaction(self) -> None:
+        cjk_ltai = "直接搜索就能看见" + "LTAI" + "5tAbCdEfGhIjKlMnOpQr"
+        cjk_ghp_short = "密钥" + "ghp_" + "1234567890abcdefghijklmnop"
+        cjk_ghp_full = "密钥" + "ghp_" + "1234567890abcdefghijklmnopqrstuvwxyz"
+
+        self.assertTrue(scan_push_protection_secrets(cjk_ltai))
+        self.assertTrue(scan_push_protection_secrets(cjk_ghp_short))
+        self.assertTrue(scan_push_protection_secrets(cjk_ghp_full))
+
+        redacted_ltai = redact_push_protection_secrets(cjk_ltai)
+        self.assertEqual(redacted_ltai, "直接搜索就能看见[REDACTED_ALIBABA_ACCESS_KEY]")
+        self.assertEqual(scan_push_protection_secrets(redacted_ltai), [])
+
+        redacted_ghp = redact_push_protection_secrets(cjk_ghp_full)
+        self.assertEqual(redacted_ghp, "密钥[REDACTED_GITHUB_TOKEN]")
+        self.assertEqual(scan_push_protection_secrets(redacted_ghp), [])
+
+        html_doc = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>中文紧邻密钥测试 {cjk_ltai}</title>
+  <meta name="author" content="AliceSec">
+  <meta property="article:published_time" content="2026-06-29T10:00:00+08:00">
+</head>
+<body>
+  <div class="post-content">
+    <p>测试紧贴中文字符的密钥：{cjk_ltai} 以及 {cjk_ghp_full}，应完整脱敏而不漏网。</p>
+  </div>
+</body>
+</html>
+"""
+
+        def _handler(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(200, text=html_doc, headers={"content-type": "text/html; charset=utf-8"})
+
+        with httpx.Client(transport=httpx.MockTransport(_handler), follow_redirects=True) as client:
+            res = collect_one(
+                "https://alice-sec.example.org/2026/06/29/cjk-secret/",
+                category="01-web-security",
+                repo_root=self.tmp_dir,
+                http_client=client,
+            )
+        written = Path(res["index_path"]).read_text(encoding="utf-8")
+        self.assertEqual(scan_push_protection_secrets(written), [])
+        self.assertIn("直接搜索就能看见[REDACTED_ALIBABA_ACCESS_KEY]", written)
+        self.assertIn("密钥[REDACTED_GITHUB_TOKEN]", written)
+
+    def test_gate2_functional_paths_rejected_and_dated_post_allowed(self) -> None:
+        rejected_paths = (
+            "/2022/02",
+            "/2025/12/",
+            "/atom",
+            "/box/nav/index.html",
+            "/page/cc",
+            "/page/tools/MD5_BCrypt.html",
+        )
+        for p in rejected_paths:
+            with self.subTest(path=p):
+                self.assertTrue(
+                    bool(_detect_stub_or_functional_page("普通标题", f"https://gate2.example.top{p}", "正文" * 30))
+                )
+
+        self.assertEqual(
+            _detect_stub_or_functional_page(
+                "CVE 漏洞复现",
+                "https://gate2.example.top/2022/02/my-cve-writeup/",
+                "本文详细复现 CVE 漏洞原理与利用链过程。",
+            ),
+            "",
+        )
+
+        post_html = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>CVE-2022-0001 漏洞分析</title>
+  <meta name="author" content="Gate2Sec">
+  <meta property="article:published_time" content="2022-02-15T10:00:00+08:00">
+</head>
+<body>
+  <article class="post-content">
+    <p>这是一篇真实的日期归档路径下的安全漏洞分析与复现文章，详细记录了漏洞触发条件、利用链构造思路与修复建议。</p>
+  </article>
+</body>
+</html>
+"""
+
+        def _handler(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(200, text=post_html, headers={"content-type": "text/html; charset=utf-8"})
+
+        with httpx.Client(transport=httpx.MockTransport(_handler), follow_redirects=True) as client:
+            for p in rejected_paths:
+                with self.subTest(collect_path=p):
+                    with self.assertRaises(CollectError):
+                        collect_one(
+                            f"https://gate2.example.top{p}",
+                            repo_root=self.tmp_dir,
+                            http_client=client,
+                        )
+
+            res = collect_one(
+                "https://gate2.example.top/2022/02/my-cve-writeup/",
+                category="01-web-security",
+                repo_root=self.tmp_dir,
+                http_client=client,
+            )
+            self.assertEqual(res["title"], "CVE-2022-0001 漏洞分析")
+            self.assertTrue(Path(res["index_path"]).exists())
 
 
 class TestImageCompressionAndRecompress(unittest.TestCase):

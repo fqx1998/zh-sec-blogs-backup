@@ -11,6 +11,7 @@ from scripts.discover import (
     BlogEvaluation,
     DiscoveryResult,
     FriendLinkCandidate,
+    _is_excluded_article_url,
     discover_blog_articles,
     discover_friend_links,
     evaluate_blog_candidate,
@@ -425,6 +426,50 @@ class TestDiscoverArticles(unittest.TestCase):
                 f"{base}/blog/index.php/archives/123",
             },
         )
+
+    def test_excludes_gate2_monthly_archives_atom_box_nav_and_page_tools(self) -> None:
+        base = "https://gate2-disc.example.top"
+        domain = "gate2-disc.example.top"
+        blocklist = load_blocklist()
+        excluded_paths = (
+            "/2022/02",
+            "/2025/12/",
+            "/atom",
+            "/box/nav/index.html",
+            "/page/cc",
+            "/page/tools/MD5_BCrypt.html",
+        )
+        for p in excluded_paths:
+            with self.subTest(excluded_path=p):
+                self.assertTrue(_is_excluded_article_url(f"{base}{p}", domain, "", blocklist))
+
+        self.assertFalse(_is_excluded_article_url(f"{base}/2022/02/my-cve-writeup/", domain, "", blocklist))
+
+        routes = {
+            f"{base}/": httpx.Response(200, text="<html><body><p>Blog</p></body></html>"),
+            f"{base}/sitemap.xml": httpx.Response(
+                200,
+                text=f"""<?xml version="1.0" encoding="UTF-8"?>
+                <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                  <url><loc>{base}/2022/02/my-cve-writeup/</loc></url>
+                  <url><loc>{base}/2022/02</loc></url>
+                  <url><loc>{base}/2025/12/</loc></url>
+                  <url><loc>{base}/atom</loc></url>
+                  <url><loc>{base}/box/nav/index.html</loc></url>
+                  <url><loc>{base}/page/cc</loc></url>
+                  <url><loc>{base}/page/tools/MD5_BCrypt.html</loc></url>
+                </urlset>""",
+                headers={"content-type": "application/xml"},
+            ),
+            f"{base}/2022/02/my-cve-writeup/": httpx.Response(
+                200,
+                text='<html><body><article class="post-content"><p>真实 CVE 漏洞利用与分析文章正文。</p></article></body></html>',
+            ),
+        }
+        with _mock_client(routes) as client:
+            res = discover_blog_articles(f"{base}/", client=client, delay=0.0)
+
+        self.assertEqual(res.article_urls, [f"{base}/2022/02/my-cve-writeup"])
 
 
 class TestDiscoverFriendLinksAndEvaluate(unittest.TestCase):

@@ -23,6 +23,8 @@ from scripts.common import (
     dump_yaml_indented,
     get_repo_size_bytes,
     iter_articles,
+    redact_push_protection_secrets,
+    scan_push_protection_secrets,
 )
 from scripts.issue_collect import parse_issue_form
 from scripts.validate import validate_repo
@@ -597,6 +599,58 @@ _No response_
         extra_cfg.write_text(f"api_key: {fake_aws}\n", encoding="utf-8")
         errors_cfg, _ = validate_repo(self.tmp_dir)
         self.assertTrue(any("config/extra.yml" in e and ("密钥" in e or "凭据" in e) for e in errors_cfg), errors_cfg)
+
+    def test_validate_catches_cjk_adjacent_secrets_in_articles(self) -> None:
+        cjk_ltai = "直接搜索就能看见" + "LTAI" + "5tAbCdEfGhIjKlMnOpQr"
+        cjk_ghp = "密钥" + "ghp_" + "1234567890abcdefghijklmnop"
+
+        self.assertTrue(scan_push_protection_secrets(cjk_ltai))
+        self.assertTrue(scan_push_protection_secrets(cjk_ghp))
+
+        for slug, snippet in (
+            ("2026-07-04_Alice_cjk-ltai", cjk_ltai),
+            ("2026-07-05_Alice_cjk-ghp", cjk_ghp),
+        ):
+            with self.subTest(slug=slug):
+                md_path = self._create_article(
+                    "01-web-security",
+                    slug,
+                    {
+                        "title": f"中文紧邻凭据 {slug}",
+                        "author": "Alice",
+                        "source_url": f"https://alice.example.top/{slug}",
+                        "published_at": "2026-07-04",
+                        "archived_at": "2026-12-28",
+                        "category": "01-web-security",
+                        "tags": [],
+                    },
+                    f"测试正文：{snippet}\n",
+                    create_img=False,
+                )
+                errors, _ = validate_repo(self.tmp_dir)
+                self.assertTrue(any(slug in e and ("密钥" in e or "凭据" in e) for e in errors), errors)
+                shutil.rmtree(md_path.parent)
+
+        # Redacted LTAI passes scan_push_protection_secrets() and validate_repo()
+        redacted_body = redact_push_protection_secrets(f"测试正文：{cjk_ltai}\n")
+        self.assertEqual(scan_push_protection_secrets(redacted_body), [])
+        self._create_article(
+            "01-web-security",
+            "2026-07-06_Alice_cjk-ltai-redacted",
+            {
+                "title": "中文紧邻凭据已脱敏",
+                "author": "Alice",
+                "source_url": "https://alice.example.top/cjk-ltai-redacted",
+                "published_at": "2026-07-06",
+                "archived_at": "2026-12-28",
+                "category": "01-web-security",
+                "tags": [],
+            },
+            redacted_body,
+            create_img=False,
+        )
+        errors_ok, _ = validate_repo(self.tmp_dir)
+        self.assertEqual(errors_ok, [])
 
 
 if __name__ == "__main__":
