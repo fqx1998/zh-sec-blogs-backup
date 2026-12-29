@@ -1726,3 +1726,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: xyy9233.github.io
+    author: xyy9233
+    blog_name: 求知欲，好奇心，勇毅前行
+    blog_url: https://xyy9233.github.io/
+    rss: https://xyy9233.github.io/atom.xml
+    sitemap: https://xyy9233.github.io/sitemap.xml
+    archives_url: https://xyy9233.github.io/archives/
+    framework: hexo-next
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
