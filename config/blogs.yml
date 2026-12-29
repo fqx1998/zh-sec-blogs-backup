@@ -1774,3 +1774,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: t1ng-t1ng.github.io
+    author: T1ng
+    blog_name: T1ngの摆烂日常
+    blog_url: https://t1ng-t1ng.github.io/
+    rss: https://example.org/index.xml
+    sitemap: https://t1ng-t1ng.github.io/sitemap.xml
+    archives_url: https://t1ng-t1ng.github.io/archives/
+    framework: hugo-fixit
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
