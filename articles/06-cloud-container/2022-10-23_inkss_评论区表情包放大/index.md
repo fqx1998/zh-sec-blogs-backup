@@ -1,7 +1,7 @@
 ---
 title: 评论区表情包放大
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/17e0ee16
 published_at: '2022-10-23'
@@ -21,7 +21,7 @@ content_hash: sha256:2e0e180d4dea2951437874912cc29a8cd23f77378f8e005e067200ca331
 ---
 
 > **原文标题**：评论区表情包放大
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/17e0ee16>
 > **发布日期**：2022-10-23 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

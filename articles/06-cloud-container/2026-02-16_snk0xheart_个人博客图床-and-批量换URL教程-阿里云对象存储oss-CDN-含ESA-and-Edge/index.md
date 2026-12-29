@@ -1,5 +1,5 @@
 ---
-title: 个人博客图床 and 批量换URL教程——阿里云对象存储oss+CDN（含ESA and Edgeone的免费版领取教程）+Picgo-core+Python脚本 – Snk0xHeart
+title: 个人博客图床 and 批量换URL教程——阿里云对象存储oss+CDN（含ESA and Edgeone的免费版领取教程）+Picgo-core+Python脚本
 author: snk0xheart
 blog_name: Snk0xHeart
 blog_url: https://snk0xheart.top/
@@ -24,7 +24,7 @@ license: 版权归原作者所有
 content_hash: sha256:795dce672a18b60f70a35d5d1421c380223dd6c5f0b07f7fd76564172b1fabd7
 ---
 
-> **原文标题**：个人博客图床 and 批量换URL教程——阿里云对象存储oss+CDN（含ESA and Edgeone的免费版领取教程）+Picgo-core+Python脚本 – Snk0xHeart
+> **原文标题**：个人博客图床 and 批量换URL教程——阿里云对象存储oss+CDN（含ESA and Edgeone的免费版领取教程）+Picgo-core+Python脚本
 > **作者 / 博客**：snk0xheart（[Snk0xHeart](https://snk0xheart.top/)）
 > **原文链接**：<https://snk0xheart.top/%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E5%9B%BE%E5%BA%8A-and-%E6%89%B9%E9%87%8F%E6%8D%A2url%E6%95%99%E7%A8%8B-%E9%98%BF%E9%87%8C%E4%BA%91%E5%AF%B9%E8%B1%A1%E5%AD%98%E5%82%A8osscdnpicg>
 > **发布日期**：2026-02-16 ｜ **归档日期**：2026-12-29

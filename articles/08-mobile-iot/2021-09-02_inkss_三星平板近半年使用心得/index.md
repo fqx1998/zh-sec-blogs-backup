@@ -1,7 +1,7 @@
 ---
 title: 三星平板近半年使用心得
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/5c4d5940
 published_at: '2021-09-02'
@@ -21,7 +21,7 @@ content_hash: sha256:ffa0eeb34b90445b5b54fdddff388c01a1ee6e349428f5762c9cc69eb01
 ---
 
 > **原文标题**：三星平板近半年使用心得
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/5c4d5940>
 > **发布日期**：2021-09-02 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

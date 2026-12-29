@@ -1,7 +1,7 @@
 ---
 title: 腾讯云 EdgeOne 使用指南：配置、加速与安全优化
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/4a1a172a
 published_at: '2025-10-21'
@@ -22,7 +22,7 @@ content_hash: sha256:51402360df264783a533ff672659c710edc2e5ad1406a7c75555a278e8b
 ---
 
 > **原文标题**：腾讯云 EdgeOne 使用指南：配置、加速与安全优化
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/4a1a172a>
 > **发布日期**：2025-10-21 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

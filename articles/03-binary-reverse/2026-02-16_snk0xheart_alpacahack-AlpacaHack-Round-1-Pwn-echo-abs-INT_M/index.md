@@ -1,5 +1,5 @@
 ---
-title: （alpacahack）AlpacaHack Round 1 (Pwn) echo（abs(INT_MIN)整数溢出绕过检查，栈溢出） – Snk0xHeart
+title: （alpacahack）AlpacaHack Round 1 (Pwn) echo（abs(INT_MIN)整数溢出绕过检查，栈溢出）
 author: snk0xheart
 blog_name: Snk0xHeart
 blog_url: https://snk0xheart.top/
@@ -17,7 +17,7 @@ license: 版权归原作者所有
 content_hash: sha256:83ee7afd5b35d7ac273bd6295f6fc42144c85e70835d579b43cd3babcb7c18f7
 ---
 
-> **原文标题**：（alpacahack）AlpacaHack Round 1 (Pwn) echo（abs(INT_MIN)整数溢出绕过检查，栈溢出） – Snk0xHeart
+> **原文标题**：（alpacahack）AlpacaHack Round 1 (Pwn) echo（abs(INT_MIN)整数溢出绕过检查，栈溢出）
 > **作者 / 博客**：snk0xheart（[Snk0xHeart](https://snk0xheart.top/)）
 > **原文链接**：<https://snk0xheart.top/%EF%BC%88alpacahack%EF%BC%89alpacahack-round-1-pwn-echo%EF%BC%88abs%E6%9C%89%E7%AC%A6%E5%8F%B7%E6%95%B4%E6%95%B0%E6%BA%A2%E5%87%BA%EF%BC%8C%E6%A0%88%E6%BA%A2%E5%87%BA%EF%BC%89>
 > **发布日期**：2026-02-16 ｜ **归档日期**：2026-12-29

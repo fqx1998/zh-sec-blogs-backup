@@ -2,7 +2,7 @@
 title: 2024羊城杯-miaoro
 author: s1mh0
 blog_name: S1mh0's Blog
-blog_url: https://www.s1mh0.cn/
+blog_url: https://www.s1mh0.cn/blog/
 source_url: https://www.s1mh0.cn/blog/index.php/2024/08/29/2024ycb-miaoro
 published_at: '2024-08-29'
 archived_at: '2026-12-29'
@@ -15,7 +15,7 @@ content_hash: sha256:77ecc2384716c2e457b9f6cb23faff9c5029d9c36fbfcd79b2080f5a109
 ---
 
 > **原文标题**：2024羊城杯-miaoro
-> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/)）
+> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/blog/)）
 > **原文链接**：<https://www.s1mh0.cn/blog/index.php/2024/08/29/2024ycb-miaoro>
 > **发布日期**：2024-08-29 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

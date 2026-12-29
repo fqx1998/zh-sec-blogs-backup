@@ -1,7 +1,7 @@
 ---
 title: Docker 应用分享
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/3f9c44bf
 published_at: '2025-03-26'
@@ -21,7 +21,7 @@ content_hash: sha256:3e8b1fd4ccaeccd8058da543fa0ce0be4e7b35c338a377899f86520889e
 ---
 
 > **原文标题**：Docker 应用分享
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/3f9c44bf>
 > **发布日期**：2025-03-26 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

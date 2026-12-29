@@ -2,7 +2,7 @@
 title: Linux内存取证
 author: s1mh0
 blog_name: S1mh0's Blog
-blog_url: https://www.s1mh0.cn/
+blog_url: https://www.s1mh0.cn/blog/
 source_url: https://www.s1mh0.cn/blog/index.php/2023/12/20/linux_ncqz
 published_at: '2023-12-20'
 archived_at: '2026-12-29'
@@ -15,7 +15,7 @@ content_hash: sha256:28589645ed0f873c9d0d80977bbd252c0c2ac82f43315c0dea3a5c4af5d
 ---
 
 > **原文标题**：Linux内存取证
-> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/)）
+> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/blog/)）
 > **原文链接**：<https://www.s1mh0.cn/blog/index.php/2023/12/20/linux_ncqz>
 > **发布日期**：2023-12-20 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。
