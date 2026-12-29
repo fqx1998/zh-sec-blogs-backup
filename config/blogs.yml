@@ -1582,3 +1582,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: i.cauchy.top
+    author: i
+    blog_name: Zoee
+    blog_url: https://i.cauchy.top/
+    rss: https://i.cauchy.top/index.xml
+    sitemap: https://i.cauchy.top/sitemap.xml
+    archives_url: ''
+    framework: hugo
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
