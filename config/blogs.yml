@@ -1234,3 +1234,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: fushuling.com
+    author: fushuling
+    blog_name: fushulingのblog
+    blog_url: https://fushuling.com/
+    rss: ''
+    sitemap: ''
+    archives_url: ''
+    framework: wordpress
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
