@@ -1306,3 +1306,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: blog.flanker017.me
+    author: Flanker
+    blog_name: Flanker Sky
+    blog_url: https://blog.flanker017.me/
+    rss: https://blog.flanker017.me/feed/
+    sitemap: https://blog.flanker017.me/sitemap.xml
+    archives_url: ''
+    framework: wordpress
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
