@@ -1,7 +1,7 @@
 ---
 title: 对服务器安全的个人见解 👻
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/dc7bd0ff
 published_at: '2022-03-27'
@@ -21,7 +21,7 @@ content_hash: sha256:2123aa8386df621cede9fa925967d609be2a739c1bb4923c19834ab8298
 ---
 
 > **原文标题**：对服务器安全的个人见解 👻
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/dc7bd0ff>
 > **发布日期**：2022-03-27 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

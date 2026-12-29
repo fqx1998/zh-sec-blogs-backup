@@ -2,7 +2,7 @@
 title: 春秋云境-Hospital
 author: s1mh0
 blog_name: S1mh0's Blog
-blog_url: https://www.s1mh0.cn/
+blog_url: https://www.s1mh0.cn/blog/
 source_url: https://www.s1mh0.cn/blog/index.php/2024/11/10/cqyj_hospital
 published_at: '2024-11-10'
 archived_at: '2026-12-29'
@@ -15,7 +15,7 @@ content_hash: sha256:a66cc88679e533e859224176baf18bb187ee2ca4463872693e6a999c154
 ---
 
 > **原文标题**：春秋云境-Hospital
-> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/)）
+> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/blog/)）
 > **原文链接**：<https://www.s1mh0.cn/blog/index.php/2024/11/10/cqyj_hospital>
 > **发布日期**：2024-11-10 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

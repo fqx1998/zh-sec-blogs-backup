@@ -1,7 +1,7 @@
 ---
 title: Linux Shell 设置 Proxy
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/f44c3b52
 published_at: '2018-09-10'
@@ -22,7 +22,7 @@ content_hash: sha256:a5a2a425313ad997399283cc8cd636c59a7f4255bfecc972ae3f5956cb7
 ---
 
 > **原文标题**：Linux Shell 设置 Proxy
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/f44c3b52>
 > **发布日期**：2018-09-10 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

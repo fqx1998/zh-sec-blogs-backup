@@ -1,7 +1,7 @@
 ---
 title: Package Manager Proxy Settings
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/35854240
 published_at: '2022-06-28'
@@ -20,7 +20,7 @@ content_hash: sha256:34c70321be7e04086297761fa66778dda7f898f6d6efc2f9ef2f3ee7320
 ---
 
 > **原文标题**：Package Manager Proxy Settings
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/35854240>
 > **发布日期**：2022-06-28 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

@@ -1,7 +1,7 @@
 ---
 title: 基于爱快路由的 IPV6 网络防火墙设置
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/8fe38c87
 published_at: '2023-11-07'
@@ -23,7 +23,7 @@ content_hash: sha256:28e8bce312e8785f37b8d2f48e0a30db5d32668a03b631a872b382ba08a
 ---
 
 > **原文标题**：基于爱快路由的 IPV6 网络防火墙设置
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/8fe38c87>
 > **发布日期**：2023-11-07 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

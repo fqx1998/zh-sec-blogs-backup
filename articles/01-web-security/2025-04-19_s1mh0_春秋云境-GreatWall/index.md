@@ -2,7 +2,7 @@
 title: 春秋云境-GreatWall
 author: s1mh0
 blog_name: S1mh0's Blog
-blog_url: https://www.s1mh0.cn/
+blog_url: https://www.s1mh0.cn/blog/
 source_url: https://www.s1mh0.cn/blog/index.php/2025/04/19/cqyj_greatwall
 published_at: '2025-04-19'
 archived_at: '2026-12-29'
@@ -15,7 +15,7 @@ content_hash: sha256:1bc7969b87c4f7f743c0675621f6b646fc8ed13caf2c0a59b91eba87419
 ---
 
 > **原文标题**：春秋云境-GreatWall
-> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/)）
+> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/blog/)）
 > **原文链接**：<https://www.s1mh0.cn/blog/index.php/2025/04/19/cqyj_greatwall>
 > **发布日期**：2025-04-19 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

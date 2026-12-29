@@ -2,7 +2,7 @@
 title: 春秋云境-MagicRelay
 author: s1mh0
 blog_name: S1mh0's Blog
-blog_url: https://www.s1mh0.cn/
+blog_url: https://www.s1mh0.cn/blog/
 source_url: https://www.s1mh0.cn/blog/index.php/2025/03/04/cqyj_magicrelay
 published_at: '2025-03-04'
 archived_at: '2026-12-29'
@@ -15,7 +15,7 @@ content_hash: sha256:f3734617ca836bb21657f1ccda5c15c926aebd7e1e5867e676f252d5fb1
 ---
 
 > **原文标题**：春秋云境-MagicRelay
-> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/)）
+> **作者 / 博客**：s1mh0（[S1mh0's Blog](https://www.s1mh0.cn/blog/)）
 > **原文链接**：<https://www.s1mh0.cn/blog/index.php/2025/03/04/cqyj_magicrelay>
 > **发布日期**：2025-03-04 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

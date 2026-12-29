@@ -1,7 +1,7 @@
 ---
 title: Ubuntu 22.04 使用速查
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/61d658fc
 published_at: '2023-03-27'
@@ -23,7 +23,7 @@ content_hash: sha256:44e3c39eeb02b86dfb5a445e70b7d0caa55d2179314108e2be3e13d3752
 ---
 
 > **原文标题**：Ubuntu 22.04 使用速查
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/61d658fc>
 > **发布日期**：2023-03-27 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

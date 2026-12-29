@@ -1,7 +1,7 @@
 ---
 title: Ubuntu 下联想 Y7KP 显卡和网卡驱动配置
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/9a96536e
 published_at: '2019-04-02'
@@ -21,7 +21,7 @@ content_hash: sha256:ee9a8cb772897456f9b93e4b8b1dd00d74eb92bec9374556268335e0e35
 ---
 
 > **原文标题**：Ubuntu 下联想 Y7KP 显卡和网卡驱动配置
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/9a96536e>
 > **发布日期**：2019-04-02 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。

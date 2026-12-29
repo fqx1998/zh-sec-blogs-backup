@@ -1,7 +1,7 @@
 ---
 title: 记一次Ubuntu20.04LTS安装体验
 author: inkss
-blog_name: 枋柚梓博客
+blog_name: inkss
 blog_url: https://inkss.cn/
 source_url: https://intl.inkss.cn/post/481358a6
 published_at: '2020-06-07'
@@ -21,7 +21,7 @@ content_hash: sha256:e0e82a40a9b8285a997757f5ab7eb2eb2d699bce3cf860f51eaa8f83bd6
 ---
 
 > **原文标题**：记一次Ubuntu20.04LTS安装体验
-> **作者 / 博客**：inkss（[枋柚梓博客](https://inkss.cn/)）
+> **作者 / 博客**：inkss（[inkss](https://inkss.cn/)）
 > **原文链接**：<https://intl.inkss.cn/post/481358a6>
 > **发布日期**：2020-06-07 ｜ **归档日期**：2026-12-29
 > **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。
