@@ -1594,3 +1594,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: jht3qaq.github.io
+    author: jht3
+    blog_name: jht3の个人站
+    blog_url: https://jht3qaq.github.io/
+    rss: ''
+    sitemap: https://jht3qaq.github.io/sitemap.xml
+    archives_url: https://jht3qaq.github.io/archives/
+    framework: hexo
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
