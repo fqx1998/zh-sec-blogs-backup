@@ -1426,3 +1426,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: ayuniversity.github.io
+    author: YUNiversity
+    blog_name: 青云阁
+    blog_url: https://ayuniversity.github.io/
+    rss: https://ayuniversity.github.io/atom.xml
+    sitemap: ''
+    archives_url: https://ayuniversity.github.io/archives/
+    framework: hexo
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
