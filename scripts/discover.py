@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass, field
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, unquote, urljoin, urlsplit, urlunsplit
 
 import httpx
 from bs4 import BeautifulSoup
@@ -89,9 +89,19 @@ _EXCLUDED_PATH_PATTERNS = [
         re.IGNORECASE,
     ),
     re.compile(r"^(?:/index\.php)?/(?:archive|archives)(?:/(?:page/\d+|(?:19|20)\d{2}(?:/\d{2})?)?)?/?$", re.IGNORECASE),
-    re.compile(r"^(?:/index\.php)?/page/\d+/?$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/(?:19|20)\d{2}/\d{2}/?$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/atom(?:\.xml)?/?$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/page/(?:cc(?:/.*)?|tools(?:/.*)?|\d+)/?$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/box/nav(?:/index\.html?)?/?$", re.IGNORECASE),
     re.compile(r"^(?:/index\.php)?/(?:posts|post|blog)/?$", re.IGNORECASE),
     re.compile(r"^(?:/index\.php)?/(?:posts|post|blog)/page/\d+/?$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/blog/\d+/?$", re.IGNORECASE),
+    re.compile(r"^(?:.*/)?google[0-9a-f]+\.html$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/directory/?$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/thanks(?:/index\.html?)?/?$", re.IGNORECASE),
+    re.compile(r"^(?:.*/)?about-me(?:\.html?)?/?$", re.IGNORECASE),
+    re.compile(r"^(?:.*/)?static/404(?:\.html?)?/?$", re.IGNORECASE),
+    re.compile(r"^/images/.*\.html?$", re.IGNORECASE),
     re.compile(
         r"^(?:/index\.php)?/(?:tags?|categories|category|collections?|series?|about|about-me|"
         r"friends?|friendlinks?|links?|comments?|guestbook|games?|movies?|music|cinemas?|"
@@ -466,6 +476,10 @@ def _is_excluded_article_url(
     # Root URL is never an article unless it carries meaningful query parameters (e.g. ?p=123)
     norm_check = normalize_url(url)
     norm_query = urlsplit(norm_check).query
+    if norm_query:
+        q_keys = {k.lower() for k, _ in parse_qsl(norm_query, keep_blank_values=True)}
+        if q_keys & {"tag", "cat", "paged", "s"}:
+            return True
     if rel_path in ("", "/") and not norm_query:
         return True
 

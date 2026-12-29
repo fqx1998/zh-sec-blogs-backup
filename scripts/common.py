@@ -400,21 +400,24 @@ def get_repo_size_bytes(repo_root: Path = REPO_ROOT) -> dict[str, int]:
     }
 
 
+_ASCII_BOUNDARY_L = r"(?<![A-Za-z0-9_])"
+_ASCII_BOUNDARY_R = r"(?![A-Za-z0-9_])"
+
 _PUSH_PROTECTION_REDACTION_RULES: list[tuple[re.Pattern[str], str]] = [
-    (re.compile(r"\bAKID[A-Za-z0-9_-]{24,}\b"), "[REDACTED_TENCENT_SECRET_ID]"),
-    (re.compile(r"\bLTAI[A-Za-z0-9]{12,24}\b"), "[REDACTED_ALIBABA_ACCESS_KEY]"),
-    (re.compile(r"\b(?:AKIA|ASIA)(?!IOSFODNN7EXAMPLE)[0-9A-Z]{16}\b"), "[REDACTED_AWS_ACCESS_KEY]"),
-    (re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,255})\b"), "[REDACTED_GITHUB_TOKEN]"),
-    (re.compile(r"\bAIza[0-9A-Za-z\-_]{35}\b"), "[REDACTED_GOOGLE_API_KEY]"),
-    (re.compile(r"\bxox[baprs]-[0-9A-Za-z\-]{10,}\b"), "[REDACTED_SLACK_TOKEN]"),
-    (re.compile(r"\bsk-(?:proj-|svcacct-)[A-Za-z0-9_-]{20,}\b"), "[REDACTED_OPENAI_API_KEY]"),
-    (re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}\b"), "[REDACTED_ANTHROPIC_API_KEY]"),
-    (re.compile(r"\b(?:sk|rk)_live_[0-9a-zA-Z]{24,}\b"), "[REDACTED_STRIPE_KEY]"),
-    (re.compile(r"\bpypi-[A-Za-z0-9_-]{50,}\b"), "[REDACTED_PYPI_TOKEN]"),
-    (re.compile(r"\bhf_[A-Za-z0-9]{30,}\b"), "[REDACTED_HF_TOKEN]"),
-    (re.compile(r"\bnpm_[A-Za-z0-9]{36}\b"), "[REDACTED_NPM_TOKEN]"),
-    (re.compile(r"\bglpat-[0-9a-zA-Z\-_]{20,}\b"), "[REDACTED_GITLAB_TOKEN]"),
-    (re.compile(r"\bSG\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}\b"), "[REDACTED_SENDGRID_KEY]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}AKID[A-Za-z0-9_-]{{24,}}{_ASCII_BOUNDARY_R}"), "[REDACTED_TENCENT_SECRET_ID]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}LTAI[A-Za-z0-9]{{12,24}}{_ASCII_BOUNDARY_R}"), "[REDACTED_ALIBABA_ACCESS_KEY]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}(?:AKIA|ASIA)(?!IOSFODNN7EXAMPLE)[0-9A-Z]{{16}}{_ASCII_BOUNDARY_R}"), "[REDACTED_AWS_ACCESS_KEY]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}(?:gh[pousr]_[A-Za-z0-9]{{36}}|github_pat_[A-Za-z0-9_]{{22,255}}){_ASCII_BOUNDARY_R}"), "[REDACTED_GITHUB_TOKEN]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}AIza[0-9A-Za-z\-_]{{35}}{_ASCII_BOUNDARY_R}"), "[REDACTED_GOOGLE_API_KEY]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}xox[baprs]-[0-9A-Za-z\-]{{10,}}{_ASCII_BOUNDARY_R}"), "[REDACTED_SLACK_TOKEN]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}sk-(?:proj-|svcacct-)[A-Za-z0-9_-]{{20,}}{_ASCII_BOUNDARY_R}"), "[REDACTED_OPENAI_API_KEY]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}sk-ant-[A-Za-z0-9_-]{{20,}}{_ASCII_BOUNDARY_R}"), "[REDACTED_ANTHROPIC_API_KEY]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}(?:sk|rk)_live_[0-9a-zA-Z]{{24,}}{_ASCII_BOUNDARY_R}"), "[REDACTED_STRIPE_KEY]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}pypi-[A-Za-z0-9_-]{{50,}}{_ASCII_BOUNDARY_R}"), "[REDACTED_PYPI_TOKEN]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}hf_[A-Za-z0-9]{{30,}}{_ASCII_BOUNDARY_R}"), "[REDACTED_HF_TOKEN]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}npm_[A-Za-z0-9]{{36}}{_ASCII_BOUNDARY_R}"), "[REDACTED_NPM_TOKEN]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}glpat-[0-9a-zA-Z\-_]{{20,}}{_ASCII_BOUNDARY_R}"), "[REDACTED_GITLAB_TOKEN]"),
+    (re.compile(rf"{_ASCII_BOUNDARY_L}SG\.[A-Za-z0-9_-]{{22}}\.[A-Za-z0-9_-]{{43}}{_ASCII_BOUNDARY_R}"), "[REDACTED_SENDGRID_KEY]"),
     (
         re.compile(r"https://oapi\.dingtalk\.com/robot/send\?access_token=[0-9a-f]{64}"),
         "https://oapi.dingtalk.com/robot/send?access_token=[REDACTED_DINGTALK_TOKEN]",
@@ -439,7 +442,9 @@ def redact_push_protection_secrets(text: str) -> str:
 
 
 _CREDENTIAL_URL_RE = re.compile(r"https?://[^/\s:@]+:[^/\s@]+@|https?://[^/\s@]*(?:token|auth|pat)[^/\s@]*@", re.IGNORECASE)
-_TOKEN_SECRET_RE = re.compile(r"(?:ghp_[A-Za-z0-9_]{10,}|github_pat_[A-Za-z0-9_]{10,}|gho_[A-Za-z0-9_]{10,}|ghu_[A-Za-z0-9_]{10,}|ghs_[A-Za-z0-9_]{10,})")
+_TOKEN_SECRET_RE = re.compile(
+    rf"{_ASCII_BOUNDARY_L}(?:ghp_[A-Za-z0-9_]{{10,}}|github_pat_[A-Za-z0-9_]{{10,}}|gho_[A-Za-z0-9_]{{10,}}|ghu_[A-Za-z0-9_]{{10,}}|ghs_[A-Za-z0-9_]{{10,}}){_ASCII_BOUNDARY_R}"
+)
 
 
 def _rule_name_from_replacement(replacement: str) -> str:
