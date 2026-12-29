@@ -1210,3 +1210,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: w3nx1z1.github.io
+    author: w3nx1z1
+    blog_name: w3nx1z1
+    blog_url: https://w3nx1z1.github.io/
+    rss: https://w3nx1z1.github.io/atom.xml
+    sitemap: https://w3nx1z1.github.io/sitemap.xml
+    archives_url: https://w3nx1z1.github.io/archives/
+    framework: hexo-butterfly
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
