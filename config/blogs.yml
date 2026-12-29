@@ -1222,3 +1222,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: z3n1th1.com
+    author: Z3n1th
+    blog_name: Z3n1th Blog
+    blog_url: https://z3n1th1.com/
+    rss: https://z3n1th1.com/index.xml
+    sitemap: https://z3n1th1.com/sitemap.xml
+    archives_url: https://z3n1th1.com/archives/
+    framework: hugo-fixit
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
