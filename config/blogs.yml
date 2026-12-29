@@ -1762,3 +1762,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: fault123.github.io
+    author: fault123
+    blog_name: fault's blog - 风起青萍末，云梦烟水间
+    blog_url: https://fault123.github.io/
+    rss: https://fault123.github.io/atom.xml
+    sitemap: ''
+    archives_url: https://fault123.github.io/archives/
+    framework: hexo-next
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true

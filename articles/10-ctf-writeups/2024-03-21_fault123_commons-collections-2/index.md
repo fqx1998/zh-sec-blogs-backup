@@ -1,0 +1,83 @@
+---
+title: commons-collections 2
+author: fault123
+blog_name: fault's blog - 风起青萍末，云梦烟水间
+blog_url: https://fault123.github.io/
+source_url: https://fault123.github.io/2024/03/21/commons-collections%202
+published_at: '2024-03-21'
+archived_at: '2026-12-29'
+category: 10-ctf-writeups
+tags:
+- 总结 1
+- 年终总结 1
+- 比赛wp 4
+- 渗透测试 4
+- Web 2
+- Java各种注入 1
+- Java 10
+- 春秋云境 3
+- IOT 1
+- 域相关 4
+- 日常 1
+- Crypto 2
+summary: 终于！！！绕了一大圈终于过来力！！！ CC2它其实是没有走TrAXFilter的这里 的实例化，而是尝试用InvokerTransformer去调用了 我们使用invokerTransformer方法调用代码如下 1InvokerTransformer
+  invokerTransformer = n
+license: 版权归原作者所有
+content_hash: sha256:a32432c69129b87f79aa8b7c5a085f0ccaeea0a010bb3c8bc69c59058cbcffee
+---
+
+> **原文标题**：commons-collections 2
+> **作者 / 博客**：fault123（[fault's blog - 风起青萍末，云梦烟水间](https://fault123.github.io/)）
+> **原文链接**：<https://fault123.github.io/2024/03/21/commons-collections%202>
+> **发布日期**：2024-03-21 ｜ **归档日期**：2026-12-29
+> **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。
+
+---
+
+终于！！！绕了一大圈终于过来力！！！
+CC2它其实是没有走TrAXFilter的这里
+
+![image.png](./images/01.webp)
+
+的实例化，而是尝试用InvokerTransformer去调用了
+我们使用invokerTransformer方法调用代码如下
+
+```java
+InvokerTransformer invokerTransformer = new InvokerTransformer<>("newTransformer",new Class[]{},new Object[]{});
+```
+
+后面的就还和CC4一样
+但当我运行的时候说没有这个类，所以我考虑是template没有传进去
+最后看了别人的说要在add那里加上templates，而且第一个必须是templates
+我进行了一个调试
+当我们还是用add1和2的时候我们跟进去看看
+走到heapify
+
+![image.png](./images/02.webp)
+
+compare方法
+
+![image.png](./images/03.webp)
+
+找到原因了，因为它需要在这里调用它的method，而我们传的是数字，所以这里变成了这样
+
+![image.png](./images/04.webp)
+
+而当我们将1和2改成template后我们追到这里看看吧
+compare方法
+
+![image.png](./images/05.webp)
+
+![image.png](./images/06.webp)
+
+我们会发现这里加载到了TemplatesImpl，而之所以第一个必须要是templates的原因是如果第一次就加载不到，那么它就会抛出异常。
+那为什么我们刚才在调CC4的时候这里是1和2就可以呢，我们接着去对比调试
+compare方法
+
+![image.png](./images/07.webp)
+
+看吧，它这里调用的是ChainedTransformer方法而不是我们CC2中调用的InvokerTransformer方法，所以不用担心类加载不到，加add的原因仅仅是为了绕过这里的if
+
+![image.png](./images/08.webp)
+
+而我们CC2中这样设置一方面是为了绕过if，另一方面则是为了加载类。
