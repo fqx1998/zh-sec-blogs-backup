@@ -1,0 +1,172 @@
+---
+title: Windows - 线程同步
+author: Rvn0xsy
+blog_name: 倾旋的博客
+blog_url: https://payloads.online/
+source_url: https://payloads.online/archivers/2018-12-20/Windows-CriticalSection
+published_at: '2018-12-20'
+archived_at: '2026-12-29'
+category: 80-dev-ops
+tags:
+- C/C++
+summary: "0x00 线程基础 每个线程的堆栈空间不同，在\b多线程执行时，可以互不干扰的运行，但是全局变量保存在全局区，当多个线程读写全局变量时，由于读写操作不是原子的，会发生程序错乱。 为什么不是原子？ 当自增、自减时，需要两行汇编指令，而CPU线程调度的最小单位是一行汇编指令，所以当某个值自增时，操作\b\
+  就不是原子的。 为了保证..."
+license: 版权归原作者所有
+content_hash: sha256:58ab343e59c6f0fb79cc589b69c0a9807ce6e1078e229c174182e0dd9946d947
+---
+
+> **原文标题**：Windows - 线程同步
+> **作者 / 博客**：Rvn0xsy（[倾旋的博客](https://payloads.online/)）
+> **原文链接**：<https://payloads.online/archivers/2018-12-20/Windows-CriticalSection>
+> **发布日期**：2018-12-20 ｜ **归档日期**：2026-12-29
+> **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。
+
+---
+
+2018.12.20·
+倾旋
+
+本文目录
+
+- - [0x00 线程基础](#0x00-线程基础)
+    - [为什么不是原子？](#为什么不是原子)
+  - [0x01 令牌线程同步](#0x01-令牌线程同步)
+  - [0x02 令牌API](#0x02-令牌api)
+  - [0x03 互斥体](#0x03-互斥体)
+    - [创建互斥体](#创建互斥体)
+
+## 0x00 线程基础
+
+每个线程的堆栈空间不同，在多线程执行时，可以互不干扰的运行，但是全局变量保存在全局区，当多个线程读写全局变量时，由于读写操作不是原子的，会发生程序错乱。
+
+### 为什么不是原子？
+
+当自增、自减时，需要两行汇编指令，而CPU线程调度的最小单位是一行汇编指令，所以当某个值自增时，操作就不是原子的。
+
+为了保证多线程读写全局变量达到同步，可以使用临界区技术，Windows正是实现了这个技术，提供了对应的API。
+
+## 0x01 令牌线程同步
+
+代码：
+
+```c
+// ConsoleApplication2.cpp : 定义控制台应用程序的入口点。
+//
+#include "stdafx.h"
+#include <iostream>
+#include <Windows.h>
+
+DWORD num = 100;
+CRITICAL_SECTION cs;
+
+DWORD WINAPI ThreadPro1() {
+	EnterCriticalSection(&cs);
+	while (num > 0) {
+		std::wcout << "Thread num :" << num << " Thread ID :" << GetCurrentThreadId() << std::endl;
+		num--;
+	}
+	LeaveCriticalSection(&cs);
+	return 10;
+}
+
+DWORD WINAPI ThreadPro2() {
+	EnterCriticalSection(&cs);
+	while (num > 0) {
+		std::wcout << "Thread num :" << num << " Thread ID :" << GetCurrentThreadId() << std::endl;
+		num--;
+	}
+	LeaveCriticalSection(&cs);
+	return 10;
+}
+
+int _tmain()
+{
+	HANDLE hThread[2];
+	InitializeCriticalSection(&cs);
+	hThread[0] = CreateThread(NULL, 0,(PTHREAD_START_ROUTINE) ThreadPro1, NULL, 0, NULL);
+	hThread[1] = CreateThread(NULL, 0, (PTHREAD_START_ROUTINE)ThreadPro2, NULL, 0, NULL);
+	WaitForMultipleObjects(2, hThread, TRUE,INFINITE);
+	std::wprintf(TEXT("Success ... \n"));
+	system("pause");
+    return 0;
+
+}
+```
+
+## 0x02 令牌API
+
+```
+CRITICAL_SECTION cs; // 创建临界区变量
+InitializeCriticalSection(CRITICAL_SECTION *); // 初始化临界区变量
+EnterCriticalSection(CRITICAL_SECTION *);//获取临界区变量
+LeaveCriticalSection(CRITICAL_SECTION *);//离开临界区
+```
+
+## 0x03 互斥体
+
+CRITICAL_SECTION是在进程的虚拟内存空间的一种锁，互斥体（Mutex）是用于内核级资源（内核空间）的线程同步锁，如：跨进程间的读写内核级资源。
+
+### 创建互斥体
+
+```c
+HANDLE hMutex = CreateMutex(NULL, FALSE, TEXT("hello"));
+/*
+	if (GetLastError() == ERROR_ALREADY_EXISTS) {
+		std::wcout << "Allready exists Mutex ..." << std::endl;
+		system("pause");
+		return 0;
+	}
+*/
+```
+
+函数原型：
+
+```
+HANDLE WINAPI CreateMutex(
+  _In_opt_ LPSECURITY_ATTRIBUTES lpMutexAttributes,
+  _In_     BOOL                  bInitialOwner,
+  _In_opt_ LPCTSTR               lpName
+);
+```
+
+- lpMutexAttributes 安全描述符
+- bInitialOwner 如果为TRUE则只对当前进程的内存空间有效，如果为FALSE，则对内核空间有效（系统全局）。
+- lpName 内核对象名称
+
+**多个进程要使用同一个互斥体时，内核对象的名称必须相同。**
+
+当互斥体已经被创建时，在其他进程中或在当前进程中调用`CreateMutex`，使用`GetLastError`可以捕获到`ERROR_ALREADY_EXISTS`常量。通过判断`ERROR_ALREADY_EXISTS`就可以知道当前进程有没有另外一个相同的进程了。
+
+源代码：
+
+```c
+// ConsoleApplication2.cpp : 定义控制台应用程序的入口点。
+//
+#include "stdafx.h"
+#include <iostream>
+#include <Windows.h>
+
+int _tmain()
+{
+	HANDLE hMutex = CreateMutex(NULL, FALSE, TEXT("hello"));
+	if (GetLastError() == ERROR_ALREADY_EXISTS) {
+		std::wcout << "Allready exists Mutex ..." << std::endl;
+		system("pause");
+		return 0;
+	}
+	WaitForSingleObject(hMutex, INFINITE);
+
+	for (INT i = 0; i < 10; i++)
+	{
+		Sleep(1000);
+		std::wcout << GetCurrentProcessId() << ":" << i << std::endl;
+	}
+	ReleaseMutex(hMutex);
+	std::wprintf(TEXT("Success ... \n"));
+	system("pause");
+    return 0;
+
+}
+```
+
+[←Windows - 内存管理](https://payloads.online/archivers/2018-12-21/1/)[Windows 文件映射→](https://payloads.online/archivers/2018-12-20/windows-FileMapping/)
