@@ -1666,3 +1666,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: aecous.github.io
+    author: aecous
+    blog_name: Prove yourself
+    blog_url: https://aecous.github.io/
+    rss: ''
+    sitemap: ''
+    archives_url: https://aecous.github.io/archives/
+    framework: hexo
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
