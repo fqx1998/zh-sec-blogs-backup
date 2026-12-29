@@ -9,9 +9,9 @@
 ## 收录概览
 
 <!-- STATS:START -->
-- **已归档文章**：3099 篇
-- **已收录独立博主**：89 位
-- **覆盖技术标签**：900 个
+- **已归档文章**：5749 篇
+- **已收录独立博主**：113 位
+- **覆盖技术标签**：1397 个
 - **索引更新时间**：2026-12-29
 <!-- STATS:END -->
 
@@ -31,18 +31,18 @@
 <!-- CATEGORIES:START -->
 | 分类目录 | 安全领域 | 收录篇数 | 覆盖范围 |
 | :--- | :--- | :---: | :--- |
-| [`01-web-security`](articles/01-web-security/) | Web 安全 | 660 | 漏洞原理、Java/PHP/Python/Node 安全、反序列化、WAF 绕过、内存马 |
-| [`02-redteam-intranet`](articles/02-redteam-intranet/) | 红队与内网渗透 | 229 | AD 域渗透、横向移动、权限维持、免杀 Bypass AV/EDR、C2 与代理隧道 |
-| [`03-binary-reverse`](articles/03-binary-reverse/) | 二进制与逆向工程 | 208 | Pwn、Windows/Linux 逆向、恶意样本分析、内核安全与提权 |
-| [`04-vuln-research`](articles/04-vuln-research/) | 漏洞挖掘与分析 | 117 | CVE 复现、0day/Nday 分析、Fuzzing、中间件/组件/浏览器漏洞 |
-| [`05-code-audit`](articles/05-code-audit/) | 代码审计 | 44 | Java/PHP/Go/C++/Rust/JS 代码审计方法论与实战案例 |
-| [`06-cloud-container`](articles/06-cloud-container/) | 云原生与基础设施 | 67 | Kubernetes/Docker 逃逸、云 IAM/AK 利用、虚拟化与供应链安全 |
-| [`07-blueteam-defense`](articles/07-blueteam-defense/) | 蓝队防守与应急响应 | 27 | 溯源取证、威胁狩猎、检测规则、HIDS/WAF 与应急实战 |
-| [`08-mobile-iot`](articles/08-mobile-iot/) | 移动与物联网安全 | 35 | Android/iOS App 逆向与安全、固件提取分析、车联网/工控安全 |
-| [`09-ai-llm-security`](articles/09-ai-llm-security/) | AI 与大模型安全 | 39 | Prompt 注入、Agent 安全、MCP/工具链安全、AI 辅助漏洞研究 |
-| [`10-ctf-writeups`](articles/10-ctf-writeups/) | CTF 与靶场实战 | 667 | 高质量个人 Writeup、靶机复盘与解题思路沉淀 |
-| [`11-tools-engineering`](articles/11-tools-engineering/) | 安全开发与工具 | 25 | 自研安全工具设计、扫描器/代理原理、自动化攻防工程 |
-| [`99-uncategorized`](articles/99-uncategorized/) | 待整理 / 综合随笔 | 981 | 尚未归类的文章与安全行业思考随笔 |
+| [`01-web-security`](articles/01-web-security/) | Web 安全 | 1019 | 漏洞原理、Java/PHP/Python/Node 安全、反序列化、WAF 绕过、内存马 |
+| [`02-redteam-intranet`](articles/02-redteam-intranet/) | 红队与内网渗透 | 362 | AD 域渗透、横向移动、权限维持、免杀 Bypass AV/EDR、C2 与代理隧道 |
+| [`03-binary-reverse`](articles/03-binary-reverse/) | 二进制与逆向工程 | 435 | Pwn、Windows/Linux 逆向、恶意样本分析、内核安全与提权 |
+| [`04-vuln-research`](articles/04-vuln-research/) | 漏洞挖掘与分析 | 238 | CVE 复现、0day/Nday 分析、Fuzzing、中间件/组件/浏览器漏洞 |
+| [`05-code-audit`](articles/05-code-audit/) | 代码审计 | 88 | Java/PHP/Go/C++/Rust/JS 代码审计方法论与实战案例 |
+| [`06-cloud-container`](articles/06-cloud-container/) | 云原生与基础设施 | 126 | Kubernetes/Docker 逃逸、云 IAM/AK 利用、虚拟化与供应链安全 |
+| [`07-blueteam-defense`](articles/07-blueteam-defense/) | 蓝队防守与应急响应 | 45 | 溯源取证、威胁狩猎、检测规则、HIDS/WAF 与应急实战 |
+| [`08-mobile-iot`](articles/08-mobile-iot/) | 移动与物联网安全 | 75 | Android/iOS App 逆向与安全、固件提取分析、车联网/工控安全 |
+| [`09-ai-llm-security`](articles/09-ai-llm-security/) | AI 与大模型安全 | 61 | Prompt 注入、Agent 安全、MCP/工具链安全、AI 辅助漏洞研究 |
+| [`10-ctf-writeups`](articles/10-ctf-writeups/) | CTF 与靶场实战 | 1391 | 高质量个人 Writeup、靶机复盘与解题思路沉淀 |
+| [`11-tools-engineering`](articles/11-tools-engineering/) | 安全开发与工具 | 32 | 自研安全工具设计、扫描器/代理原理、自动化攻防工程 |
+| [`99-uncategorized`](articles/99-uncategorized/) | 待整理 / 综合随笔 | 1877 | 尚未归类的文章与安全行业思考随笔 |
 <!-- CATEGORIES:END -->
 
 ---
@@ -52,6 +52,7 @@
 <!-- RECENT:START -->
 | 发布日期 | 文章标题 | 博主 | 分类 | 原文 |
 | :---: | :--- | :--- | :--- | :---: |
+| 2026-12-31 | [我的 2026 年度总结](articles/99-uncategorized/2026-12-31_Ner0p1r_%E6%88%91%E7%9A%84-2026-%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/index.md) | Ner0p1r | `99-uncategorized` | [原链](https://iloli.moe/posts/my-2026) |
 | 2026-12-29 | [项目 · 渡劫博客](articles/99-uncategorized/2026-12-29_dujie_%E9%A1%B9%E7%9B%AE-%E6%B8%A1%E5%8A%AB%E5%8D%9A%E5%AE%A2/index.md) | dujie | `99-uncategorized` | [原链](https://blog.dujie.cc/projects) |
 | 2026-12-29 | [面经搜集](articles/99-uncategorized/2026-12-29_D05TL3_%E9%9D%A2%E7%BB%8F%E6%90%9C%E9%9B%86/index.md) | D05TL3 | `99-uncategorized` | [原链](https://ml-hacker.github.io/posts/%E9%9D%A2%E7%BB%8F%E6%90%9C%E9%9B%86) |
 | 2026-12-29 | [输入表隐藏的手工实现](articles/02-redteam-intranet/2026-12-29_le4f_%E8%BE%93%E5%85%A5%E8%A1%A8%E9%9A%90%E8%97%8F%E7%9A%84%E6%89%8B%E5%B7%A5%E5%AE%9E%E7%8E%B0/index.md) | le4f | `02-redteam-intranet` | [原链](https://le4f.net/post/post/hidden-import-table) |
@@ -71,7 +72,6 @@
 | 2026-12-29 | [深入浅出-Hash长度拓展攻击](articles/99-uncategorized/2026-12-29_D05TL3_%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BA-Hash%E9%95%BF%E5%BA%A6%E6%8B%93%E5%B1%95%E6%94%BB%E5%87%BB/index.md) | D05TL3 | `99-uncategorized` | [原链](https://ml-hacker.github.io/posts/%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BA-hash%E9%95%BF%E5%BA%A6%E6%8B%93%E5%B1%95%E6%94%BB%E5%87%BB) |
 | 2026-12-29 | [浅谈数据安全-联邦安全威胁（下）](articles/99-uncategorized/2026-12-29_n1tro_%E6%B5%85%E8%B0%88%E6%95%B0%E6%8D%AE%E5%AE%89%E5%85%A8-%E8%81%94%E9%82%A6%E5%AE%89%E5%85%A8%E5%A8%81%E8%83%81-%E4%B8%8B/index.md) | n1tro | `99-uncategorized` | [原链](https://www.n1tro.site/data-security/52.html) |
 | 2026-12-29 | [浅谈数据安全-联邦安全威胁（上）](articles/09-ai-llm-security/2026-12-29_n1tro_%E6%B5%85%E8%B0%88%E6%95%B0%E6%8D%AE%E5%AE%89%E5%85%A8-%E8%81%94%E9%82%A6%E5%AE%89%E5%85%A8%E5%A8%81%E8%83%81-%E4%B8%8A/index.md) | n1tro | `09-ai-llm-security` | [原链](https://www.n1tro.site/data-security/51.html) |
-| 2026-12-29 | [浅谈BashFuck](articles/99-uncategorized/2026-12-29_D05TL3_%E6%B5%85%E8%B0%88BashFuck/index.md) | D05TL3 | `99-uncategorized` | [原链](https://ml-hacker.github.io/posts/%E6%B5%85%E8%B0%88bashfuck) |
 <!-- RECENT:END -->
 
 ---
