@@ -1354,3 +1354,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: blog.0ran9e.cn
+    author: 0raN9e
+    blog_name: 0raN9e's Blog
+    blog_url: https://blog.0ran9e.cn/
+    rss: https://blog.0ran9e.cn/index.xml
+    sitemap: https://blog.0ran9e.cn/sitemap.xml
+    archives_url: https://blog.0ran9e.cn/archives/
+    framework: hugo-papermod
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
