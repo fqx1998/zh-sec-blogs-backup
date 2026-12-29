@@ -1150,3 +1150,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: bestwing.me
+    author: Swing
+    blog_name: Swings' Blog 浮生若梦
+    blog_url: https://bestwing.me/
+    rss: https://bestwing.me/atom.xml
+    sitemap: https://bestwing.me/sitemap.xml
+    archives_url: https://bestwing.me/archives/
+    framework: hexo-next
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
