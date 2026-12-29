@@ -1618,3 +1618,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: luokuang1.github.io
+    author: luokuang
+    blog_name: luokuang的博客
+    blog_url: https://luokuang1.github.io/
+    rss: https://luokuang1.github.io/atom.xml
+    sitemap: ''
+    archives_url: https://luokuang1.github.io/archives/
+    framework: hexo-next
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
