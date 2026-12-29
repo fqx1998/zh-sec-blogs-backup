@@ -1498,3 +1498,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: lwwww.top
+    author: Lwwww
+    blog_name: Lwwww's Blog
+    blog_url: https://lwwww.top/
+    rss: ''
+    sitemap: ''
+    archives_url: https://lwwww.top/archives/
+    framework: hexo
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
