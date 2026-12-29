@@ -1318,3 +1318,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: zeroqing.com
+    author: zeroqing
+    blog_name: ZeroQing's blog
+    blog_url: https://www.zeroqing.com/
+    rss: ''
+    sitemap: https://www.zeroqing.com/sitemap.xml
+    archives_url: ''
+    framework: wordpress
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
