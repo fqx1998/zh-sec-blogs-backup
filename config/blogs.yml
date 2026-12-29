@@ -1858,3 +1858,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: yring-me.com
+    author: yring
+    blog_name: yring
+    blog_url: https://yring-me.com/
+    rss: ''
+    sitemap: ''
+    archives_url: https://yring-me.com/archives/
+    framework: hexo-fluid
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
