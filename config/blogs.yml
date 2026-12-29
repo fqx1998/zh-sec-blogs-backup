@@ -1138,3 +1138,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: xia0ji233.pro
+    author: xia0ji233
+    blog_name: xia0ji233's blog
+    blog_url: https://xia0ji233.pro/
+    rss: https://xia0ji233.pro/atom.xml
+    sitemap: https://xia0ji233.pro/sitemap.xml
+    archives_url: https://xia0ji233.pro/archives/
+    framework: hexo-butterfly
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
