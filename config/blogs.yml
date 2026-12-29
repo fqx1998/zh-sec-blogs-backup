@@ -1174,3 +1174,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: s1nec-1o.github.io
+    author: s1nec-1o
+    blog_name: S1nec-1o's B1og
+    blog_url: https://s1nec-1o.github.io/
+    rss: https://s1nec-1o.github.io/atom.xml
+    sitemap: https://s1nec-1o.github.io/sitemap.xml
+    archives_url: https://s1nec-1o.github.io/archives/
+    framework: hexo-next
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
