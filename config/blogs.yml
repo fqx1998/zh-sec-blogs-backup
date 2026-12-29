@@ -1414,3 +1414,15 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: imi-imiab.com
+    author: imi-imiab
+    blog_name: undefined
+    blog_url: https://imi-imiab.com/
+    rss: https://imi-imiab.com/atom.xml
+    sitemap: https://imi-imiab.com/sitemap.xml
+    archives_url: https://imi-imiab.com/archives/
+    framework: hexo-next
+    focus:
+      - 网络安全
+    license: 版权归原作者所有
+    allow_archive: true
