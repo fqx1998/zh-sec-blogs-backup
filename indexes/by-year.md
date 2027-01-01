@@ -2,25 +2,21 @@
 
 > 本文件由 `scripts/build_index.py` 自动生成，请勿手动编辑。
 
-## 2027（9 篇）
+## 2027（5 篇）
 
-- `2027-01-01` [ＲＳＳ](../articles/99-uncategorized/2027-01-01_inkss_post/index.md) — **inkss**（`99-uncategorized`）
-- `2027-01-01` [项目](../articles/99-uncategorized/2027-01-01_D05TL3_%E9%A1%B9%E7%9B%AE/index.md) — **D05TL3**（`99-uncategorized`）
-- `2027-01-01` [赞助](../articles/99-uncategorized/2027-01-01_Rvn0xsy_%E8%B5%9E%E5%8A%A9/index.md) — **Rvn0xsy**（`99-uncategorized`）
-- `2027-01-01` [Projects](../articles/02-redteam-intranet/2027-01-01_Rvn0xsy_Projects/index.md) — **Rvn0xsy**（`02-redteam-intranet`）
 - `2027-01-01` [MinerU 4.5 把复杂文档拆成 Agent 能直接读的 Markdown](../articles/80-dev-ops/2027-01-01_dujie-dujie-cc_MinerU-4-5-%E6%8A%8A%E5%A4%8D%E6%9D%82%E6%96%87%E6%A1%A3%E6%8B%86%E6%88%90-Agent-%E8%83%BD%E7%9B%B4%E6%8E%A5%E8%AF%BB%E7%9A%84-Markdown/index.md) — **dujie (dujie.cc)**（`80-dev-ops`）
 - `2027-01-01` [Csome - Blog](../articles/10-ctf-writeups/2027-01-01_Csome_Csome-Blog/index.md) — **Csome**（`10-ctf-writeups`）
 - `2027-01-01` [Csome - Blog](../articles/10-ctf-writeups/2027-01-01_Csome_Csome-Blog-0817a4/index.md) — **Csome**（`10-ctf-writeups`）
 - `2027-01-01` [2026 年度总结](../articles/81-essays-life/2027-01-01_D05TL3_2026-%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/index.md) — **D05TL3**（`81-essays-life`）
 - `2027-01-01` [192GB 内存塞进 2.5 升机箱，天钡 NEX S 预售 39999 元](../articles/99-uncategorized/2027-01-01_dujie-dujie-cc_192GB-%E5%86%85%E5%AD%98%E5%A1%9E%E8%BF%9B-2-5-%E5%8D%87%E6%9C%BA%E7%AE%B1-%E5%A4%A9%E9%92%A1-NEX-S-%E9%A2%84%E5%94%AE-39999-%E5%85%83/index.md) — **dujie (dujie.cc)**（`99-uncategorized`）
 
-## 2026（1247 篇）
+## 2026（1228 篇）
 
 - `2026-12-31` [记录2026](../articles/81-essays-life/2026-12-31_s1mh0_%E8%AE%B0%E5%BD%952026/index.md) — **s1mh0**（`81-essays-life`）
 - `2026-12-31` [浮生半刻写过屎山代码鉴定器，如今仓库评分已经反了过来](../articles/80-dev-ops/2026-12-31_dujie-dujie-cc_%E6%B5%AE%E7%94%9F%E5%8D%8A%E5%88%BB%E5%86%99%E8%BF%87%E5%B1%8E%E5%B1%B1%E4%BB%A3%E7%A0%81%E9%89%B4%E5%AE%9A%E5%99%A8-%E5%A6%82%E4%BB%8A%E4%BB%93%E5%BA%93%E8%AF%84%E5%88%86%E5%B7%B2%E7%BB%8F%E5%8F%8D%E4%BA%86%E8%BF%87%E6%9D%A5/index.md) — **dujie (dujie.cc)**（`80-dev-ops`）
 - `2026-12-31` [小白的 AI 入门笔记-走进开源大语言模型](../articles/99-uncategorized/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E8%B5%B0%E8%BF%9B%E5%BC%80%E6%BA%90%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/index.md) — **fushuling**（`99-uncategorized`）
 - `2026-12-31` [小白的 AI 入门笔记-语言模型基础](../articles/99-uncategorized/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/index.md) — **fushuling**（`99-uncategorized`）
-- `2026-12-31` [小白的 AI 入门笔记-监督微调](../articles/14-hardware-iot-ics/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83/index.md) — **fushuling**（`14-hardware-iot-ics`）
+- `2026-12-31` [小白的 AI 入门笔记-监督微调](../articles/80-dev-ops/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83/index.md) — **fushuling**（`80-dev-ops`）
 - `2026-12-31` [小白的 AI 入门笔记-深度学习基础](../articles/80-dev-ops/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80/index.md) — **fushuling**（`80-dev-ops`）
 - `2026-12-31` [小白的 AI 入门笔记-大语言模型的预训练与后训练](../articles/80-dev-ops/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E9%A2%84%E8%AE%AD%E7%BB%83%E4%B8%8E%E5%90%8E%E8%AE%AD%E7%BB%83/index.md) — **fushuling**（`80-dev-ops`）
 - `2026-12-31` [小白的 AI 入门笔记-Transformer 架构](../articles/80-dev-ops/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-Transformer-%E6%9E%B6%E6%9E%84/index.md) — **fushuling**（`80-dev-ops`）
@@ -521,7 +517,6 @@
 - `2026-11-21` [收录等了三个月没动静，我把 520691.xyz 扔了](../articles/99-uncategorized/2026-11-21_dujie-dujie-cc_%E6%94%B6%E5%BD%95%E7%AD%89%E4%BA%86%E4%B8%89%E4%B8%AA%E6%9C%88%E6%B2%A1%E5%8A%A8%E9%9D%99-%E6%88%91%E6%8A%8A-520691-xyz-%E6%89%94%E4%BA%86/index.md) — **dujie (dujie.cc)**（`99-uncategorized`）
 - `2026-11-21` [换域名这一周，我把能踩的坑踩了个遍](../articles/80-dev-ops/2026-11-21_dujie-dujie-cc_%E6%8D%A2%E5%9F%9F%E5%90%8D%E8%BF%99%E4%B8%80%E5%91%A8-%E6%88%91%E6%8A%8A%E8%83%BD%E8%B8%A9%E7%9A%84%E5%9D%91%E8%B8%A9%E4%BA%86%E4%B8%AA%E9%81%8D/index.md) — **dujie (dujie.cc)**（`80-dev-ops`）
 - `2026-11-21` [换域名后怎么保住收录：sitemap、IndexNow 和 301 一套打法](../articles/80-dev-ops/2026-11-21_dujie-dujie-cc_%E6%8D%A2%E5%9F%9F%E5%90%8D%E5%90%8E%E6%80%8E%E4%B9%88%E4%BF%9D%E4%BD%8F%E6%94%B6%E5%BD%95-sitemap-IndexNow-%E5%92%8C-301-%E4%B8%80%E5%A5%97%E6%89%93%E6%B3%95/index.md) — **dujie (dujie.cc)**（`80-dev-ops`）
-- `2026-11-21` [RustDesk 自编译版本：预置服务器配置](../articles/08-mobile-security/2026-11-21_inkss_RustDesk-%E8%87%AA%E7%BC%96%E8%AF%91%E7%89%88%E6%9C%AC-%E9%A2%84%E7%BD%AE%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%85%8D%E7%BD%AE-486bac/index.md) — **inkss**（`08-mobile-security`）
 - `2026-11-21` [二进制Fuzz 模糊测试技术记](../articles/04-vuln-research/2026-11-21_vstral_%E4%BA%8C%E8%BF%9B%E5%88%B6Fuzz-%E6%A8%A1%E7%B3%8A%E6%B5%8B%E8%AF%95%E6%8A%80%E6%9C%AF%E8%AE%B0/index.md) — **vstral**（`04-vuln-research`）
 - `2026-11-21` [RustDesk 自编译版本：预置服务器配置](../articles/08-mobile-security/2026-11-21_inkss_RustDesk-%E8%87%AA%E7%BC%96%E8%AF%91%E7%89%88%E6%9C%AC-%E9%A2%84%E7%BD%AE%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%85%8D%E7%BD%AE/index.md) — **inkss**（`08-mobile-security`）
 - `2026-11-20` [改一次崩一次：AI 上下文污染的诊断与止损](../articles/99-uncategorized/2026-11-20_dujie-dujie-cc_%E6%94%B9%E4%B8%80%E6%AC%A1%E5%B4%A9%E4%B8%80%E6%AC%A1-AI-%E4%B8%8A%E4%B8%8B%E6%96%87%E6%B1%A1%E6%9F%93%E7%9A%84%E8%AF%8A%E6%96%AD%E4%B8%8E%E6%AD%A2%E6%8D%9F/index.md) — **dujie (dujie.cc)**（`99-uncategorized`）
@@ -822,9 +817,6 @@
 - `2026-05-11` [ACTF 2026 - badgate](../articles/10-ctf-writeups/2026-05-11_RocketDev_ACTF-2026-badgate/index.md) — **RocketDev**（`10-ctf-writeups`）
 - `2026-05-11` [WebLogic T3反序列化](../articles/01-web-security/2026-05-11_wanth3f1ag_WebLogic-T3%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) — **wanth3f1ag**（`01-web-security`）
 - `2026-05-11` [Facebook CTF2019wp](../articles/10-ctf-writeups/2026-05-11_wanth3f1ag_Facebook-CTF2019wp/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
-- `2026-05-10` [RedTeam 常用端口总结](../articles/02-redteam-intranet/2026-05-10_zeroqing_RedTeam-%E5%B8%B8%E7%94%A8%E7%AB%AF%E5%8F%A3%E6%80%BB%E7%BB%93-cf6f2d/index.md) — **zeroqing**（`02-redteam-intranet`）
-- `2026-05-10` [Linux 常用操作命令 1](../articles/99-uncategorized/2026-05-10_zeroqing_Linux-%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E5%91%BD%E4%BB%A4-1-f445b2/index.md) — **zeroqing**（`99-uncategorized`）
-- `2026-05-10` [Docker技术的介绍及其常用命令](../articles/80-dev-ops/2026-05-10_zeroqing_Docker%E6%8A%80%E6%9C%AF%E7%9A%84%E4%BB%8B%E7%BB%8D%E5%8F%8A%E5%85%B6%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4-2327c9/index.md) — **zeroqing**（`80-dev-ops`）
 - `2026-05-10` [RedTeam 常用端口总结](../articles/02-redteam-intranet/2026-05-10_zeroqing_RedTeam-%E5%B8%B8%E7%94%A8%E7%AB%AF%E5%8F%A3%E6%80%BB%E7%BB%93/index.md) — **zeroqing**（`02-redteam-intranet`）
 - `2026-05-10` [POCSAG 协议考古 - 硬件实现](../articles/80-dev-ops/2026-05-10_virusdefender_POCSAG-%E5%8D%8F%E8%AE%AE%E8%80%83%E5%8F%A4-%E7%A1%AC%E4%BB%B6%E5%AE%9E%E7%8E%B0/index.md) — **virusdefender**（`80-dev-ops`）
 - `2026-05-10` [Next SIG \| 内网穿透与虚拟组网](../articles/02-redteam-intranet/2026-05-10_seandictionary_Next-SIG-%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F%E4%B8%8E%E8%99%9A%E6%8B%9F%E7%BB%84%E7%BD%91/index.md) — **seandictionary**（`02-redteam-intranet`）
@@ -887,7 +879,6 @@
 - `2026-05-01` [内网信息收集](../articles/02-redteam-intranet/2026-05-01_zsm_%E5%86%85%E7%BD%91%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/index.md) — **zsm**（`02-redteam-intranet`）
 - `2026-05-01` [POCSAG 协议考古 - 协议基本格式](../articles/99-uncategorized/2026-05-01_virusdefender_POCSAG-%E5%8D%8F%E8%AE%AE%E8%80%83%E5%8F%A4-%E5%8D%8F%E8%AE%AE%E5%9F%BA%E6%9C%AC%E6%A0%BC%E5%BC%8F/index.md) — **virusdefender**（`99-uncategorized`）
 - `2026-05-01` [2026腾讯游戏安全技术竞赛PC决赛分析报告](../articles/03-binary-reverse/2026-05-01_Liv_2026%E8%85%BE%E8%AE%AF%E6%B8%B8%E6%88%8F%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E7%AB%9E%E8%B5%9BPC%E5%86%B3%E8%B5%9B%E5%88%86%E6%9E%90%E6%8A%A5%E5%91%8A/index.md) — **Liv**（`03-binary-reverse`）
-- `2026-04-30` [【漏洞exp】Copy Fail（CVE-2026-31431）Linux本地提权漏洞](../articles/04-vuln-research/2026-04-30_zeroqing_%E6%BC%8F%E6%B4%9Eexp-Copy-Fail-CVE-2026-31431-Linux%E6%9C%AC%E5%9C%B0%E6%8F%90%E6%9D%83%E6%BC%8F%E6%B4%9E-cee1a7/index.md) — **zeroqing**（`04-vuln-research`）
 - `2026-04-30` [从0到1的llvm学习 (5) 简易VMP开发](../articles/03-binary-reverse/2026-04-30_%E4%B8%A4%E5%8F%AA%E7%BE%8A_%E4%BB%8E0%E5%88%B01%E7%9A%84llvm%E5%AD%A6%E4%B9%A0-5-%E7%AE%80%E6%98%93VMP%E5%BC%80%E5%8F%91/index.md) — **两只羊**（`03-binary-reverse`）
 - `2026-04-30` [【漏洞exp】Copy Fail（CVE-2026-31431）Linux本地提权漏洞](../articles/04-vuln-research/2026-04-30_zeroqing_%E6%BC%8F%E6%B4%9Eexp-Copy-Fail-CVE-2026-31431-Linux%E6%9C%AC%E5%9C%B0%E6%8F%90%E6%9D%83%E6%BC%8F%E6%B4%9E/index.md) — **zeroqing**（`04-vuln-research`）
 - `2026-04-29` [TRXCTF](../articles/10-ctf-writeups/2026-04-29_grrchmy_TRXCTF/index.md) — **grrchmy**（`10-ctf-writeups`）
@@ -899,7 +890,6 @@
 - `2026-04-27` [CVE-2026-41651 PackageKit TOCTOU 本地提权漏洞分析 // Swings' Blog 浮生若梦](../articles/04-vuln-research/2026-04-27_Swing_CVE-2026-41651-PackageKit-TOCTOU-%E6%9C%AC%E5%9C%B0%E6%8F%90%E6%9D%83%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90-Swings/index.md) — **Swing**（`04-vuln-research`）
 - `2026-04-27` [AIAgent基础学习之LangChain](../articles/99-uncategorized/2026-04-27_vstral_AIAgent%E5%9F%BA%E7%A1%80%E5%AD%A6%E4%B9%A0%E4%B9%8BLangChain/index.md) — **vstral**（`99-uncategorized`）
 - `2026-04-27` [ctfshow入门sqli-labs二刷](../articles/10-ctf-writeups/2026-04-27_wanth3f1ag_ctfshow%E5%85%A5%E9%97%A8sqli-labs%E4%BA%8C%E5%88%B7/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
-- `2026-04-25` [推荐几个 OSINT 开源情报搜集及相关杂项工具](../articles/11-tools-engineering/2026-04-25_zeroqing_%E6%8E%A8%E8%8D%90%E5%87%A0%E4%B8%AA-OSINT-%E5%BC%80%E6%BA%90%E6%83%85%E6%8A%A5%E6%90%9C%E9%9B%86%E5%8F%8A%E7%9B%B8%E5%85%B3%E6%9D%82%E9%A1%B9%E5%B7%A5%E5%85%B7-4956a6/index.md) — **zeroqing**（`11-tools-engineering`）
 - `2026-04-25` [第一章——环境配置](../articles/81-essays-life/2026-04-25_kanade-chan_%E7%AC%AC%E4%B8%80%E7%AB%A0-%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/index.md) — **kanade-chan**（`81-essays-life`）
 - `2026-04-25` [推荐几个 OSINT 开源情报搜集及相关杂项工具](../articles/11-tools-engineering/2026-04-25_zeroqing_%E6%8E%A8%E8%8D%90%E5%87%A0%E4%B8%AA-OSINT-%E5%BC%80%E6%BA%90%E6%83%85%E6%8A%A5%E6%90%9C%E9%9B%86%E5%8F%8A%E7%9B%B8%E5%85%B3%E6%9D%82%E9%A1%B9%E5%B7%A5%E5%85%B7/index.md) — **zeroqing**（`11-tools-engineering`）
 - `2026-04-25` [嵌入式开发](../articles/80-dev-ops/2026-04-25_kanade-chan_%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/index.md) — **kanade-chan**（`80-dev-ops`）
@@ -908,7 +898,6 @@
 - `2026-04-24` [CTF-逆向工程](../articles/10-ctf-writeups/2026-04-24_Lunatic_CTF-%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B/index.md) — **Lunatic**（`10-ctf-writeups`）
 - `2026-04-24` [Python Unicode字符解析及其利用](../articles/80-dev-ops/2026-04-24_wanth3f1ag_Python-Unicode%E5%AD%97%E7%AC%A6%E8%A7%A3%E6%9E%90%E5%8F%8A%E5%85%B6%E5%88%A9%E7%94%A8/index.md) — **wanth3f1ag**（`80-dev-ops`）
 - `2026-04-23` [Terminator终端终结者常用快捷键](../articles/99-uncategorized/2026-04-23_grrchmy_Terminator%E7%BB%88%E7%AB%AF%E7%BB%88%E7%BB%93%E8%80%85%E5%B8%B8%E7%94%A8%E5%BF%AB%E6%8D%B7%E9%94%AE/index.md) — **grrchmy**（`99-uncategorized`）
-- `2026-04-22` [Machine - Logging](../articles/10-ctf-writeups/2026-04-22_Z3n1th_Machine-Logging-506421/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-04-22` [修改ios定位的几种方法](../articles/08-mobile-security/2026-04-22_nvme0n1p_%E4%BF%AE%E6%94%B9ios%E5%AE%9A%E4%BD%8D%E7%9A%84%E5%87%A0%E7%A7%8D%E6%96%B9%E6%B3%95/index.md) — **nvme0n1p**（`08-mobile-security`）
 - `2026-04-22` [云枢杯 2025 WriteUp 合集](../articles/10-ctf-writeups/2026-04-22_grrchmy_%E4%BA%91%E6%9E%A2%E6%9D%AF-2025-WriteUp-%E5%90%88%E9%9B%86/index.md) — **grrchmy**（`10-ctf-writeups`）
 - `2026-04-22` [Machine - Logging](../articles/10-ctf-writeups/2026-04-22_Z3n1th_Machine-Logging/index.md) — **Z3n1th**（`10-ctf-writeups`）
@@ -932,13 +921,11 @@
 - `2026-04-13` [腾讯游戏安全大赛2026初赛题解](../articles/03-binary-reverse/2026-04-13_xia0ji233_%E8%85%BE%E8%AE%AF%E6%B8%B8%E6%88%8F%E5%AE%89%E5%85%A8%E5%A4%A7%E8%B5%9B2026%E5%88%9D%E8%B5%9B%E9%A2%98%E8%A7%A3/index.md) — **xia0ji233**（`03-binary-reverse`）
 - `2026-04-13` [2026数字中国创新大赛数字安全赛道｜网络和数据安全积分争夺赛Writeup](../articles/10-ctf-writeups/2026-04-13_1cePeak_2026%E6%95%B0%E5%AD%97%E4%B8%AD%E5%9B%BD%E5%88%9B%E6%96%B0%E5%A4%A7%E8%B5%9B%E6%95%B0%E5%AD%97%E5%AE%89%E5%85%A8%E8%B5%9B%E9%81%93-%E7%BD%91%E7%BB%9C%E5%92%8C%E6%95%B0%E6%8D%AE%E5%AE%89%E5%85%A8%E7%A7%AF%E5%88%86%E4%BA%89%E5%A4%BA%E8%B5%9BWriteup/index.md) — **1cePeak**（`10-ctf-writeups`）
 - `2026-04-13` [BurpSuite配置验证码识别](../articles/01-web-security/2026-04-13_wanth3f1ag_BurpSuite%E9%85%8D%E7%BD%AE%E9%AA%8C%E8%AF%81%E7%A0%81%E8%AF%86%E5%88%AB/index.md) — **wanth3f1ag**（`01-web-security`）
-- `2026-04-12` [Machine - Silentium](../articles/10-ctf-writeups/2026-04-12_Z3n1th_Machine-Silentium-2eeb62/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-04-12` [记一次BadUSB题出题过程](../articles/10-ctf-writeups/2026-04-12_kanade-chan_%E8%AE%B0%E4%B8%80%E6%AC%A1BadUSB%E9%A2%98%E5%87%BA%E9%A2%98%E8%BF%87%E7%A8%8B/index.md) — **kanade-chan**（`10-ctf-writeups`）
 - `2026-04-12` [冰碧蝎流量题](../articles/10-ctf-writeups/2026-04-12_grrchmy_%E5%86%B0%E7%A2%A7%E8%9D%8E%E6%B5%81%E9%87%8F%E9%A2%98/index.md) — **grrchmy**（`10-ctf-writeups`）
 - `2026-04-12` [Machine - Silentium](../articles/10-ctf-writeups/2026-04-12_Z3n1th_Machine-Silentium/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-04-11` [杂交linux？](../articles/80-dev-ops/2026-04-11_nvme0n1p_%E6%9D%82%E4%BA%A4linux/index.md) — **nvme0n1p**（`80-dev-ops`）
 - `2026-04-11` [AI相关内容的学习](../articles/10-ctf-writeups/2026-04-11_Lunatic_AI%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9%E7%9A%84%E5%AD%A6%E4%B9%A0/index.md) — **Lunatic**（`10-ctf-writeups`）
-- `2026-04-10` [Machine - Garfield](../articles/10-ctf-writeups/2026-04-10_Z3n1th_Machine-Garfield-f6e0de/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-04-10` [迟到的Ciscn小结](../articles/10-ctf-writeups/2026-04-10_RootReapers_%E8%BF%9F%E5%88%B0%E7%9A%84Ciscn%E5%B0%8F%E7%BB%93/index.md) — **RootReapers**（`10-ctf-writeups`）
 - `2026-04-10` [Machine - Garfield](../articles/10-ctf-writeups/2026-04-10_Z3n1th_Machine-Garfield/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-04-09` [Claude Mythos：网络安全下半场的分水岭](../articles/04-vuln-research/2026-04-09_Jasper_sec_Claude-Mythos-%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E4%B8%8B%E5%8D%8A%E5%9C%BA%E7%9A%84%E5%88%86%E6%B0%B4%E5%B2%AD/index.md) — **Jasper_sec**（`04-vuln-research`）
@@ -1001,7 +988,6 @@
 - `2026-03-31` [PolarisCTF2026 Web 复现](../articles/10-ctf-writeups/2026-03-31_zsm_PolarisCTF2026-Web-%E5%A4%8D%E7%8E%B0/index.md) — **zsm**（`10-ctf-writeups`）
 - `2026-03-30` [polarisctf2026](../articles/10-ctf-writeups/2026-03-30_zsm_polarisctf2026/index.md) — **zsm**（`10-ctf-writeups`）
 - `2026-03-30` [2026 楚慧杯湖北省网络与数据安全实践能力竞赛 Misc Writeup](../articles/10-ctf-writeups/2026-03-30_Lunatic_2026-%E6%A5%9A%E6%85%A7%E6%9D%AF%E6%B9%96%E5%8C%97%E7%9C%81%E7%BD%91%E7%BB%9C%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%AE%89%E5%85%A8%E5%AE%9E%E8%B7%B5%E8%83%BD%E5%8A%9B%E7%AB%9E%E8%B5%9B-Misc-Writeup/index.md) — **Lunatic**（`10-ctf-writeups`）
-- `2026-03-29` [Machine - DevArea](../articles/10-ctf-writeups/2026-03-29_Z3n1th_Machine-DevArea-3c55f3/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-03-29` [散落在其他空间的痕迹](../articles/10-ctf-writeups/2026-03-29_snk0xheart_%E6%95%A3%E8%90%BD%E5%9C%A8%E5%85%B6%E4%BB%96%E7%A9%BA%E9%97%B4%E7%9A%84%E7%97%95%E8%BF%B9/index.md) — **snk0xheart**（`10-ctf-writeups`）
 - `2026-03-29` [Machine - DevArea](../articles/10-ctf-writeups/2026-03-29_Z3n1th_Machine-DevArea/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-03-28` [学点web](../articles/01-web-security/2026-03-28_Somokel_%E5%AD%A6%E7%82%B9web/index.md) — **Somokel**（`01-web-security`）
@@ -1013,8 +999,6 @@
 - `2026-03-25` [从0到1的llvm学习 (4) 间接跳转混淆](../articles/03-binary-reverse/2026-03-25_%E4%B8%A4%E5%8F%AA%E7%BE%8A_%E4%BB%8E0%E5%88%B01%E7%9A%84llvm%E5%AD%A6%E4%B9%A0-4-%E9%97%B4%E6%8E%A5%E8%B7%B3%E8%BD%AC%E6%B7%B7%E6%B7%86/index.md) — **两只羊**（`03-binary-reverse`）
 - `2026-03-25` [C++ 逆向工程：分析类的多态与继承](../articles/03-binary-reverse/2026-03-25_Steesha_C-%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B-%E5%88%86%E6%9E%90%E7%B1%BB%E7%9A%84%E5%A4%9A%E6%80%81%E4%B8%8E%E7%BB%A7%E6%89%BF/index.md) — **Steesha**（`03-binary-reverse`）
 - `2026-03-24` [CTFshow-Pwn入门整数安全（101-110）](../articles/10-ctf-writeups/2026-03-24_Meiyouqian_CTFshow-Pwn%E5%85%A5%E9%97%A8%E6%95%B4%E6%95%B0%E5%AE%89%E5%85%A8-101-110/index.md) — **Meiyouqian**（`10-ctf-writeups`）
-- `2026-03-23` [SUCTF2026 WriteUp](../articles/10-ctf-writeups/2026-03-23_Z3n1th_SUCTF2026-WriteUp-4441e9/index.md) — **Z3n1th**（`10-ctf-writeups`）
-- `2026-03-23` [Machine - Kibold](../articles/10-ctf-writeups/2026-03-23_Z3n1th_Machine-Kibold-edba53/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-03-23` [内网安全学习「1」](../articles/02-redteam-intranet/2026-03-23_zsm_%E5%86%85%E7%BD%91%E5%AE%89%E5%85%A8%E5%AD%A6%E4%B9%A0-1/index.md) — **zsm**（`02-redteam-intranet`）
 - `2026-03-23` [SUCTF2026 WriteUp](../articles/10-ctf-writeups/2026-03-23_Z3n1th_SUCTF2026-WriteUp/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-03-23` [Machine - Kibold](../articles/10-ctf-writeups/2026-03-23_Z3n1th_Machine-Kibold/index.md) — **Z3n1th**（`10-ctf-writeups`）
@@ -1025,7 +1009,6 @@
 - `2026-03-20` [第八届浙江省大学生网络与信息安全竞赛 决赛 - mips_pwn_challenge](../articles/03-binary-reverse/2026-03-20_RocketDev_%E7%AC%AC%E5%85%AB%E5%B1%8A%E6%B5%99%E6%B1%9F%E7%9C%81%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%BD%91%E7%BB%9C%E4%B8%8E%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E7%AB%9E%E8%B5%9B-%E5%86%B3%E8%B5%9B-mips_pwn_challenge/index.md) — **RocketDev**（`03-binary-reverse`）
 - `2026-03-20` [第八届浙江省大学生网络与信息安全竞赛 决赛 - easy calc](../articles/03-binary-reverse/2026-03-20_RocketDev_%E7%AC%AC%E5%85%AB%E5%B1%8A%E6%B5%99%E6%B1%9F%E7%9C%81%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%BD%91%E7%BB%9C%E4%B8%8E%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E7%AB%9E%E8%B5%9B-%E5%86%B3%E8%B5%9B-easy-calc/index.md) — **RocketDev**（`03-binary-reverse`）
 - `2026-03-20` [2026 SUCTF SU_JDBC-master 复现](../articles/10-ctf-writeups/2026-03-20_Bmth_2026-SUCTF-SU_JDBC-master-%E5%A4%8D%E7%8E%B0/index.md) — **Bmth**（`10-ctf-writeups`）
-- `2026-03-19` [Machine - VariaType](../articles/10-ctf-writeups/2026-03-19_Z3n1th_Machine-VariaType-1a8e2d/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-03-19` [Machine - VariaType](../articles/10-ctf-writeups/2026-03-19_Z3n1th_Machine-VariaType/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-03-18` [安恒面试-我的第一次面试](../articles/81-essays-life/2026-03-18_zsm_%E5%AE%89%E6%81%92%E9%9D%A2%E8%AF%95-%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E6%AC%A1%E9%9D%A2%E8%AF%95/index.md) — **zsm**（`81-essays-life`）
 - `2026-03-18` [内网攻防(非域)](../articles/02-redteam-intranet/2026-03-18_RootReapers_%E5%86%85%E7%BD%91%E6%94%BB%E9%98%B2-%E9%9D%9E%E5%9F%9F/index.md) — **RootReapers**（`02-redteam-intranet`）
@@ -1062,7 +1045,6 @@
 - `2026-03-10` [AI.Re.(1) - AI变革的时代来了吗？](../articles/04-vuln-research/2026-03-10_LoRexxar_AI-Re-1-AI%E5%8F%98%E9%9D%A9%E7%9A%84%E6%97%B6%E4%BB%A3%E6%9D%A5%E4%BA%86%E5%90%97/index.md) — **LoRexxar**（`04-vuln-research`）
 - `2026-03-09` [Preempted: From ADB Service Call to Bootloader Unlock on Xiaomi // Swings' Blog 浮生若梦](../articles/02-redteam-intranet/2026-03-09_Swing_Preempted-From-ADB-Service-Call-to-Bootloader-Un/index.md) — **Swing**（`02-redteam-intranet`）
 - `2026-03-09` [LilCTF2025 blade_cc](../articles/10-ctf-writeups/2026-03-09_wanth3f1ag_LilCTF2025-blade_cc/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
-- `2026-03-08` [Machine - CCTV](../articles/10-ctf-writeups/2026-03-08_Z3n1th_Machine-CCTV-aac41e/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-03-08` [VNCTF2026 black coffee](../articles/10-ctf-writeups/2026-03-08_wanth3f1ag_VNCTF2026-black-coffee/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
 - `2026-03-08` [SSH Public Key](../articles/12-cryptography/2026-03-08_i_SSH-Public-Key/index.md) — **i**（`12-cryptography`）
 - `2026-03-08` [OpenClaw 初体验 & 踩坑记录](../articles/99-uncategorized/2026-03-08_weyung_OpenClaw-%E5%88%9D%E4%BD%93%E9%AA%8C-%E8%B8%A9%E5%9D%91%E8%AE%B0%E5%BD%95/index.md) — **weyung**（`99-uncategorized`）
@@ -1070,7 +1052,6 @@
 - `2026-03-07` [一次 Web3 链上诈骗手法的完整追踪记录](../articles/02-redteam-intranet/2026-03-07_Ner0p1r_%E4%B8%80%E6%AC%A1-Web3-%E9%93%BE%E4%B8%8A%E8%AF%88%E9%AA%97%E6%89%8B%E6%B3%95%E7%9A%84%E5%AE%8C%E6%95%B4%E8%BF%BD%E8%B8%AA%E8%AE%B0%E5%BD%95/index.md) — **Ner0p1r**（`02-redteam-intranet`）
 - `2026-03-06` [2024CISCN国赛web浮现](../articles/01-web-security/2026-03-06_wanth3f1ag_2024CISCN%E5%9B%BD%E8%B5%9Bweb%E6%B5%AE%E7%8E%B0/index.md) — **wanth3f1ag**（`01-web-security`）
 - `2026-03-05` [某FPS游戏反作弊分析](../articles/04-vuln-research/2026-03-05_xia0ji233_%E6%9F%90FPS%E6%B8%B8%E6%88%8F%E5%8F%8D%E4%BD%9C%E5%BC%8A%E5%88%86%E6%9E%90/index.md) — **xia0ji233**（`04-vuln-research`）
-- `2026-03-04` [Machine - Pirate](../articles/10-ctf-writeups/2026-03-04_Z3n1th_Machine-Pirate-87e3c4/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-03-04` [UPX arm64-linux 源码分析 && 修复Unidbg以支持模拟未脱壳的UPX安卓so](../articles/08-mobile-security/2026-03-04_0xA1pha_UPX-arm64-linux-%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90-%E4%BF%AE%E5%A4%8DUnidbg%E4%BB%A5%E6%94%AF%E6%8C%81%E6%A8%A1%E6%8B%9F%E6%9C%AA%E8%84%B1%E5%A3%B3%E7%9A%84UPX%E5%AE%89%E5%8D%93so/index.md) — **0xA1pha**（`08-mobile-security`）
 - `2026-03-04` [The Hackers Labs（会更新）](../articles/02-redteam-intranet/2026-03-04_sunempty_The-Hackers-Labs-%E4%BC%9A%E6%9B%B4%E6%96%B0/index.md) — **sunempty**（`02-redteam-intranet`）
 - `2026-03-04` [Machine - Pirate](../articles/10-ctf-writeups/2026-03-04_Z3n1th_Machine-Pirate/index.md) — **Z3n1th**（`10-ctf-writeups`）
@@ -1104,7 +1085,6 @@
 - `2026-02-26` [URLdns链子审计](../articles/01-web-security/2026-02-26_RootReapers_URLdns%E9%93%BE%E5%AD%90%E5%AE%A1%E8%AE%A1/index.md) — **RootReapers**（`01-web-security`）
 - `2026-02-25` [从0到1的llvm学习 (3) 基于llvm-pass自制fla混淆](../articles/03-binary-reverse/2026-02-25_%E4%B8%A4%E5%8F%AA%E7%BE%8A_%E4%BB%8E0%E5%88%B01%E7%9A%84llvm%E5%AD%A6%E4%B9%A0-3-%E5%9F%BA%E4%BA%8Ellvm-pass%E8%87%AA%E5%88%B6fla%E6%B7%B7%E6%B7%86/index.md) — **两只羊**（`03-binary-reverse`）
 - `2026-02-25` [Altstore-wasm移植记录](../articles/03-binary-reverse/2026-02-25_nvme0n1p_Altstore-wasm%E7%A7%BB%E6%A4%8D%E8%AE%B0%E5%BD%95/index.md) — **nvme0n1p**（`03-binary-reverse`）
-- `2026-02-24` [Machine - Interpreter](../articles/10-ctf-writeups/2026-02-24_Z3n1th_Machine-Interpreter-ff0373/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-02-24` [ctfshow入门java反序列化](../articles/10-ctf-writeups/2026-02-24_wanth3f1ag_ctfshow%E5%85%A5%E9%97%A8java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
 - `2026-02-24` [Machine - Interpreter](../articles/10-ctf-writeups/2026-02-24_Z3n1th_Machine-Interpreter/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-02-23` [浅谈SQL盲注(下)](../articles/81-essays-life/2026-02-23_RootReapers_%E6%B5%85%E8%B0%88SQL%E7%9B%B2%E6%B3%A8-%E4%B8%8B/index.md) — **RootReapers**（`81-essays-life`）
@@ -1114,7 +1094,6 @@
 - `2026-02-21` [Linux capabilities提权](../articles/02-redteam-intranet/2026-02-21_sunempty_Linux-capabilities%E6%8F%90%E6%9D%83/index.md) — **sunempty**（`02-redteam-intranet`）
 - `2026-02-21` [HTB-Soulmate](../articles/10-ctf-writeups/2026-02-21_sunempty_HTB-Soulmate/index.md) — **sunempty**（`10-ctf-writeups`）
 - `2026-02-20` [SHCTF2025](../articles/10-ctf-writeups/2026-02-20_baozongwi_SHCTF2025/index.md) — **baozongwi**（`10-ctf-writeups`）
-- `2026-02-19` [Machine - WingData](../articles/10-ctf-writeups/2026-02-19_Z3n1th_Machine-WingData-cb264d/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-02-19` [Solana 智能合约与链上开发笔记](../articles/80-dev-ops/2026-02-19_Ner0p1r_Solana-%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6%E4%B8%8E%E9%93%BE%E4%B8%8A%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/index.md) — **Ner0p1r**（`80-dev-ops`）
 - `2026-02-19` [Machine - WingData](../articles/10-ctf-writeups/2026-02-19_Z3n1th_Machine-WingData/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-02-17` [零知识证明](../articles/12-cryptography/2026-02-17_weyung_%E9%9B%B6%E7%9F%A5%E8%AF%86%E8%AF%81%E6%98%8E/index.md) — **weyung**（`12-cryptography`）
@@ -1143,7 +1122,6 @@
 - `2026-02-10` [PHP伪协议详解与常见应用场景总结](../articles/01-web-security/2026-02-10_grrchmy_PHP%E4%BC%AA%E5%8D%8F%E8%AE%AE%E8%AF%A6%E8%A7%A3%E4%B8%8E%E5%B8%B8%E8%A7%81%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%E6%80%BB%E7%BB%93/index.md) — **grrchmy**（`01-web-security`）
 - `2026-02-10` [HKCERT&&深圳行](../articles/10-ctf-writeups/2026-02-10_l4n_HKCERT-%E6%B7%B1%E5%9C%B3%E8%A1%8C/index.md) — **l4n**（`10-ctf-writeups`）
 - `2026-02-09` [JNDI 注入绕过高版本 JDK 限制](../articles/01-web-security/2026-02-09_baozongwi_JNDI-%E6%B3%A8%E5%85%A5%E7%BB%95%E8%BF%87%E9%AB%98%E7%89%88%E6%9C%AC-JDK-%E9%99%90%E5%88%B6/index.md) — **baozongwi**（`01-web-security`）
-- `2026-02-08` [Machine - Pterodactyl](../articles/10-ctf-writeups/2026-02-08_Z3n1th_Machine-Pterodactyl-22cb26/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-02-08` [Machine - Pterodactyl](../articles/10-ctf-writeups/2026-02-08_Z3n1th_Machine-Pterodactyl/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-02-08` [Java安全开发基础&servlet路由技术&JDBC&Mybatis数据库&生命周期](../articles/01-web-security/2026-02-08_RootReapers_Java%E5%AE%89%E5%85%A8%E5%BC%80%E5%8F%91%E5%9F%BA%E7%A1%80-servlet%E8%B7%AF%E7%94%B1%E6%8A%80%E6%9C%AF-JDBC-Mybatis%E6%95%B0%E6%8D%AE%E5%BA%93-%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/index.md) — **RootReapers**（`01-web-security`）
 - `2026-02-08` [HKCERT 2025 final 感想](../articles/10-ctf-writeups/2026-02-08_LamentXU_HKCERT-2025-final-%E6%84%9F%E6%83%B3/index.md) — **LamentXU**（`10-ctf-writeups`）
@@ -1170,7 +1148,6 @@
 - `2026-02-03` [JNDI基础](../articles/01-web-security/2026-02-03_wanth3f1ag_JNDI%E5%9F%BA%E7%A1%80/index.md) — **wanth3f1ag**（`01-web-security`）
 - `2026-02-03` [AliCTF 2026 线上赛 Web - staircase](../articles/10-ctf-writeups/2026-02-03_i_AliCTF-2026-%E7%BA%BF%E4%B8%8A%E8%B5%9B-Web-staircase/index.md) — **i**（`10-ctf-writeups`）
 - `2026-02-03` [25年年终总结](../articles/81-essays-life/2026-02-03_DexterJie_25%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **DexterJie**（`81-essays-life`）
-- `2026-02-02` [Machine - Facts](../articles/10-ctf-writeups/2026-02-02_Z3n1th_Machine-Facts-471347/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2026-02-02` [高版本触发toString的几种方法](../articles/01-web-security/2026-02-02_wanth3f1ag_%E9%AB%98%E7%89%88%E6%9C%AC%E8%A7%A6%E5%8F%91toString%E7%9A%84%E5%87%A0%E7%A7%8D%E6%96%B9%E6%B3%95/index.md) — **wanth3f1ag**（`01-web-security`）
 - `2026-02-02` [XS-Leak学习记录----正文](../articles/01-web-security/2026-02-02_enoch_XS-Leak%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95-%E6%AD%A3%E6%96%87/index.md) — **enoch**（`01-web-security`）
 - `2026-02-02` [VNCTF2026 - Misc - WriteUp](../articles/10-ctf-writeups/2026-02-02_2hi5hu_VNCTF2026-Misc-WriteUp/index.md) — **2hi5hu**（`10-ctf-writeups`）
@@ -1264,9 +1241,8 @@
 - `2026-01-01` [2025，从飘忽走向坚定](../articles/10-ctf-writeups/2026-01-01_SkyAur0ra_2025-%E4%BB%8E%E9%A3%98%E5%BF%BD%E8%B5%B0%E5%90%91%E5%9D%9A%E5%AE%9A/index.md) — **SkyAur0ra**（`10-ctf-writeups`）
 - `2026-01-01` [2025年度总结](../articles/81-essays-life/2026-01-01_w1n9_2025%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/index.md) — **w1n9**（`81-essays-life`）
 
-## 2025（1698 篇）
+## 2025（1623 篇）
 
-- `2025-12-31` [Year-end Summary of 2025](../articles/81-essays-life/2025-12-31_Z3n1th_Year-end-Summary-of-2025-742b2e/index.md) — **Z3n1th**（`81-essays-life`）
 - `2025-12-31` [我的 2025 年度总结](../articles/81-essays-life/2025-12-31_Ner0p1r_%E6%88%91%E7%9A%84-2025-%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/index.md) — **Ner0p1r**（`81-essays-life`）
 - `2025-12-31` [今年我与AI的碰撞](../articles/81-essays-life/2025-12-31_Rvn0xsy_%E4%BB%8A%E5%B9%B4%E6%88%91%E4%B8%8EAI%E7%9A%84%E7%A2%B0%E6%92%9E/index.md) — **Rvn0xsy**（`81-essays-life`）
 - `2025-12-31` [二0二午](../articles/10-ctf-writeups/2025-12-31_imi-imiab_%E4%BA%8C0%E4%BA%8C%E5%8D%88/index.md) — **imi-imiab**（`10-ctf-writeups`）
@@ -1278,7 +1254,6 @@
 - `2025-12-31` [2025年终总结](../articles/81-essays-life/2025-12-31_AsaL1n_2025%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **AsaL1n**（`81-essays-life`）
 - `2025-12-31` [2025年终总结](../articles/81-essays-life/2025-12-31_imi-imiab_2025%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **imi-imiab**（`81-essays-life`）
 - `2025-12-31` [2025 年度总结](../articles/81-essays-life/2025-12-31_lrhtony_2025-%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/index.md) — **lrhtony**（`81-essays-life`）
-- `2025-12-30` [2026 CISCN&CCB Quals WriteUp](../articles/10-ctf-writeups/2025-12-30_Z3n1th_2026-CISCN-CCB-Quals-WriteUp-c635cf/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-12-30` [年度总结](../articles/81-essays-life/2025-12-30_N1gh7ma12e_%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/index.md) — **N1gh7ma12e**（`81-essays-life`）
 - `2025-12-30` [SnakeYaml反序列化](../articles/01-web-security/2025-12-30_sunempty_SnakeYaml%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) — **sunempty**（`01-web-security`）
 - `2025-12-30` [JNDI注入](../articles/01-web-security/2025-12-30_baozongwi_JNDI%E6%B3%A8%E5%85%A5/index.md) — **baozongwi**（`01-web-security`）
@@ -1296,11 +1271,9 @@
 - `2025-12-27` [关于社团培训和个人对CTF的看法](../articles/10-ctf-writeups/2025-12-27_zsm_%E5%85%B3%E4%BA%8E%E7%A4%BE%E5%9B%A2%E5%9F%B9%E8%AE%AD%E5%92%8C%E4%B8%AA%E4%BA%BA%E5%AF%B9CTF%E7%9A%84%E7%9C%8B%E6%B3%95/index.md) — **zsm**（`10-ctf-writeups`）
 - `2025-12-27` [TP-Link WR841N router CVE-2023-50224 and CVE-2025-9377 // Swings' Blog 浮生若梦](../articles/04-vuln-research/2025-12-27_Swing_TP-Link-WR841N-router-CVE-2023-50224-and-CVE-202/index.md) — **Swing**（`04-vuln-research`）
 - `2025-12-26` [ISCTF2025Web题解](../articles/10-ctf-writeups/2025-12-26_wanth3f1ag_ISCTF2025Web%E9%A2%98%E8%A7%A3/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
-- `2025-12-25` [枋柚梓博客](../articles/99-uncategorized/2025-12-25_inkss_%E6%9E%8B%E6%9F%9A%E6%A2%93%E5%8D%9A%E5%AE%A2/index.md) — **inkss**（`99-uncategorized`）
 - `2025-12-25` [NSSRound8-ez_node](../articles/10-ctf-writeups/2025-12-25_baozongwi_NSSRound8-ez_node/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-12-25` [LakeCTF2025](../articles/10-ctf-writeups/2025-12-25_grrchmy_LakeCTF2025/index.md) — **grrchmy**（`10-ctf-writeups`）
 - `2025-12-25` [Java 7u21反序列化](../articles/01-web-security/2025-12-25_sunempty_Java-7u21%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) — **sunempty**（`01-web-security`）
-- `2025-12-24` [Machine - Eloquia](../articles/10-ctf-writeups/2025-12-24_Z3n1th_Machine-Eloquia-cbb0fc/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-12-24` [Machine - Eloquia](../articles/10-ctf-writeups/2025-12-24_Z3n1th_Machine-Eloquia/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-12-23` [HKCERT2025](../articles/12-cryptography/2025-12-23_zsm_HKCERT2025/index.md) — **zsm**（`12-cryptography`）
 - `2025-12-22` [琐记 - 2](../articles/81-essays-life/2025-12-22_weyung_%E7%90%90%E8%AE%B0-2/index.md) — **weyung**（`81-essays-life`）
@@ -1318,7 +1291,6 @@
 - `2025-12-19` [Attacking Kerberos](../articles/02-redteam-intranet/2025-12-19_sunempty_Attacking-Kerberos/index.md) — **sunempty**（`02-redteam-intranet`）
 - `2025-12-19` [2025HKCTF](../articles/10-ctf-writeups/2025-12-19_Wh1teJ0ker_2025HKCTF/index.md) — **Wh1teJ0ker**（`10-ctf-writeups`）
 - `2025-12-18` [D3CTF2025 D3jtar](../articles/10-ctf-writeups/2025-12-18_baozongwi_D3CTF2025-D3jtar/index.md) — **baozongwi**（`10-ctf-writeups`）
-- `2025-12-17` [OAuth](../articles/01-web-security/2025-12-17_Z3n1th_OAuth-b69d7d/index.md) — **Z3n1th**（`01-web-security`）
 - `2025-12-17` [计算机网络学习](../articles/13-network-system/2025-12-17_vstral_%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E5%AD%A6%E4%B9%A0/index.md) — **vstral**（`13-network-system`）
 - `2025-12-17` [基础算法学习](../articles/80-dev-ops/2025-12-17_%E4%BC%8A%E5%8D%A1%E6%B4%9B%E7%BB%B4%E5%A5%87_%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95%E5%AD%A6%E4%B9%A0/index.md) — **伊卡洛维奇**（`80-dev-ops`）
 - `2025-12-17` [XDU 研究生课程 复杂网络 Complex Network 期末复习](../articles/80-dev-ops/2025-12-17_Steesha_XDU-%E7%A0%94%E7%A9%B6%E7%94%9F%E8%AF%BE%E7%A8%8B-%E5%A4%8D%E6%9D%82%E7%BD%91%E7%BB%9C-Complex-Network-%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0/index.md) — **Steesha**（`80-dev-ops`）
@@ -1372,7 +1344,6 @@
 - `2025-12-08` [CyKor CTF 2025 dbchat wp](../articles/10-ctf-writeups/2025-12-08_enoch_CyKor-CTF-2025-dbchat-wp/index.md) — **enoch**（`10-ctf-writeups`）
 - `2025-12-08` [CISCN2023 Deserbug](../articles/01-web-security/2025-12-08_sunempty_CISCN2023-Deserbug/index.md) — **sunempty**（`01-web-security`）
 - `2025-12-08` [2025TKKCTF](../articles/10-ctf-writeups/2025-12-08_Meiyouqian_2025TKKCTF-dfb1d0/index.md) — **Meiyouqian**（`10-ctf-writeups`）
-- `2025-12-07` [Machine - MonitorsFour](../articles/10-ctf-writeups/2025-12-07_Z3n1th_Machine-MonitorsFour-a12305/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-12-07` [MiniVNCTF VSnake WriteUp](../articles/10-ctf-writeups/2025-12-07_Liv_MiniVNCTF-VSnake-WriteUp/index.md) — **Liv**（`10-ctf-writeups`）
 - `2025-12-07` [Machine - MonitorsFour](../articles/10-ctf-writeups/2025-12-07_Z3n1th_Machine-MonitorsFour/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-12-07` [2025 HITCTF 题解](../articles/10-ctf-writeups/2025-12-07_nvme0n1p_2025-HITCTF-%E9%A2%98%E8%A7%A3/index.md) — **nvme0n1p**（`10-ctf-writeups`）
@@ -1387,7 +1358,6 @@
 - `2025-12-05` [CVE-2017-17215 从固件提取到漏洞利用](../articles/14-hardware-iot-ics/2025-12-05_%E4%B8%A4%E5%8F%AA%E7%BE%8A_CVE-2017-17215-%E4%BB%8E%E5%9B%BA%E4%BB%B6%E6%8F%90%E5%8F%96%E5%88%B0%E6%BC%8F%E6%B4%9E%E5%88%A9%E7%94%A8/index.md) — **两只羊**（`14-hardware-iot-ics`）
 - `2025-12-04` [fastjson1.2.83(开autotype)+mysql不出网利用](../articles/01-web-security/2025-12-04_fushuling_fastjson1-2-83-%E5%BC%80autotype-mysql%E4%B8%8D%E5%87%BA%E7%BD%91%E5%88%A9%E7%94%A8/index.md) — **fushuling**（`01-web-security`）
 - `2025-12-04` [PolarCTF-Java方向题解](../articles/10-ctf-writeups/2025-12-04_wanth3f1ag_PolarCTF-Java%E6%96%B9%E5%90%91%E9%A2%98%E8%A7%A3/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
-- `2025-12-03` [Machine - Gavel](../articles/10-ctf-writeups/2025-12-03_Z3n1th_Machine-Gavel-f450af/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-12-03` [考研数学复习笔记：高等数学核心体系](../articles/81-essays-life/2025-12-03_Ner0p1r_%E8%80%83%E7%A0%94%E6%95%B0%E5%AD%A6%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E6%A0%B8%E5%BF%83%E4%BD%93%E7%B3%BB/index.md) — **Ner0p1r**（`81-essays-life`）
 - `2025-12-03` [Machine - Gavel](../articles/10-ctf-writeups/2025-12-03_Z3n1th_Machine-Gavel/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-12-02` [巅峰极客2023 BabyURL](../articles/10-ctf-writeups/2025-12-02_wanth3f1ag_%E5%B7%85%E5%B3%B0%E6%9E%81%E5%AE%A22023-BabyURL/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
@@ -1435,7 +1405,6 @@
 - `2025-11-22` [并发与条件竞争](../articles/10-ctf-writeups/2025-11-22_fushuling_%E5%B9%B6%E5%8F%91%E4%B8%8E%E6%9D%A1%E4%BB%B6%E7%AB%9E%E4%BA%89/index.md) — **fushuling**（`10-ctf-writeups`）
 - `2025-11-22` [hashcat 使用教程](../articles/99-uncategorized/2025-11-22_grrchmy_hashcat-%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/index.md) — **grrchmy**（`99-uncategorized`）
 - `2025-11-22` [RC4加密算法](../articles/80-dev-ops/2025-11-22_pretend-art_RC4%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/index.md) — **pretend-art**（`80-dev-ops`）
-- `2025-11-21` [Machine - Eighteen](../articles/10-ctf-writeups/2025-11-21_Z3n1th_Machine-Eighteen-9cedd3/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-11-21` [逆向常见反调试合集](../articles/03-binary-reverse/2025-11-21_pretend-art_%E9%80%86%E5%90%91%E5%B8%B8%E8%A7%81%E5%8F%8D%E8%B0%83%E8%AF%95%E5%90%88%E9%9B%86/index.md) — **pretend-art**（`03-binary-reverse`）
 - `2025-11-21` [RCTF pwn方向题解（缺bbox）](../articles/10-ctf-writeups/2025-11-21_imi-imiab_RCTF-pwn%E6%96%B9%E5%90%91%E9%A2%98%E8%A7%A3-%E7%BC%BAbbox/index.md) — **imi-imiab**（`10-ctf-writeups`）
 - `2025-11-21` [Machine - Eighteen](../articles/10-ctf-writeups/2025-11-21_Z3n1th_Machine-Eighteen/index.md) — **Z3n1th**（`10-ctf-writeups`）
@@ -1474,7 +1443,6 @@
 - `2025-11-12` [Umami 3.0 升级实录：1Panel 下数据库迁移至 PostgreSQL](../articles/80-dev-ops/2025-11-12_inkss_Umami-3-0-%E5%8D%87%E7%BA%A7%E5%AE%9E%E5%BD%95-1Panel-%E4%B8%8B%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%81%E7%A7%BB%E8%87%B3-PostgreSQL/index.md) — **inkss**（`80-dev-ops`）
 - `2025-11-12` [Infobahn CTF 2025](../articles/10-ctf-writeups/2025-11-12_enoch_Infobahn-CTF-2025/index.md) — **enoch**（`10-ctf-writeups`）
 - `2025-11-12` [Ctfshow Java反序列化](../articles/10-ctf-writeups/2025-11-12_baozongwi_Ctfshow-Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) — **baozongwi**（`10-ctf-writeups`）
-- `2025-11-11` [Machine - NanoCorp](../articles/10-ctf-writeups/2025-11-11_Z3n1th_Machine-NanoCorp-992bf6/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-11-11` [ctfshow入门常用姿势](../articles/10-ctf-writeups/2025-11-11_wanth3f1ag_ctfshow%E5%85%A5%E9%97%A8%E5%B8%B8%E7%94%A8%E5%A7%BF%E5%8A%BF/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
 - `2025-11-11` [Machine - NanoCorp](../articles/10-ctf-writeups/2025-11-11_Z3n1th_Machine-NanoCorp/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-11-10` [流量分析](../articles/10-ctf-writeups/2025-11-10_zioncat_%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/index.md) — **zioncat**（`10-ctf-writeups`）
@@ -1505,7 +1473,6 @@
 - `2025-11-04` [2025江苏省密码行业职业技能竞赛](../articles/12-cryptography/2025-11-04_zsm_2025%E6%B1%9F%E8%8B%8F%E7%9C%81%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E8%81%8C%E4%B8%9A%E6%8A%80%E8%83%BD%E7%AB%9E%E8%B5%9B/index.md) — **zsm**（`12-cryptography`）
 - `2025-11-04` [2025数证杯初赛](../articles/10-ctf-writeups/2025-11-04_Meiyouqian_2025%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B/index.md) — **Meiyouqian**（`10-ctf-writeups`）
 - `2025-11-04` [2025UWSP Pointer Overflow CTF](../articles/10-ctf-writeups/2025-11-04_Wh1teJ0ker_2025UWSP-Pointer-Overflow-CTF/index.md) — **Wh1teJ0ker**（`10-ctf-writeups`）
-- `2025-11-03` [Machine - Giveback](../articles/10-ctf-writeups/2025-11-03_Z3n1th_Machine-Giveback-b2345a/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-11-03` [终端便捷ssh（免密）连接 \| s1rius' space](../articles/99-uncategorized/2025-11-03_s1rius_%E7%BB%88%E7%AB%AF%E4%BE%BF%E6%8D%B7ssh-%E5%85%8D%E5%AF%86-%E8%BF%9E%E6%8E%A5-s1rius-space/index.md) — **s1rius**（`99-uncategorized`）
 - `2025-11-03` [xxe \| s1rius' space](../articles/01-web-security/2025-11-03_s1rius_xxe-s1rius-space/index.md) — **s1rius**（`01-web-security`）
 - `2025-11-03` [xss-lab \| s1rius' space](../articles/01-web-security/2025-11-03_s1rius_xss-lab-s1rius-space/index.md) — **s1rius**（`01-web-security`）
@@ -1544,7 +1511,6 @@
 - `2025-10-28` [Java二次反序列化漏洞](../articles/01-web-security/2025-10-28_baozongwi_Java%E4%BA%8C%E6%AC%A1%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E/index.md) — **baozongwi**（`01-web-security`）
 - `2025-10-28` [2025平航杯初赛](../articles/07-blueteam-defense/2025-10-28_Meiyouqian_2025%E5%B9%B3%E8%88%AA%E6%9D%AF%E5%88%9D%E8%B5%9B/index.md) — **Meiyouqian**（`07-blueteam-defense`）
 - `2025-10-28` [0xGame2025-week4](../articles/10-ctf-writeups/2025-10-28_zsm_0xGame2025-week4/index.md) — **zsm**（`10-ctf-writeups`）
-- `2025-10-27` [Machine - Conversor](../articles/10-ctf-writeups/2025-10-27_Z3n1th_Machine-Conversor-4bb4cf/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-10-27` [强网杯 S9 2025 初赛 - file-system](../articles/10-ctf-writeups/2025-10-27_RocketDev_%E5%BC%BA%E7%BD%91%E6%9D%AF-S9-2025-%E5%88%9D%E8%B5%9B-file-system/index.md) — **RocketDev**（`10-ctf-writeups`）
 - `2025-10-27` [强网拟态2025初赛 Mobile方向just Writeup](../articles/10-ctf-writeups/2025-10-27_%E4%B8%A4%E5%8F%AA%E7%BE%8A_%E5%BC%BA%E7%BD%91%E6%8B%9F%E6%80%812025%E5%88%9D%E8%B5%9B-Mobile%E6%96%B9%E5%90%91just-Writeup/index.md) — **两只羊**（`10-ctf-writeups`）
 - `2025-10-27` [Machine - Conversor](../articles/10-ctf-writeups/2025-10-27_Z3n1th_Machine-Conversor/index.md) — **Z3n1th**（`10-ctf-writeups`）
@@ -1618,11 +1584,9 @@
 - `2025-10-10` [2025羊城杯网络安全大赛 - Misc - 你也是旮旯给木大师？ - WriteUp](../articles/10-ctf-writeups/2025-10-10_2hi5hu_2025%E7%BE%8A%E5%9F%8E%E6%9D%AF%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E5%A4%A7%E8%B5%9B-Misc-%E4%BD%A0%E4%B9%9F%E6%98%AF%E6%97%AE%E6%97%AF%E7%BB%99%E6%9C%A8%E5%A4%A7%E5%B8%88-WriteUp/index.md) — **2hi5hu**（`10-ctf-writeups`）
 - `2025-10-09` [SUSCTF2025 一点点WP](../articles/10-ctf-writeups/2025-10-09_zysgmzb_SUSCTF2025-%E4%B8%80%E7%82%B9%E7%82%B9WP/index.md) — **zysgmzb**（`10-ctf-writeups`）
 - `2025-10-09` [Dasctf 2022 May出题人挑战赛](../articles/10-ctf-writeups/2025-10-09_baozongwi_Dasctf-2022-May%E5%87%BA%E9%A2%98%E4%BA%BA%E6%8C%91%E6%88%98%E8%B5%9B/index.md) — **baozongwi**（`10-ctf-writeups`）
-- `2025-10-07` [Machine - DarkZero](../articles/10-ctf-writeups/2025-10-07_Z3n1th_Machine-DarkZero-f43fd1/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-10-07` [考研数学复习笔记：线性代数核心体系](../articles/81-essays-life/2025-10-07_Ner0p1r_%E8%80%83%E7%A0%94%E6%95%B0%E5%AD%A6%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%A0%B8%E5%BF%83%E4%BD%93%E7%B3%BB/index.md) — **Ner0p1r**（`81-essays-life`）
 - `2025-10-07` [Machine - DarkZero](../articles/10-ctf-writeups/2025-10-07_Z3n1th_Machine-DarkZero/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-10-07` [2025 金融行业网络安全竞赛精选赛题复盘](../articles/01-web-security/2025-10-07_Ner0p1r_2025-%E9%87%91%E8%9E%8D%E8%A1%8C%E4%B8%9A%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E7%AB%9E%E8%B5%9B%E7%B2%BE%E9%80%89%E8%B5%9B%E9%A2%98%E5%A4%8D%E7%9B%98/index.md) — **Ner0p1r**（`01-web-security`）
-- `2025-10-06` [Machine - Ghost](../articles/10-ctf-writeups/2025-10-06_Z3n1th_Machine-Ghost-d78211/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-10-06` [NewStar2025 部分wp](../articles/10-ctf-writeups/2025-10-06_zsm_NewStar2025-%E9%83%A8%E5%88%86wp/index.md) — **zsm**（`10-ctf-writeups`）
 - `2025-10-06` [Machine - Ghost](../articles/10-ctf-writeups/2025-10-06_Z3n1th_Machine-Ghost/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-10-05` [基于LocalStack本地学习AWS](../articles/80-dev-ops/2025-10-05_enoch_%E5%9F%BA%E4%BA%8ELocalStack%E6%9C%AC%E5%9C%B0%E5%AD%A6%E4%B9%A0AWS/index.md) — **enoch**（`80-dev-ops`）
@@ -1643,7 +1607,6 @@
 - `2025-10-01` [2025年9月联考学习记录](../articles/99-uncategorized/2025-10-01_w3nx1z1_2025%E5%B9%B49%E6%9C%88%E8%81%94%E8%80%83%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/index.md) — **w3nx1z1**（`99-uncategorized`）
 - `2025-09-30` [侧信道的可能](../articles/03-binary-reverse/2025-09-30_Swizzer_%E4%BE%A7%E4%BF%A1%E9%81%93%E7%9A%84%E5%8F%AF%E8%83%BD/index.md) — **Swizzer**（`03-binary-reverse`）
 - `2025-09-30` [ECC-奇异曲线](../articles/12-cryptography/2025-09-30_seandictionary_ECC-%E5%A5%87%E5%BC%82%E6%9B%B2%E7%BA%BF/index.md) — **seandictionary**（`12-cryptography`）
-- `2025-09-29` [Machine - Imagery](../articles/10-ctf-writeups/2025-09-29_Z3n1th_Machine-Imagery-75e6c1/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-09-29` [NewStarCTF2025题解](../articles/10-ctf-writeups/2025-09-29_wanth3f1ag_NewStarCTF2025%E9%A2%98%E8%A7%A3/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
 - `2025-09-29` [Machine - Imagery](../articles/10-ctf-writeups/2025-09-29_Z3n1th_Machine-Imagery/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-09-29` [Kubernetes基础入门使用](../articles/10-ctf-writeups/2025-09-29_baozongwi_Kubernetes%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8%E4%BD%BF%E7%94%A8/index.md) — **baozongwi**（`10-ctf-writeups`）
@@ -1664,7 +1627,6 @@
 - `2025-09-23` [WMCTF-2025 WriteUp与复现](../articles/10-ctf-writeups/2025-09-23_SkyAur0ra_WMCTF-2025-WriteUp%E4%B8%8E%E5%A4%8D%E7%8E%B0/index.md) — **SkyAur0ra**（`10-ctf-writeups`）
 - `2025-09-23` [HTB-Dusty Alleys](../articles/10-ctf-writeups/2025-09-23_enoch_HTB-Dusty-Alleys/index.md) — **enoch**（`10-ctf-writeups`）
 - `2025-09-23` [2025 泰山杯线下决赛 Misc Writeup](../articles/10-ctf-writeups/2025-09-23_Lunatic_2025-%E6%B3%B0%E5%B1%B1%E6%9D%AF%E7%BA%BF%E4%B8%8B%E5%86%B3%E8%B5%9B-Misc-Writeup/index.md) — **Lunatic**（`10-ctf-writeups`）
-- `2025-09-22` [Machine - Expressway](../articles/10-ctf-writeups/2025-09-22_Z3n1th_Machine-Expressway-e04220/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-09-22` [春秋云境-Privilege](../articles/02-redteam-intranet/2025-09-22_sunempty_%E6%98%A5%E7%A7%8B%E4%BA%91%E5%A2%83-Privilege/index.md) — **sunempty**（`02-redteam-intranet`）
 - `2025-09-22` [春秋云境-Exchange](../articles/02-redteam-intranet/2025-09-22_sunempty_%E6%98%A5%E7%A7%8B%E4%BA%91%E5%A2%83-Exchange/index.md) — **sunempty**（`02-redteam-intranet`）
 - `2025-09-22` [切题 2025.09](../articles/10-ctf-writeups/2025-09-22_Swizzer_%E5%88%87%E9%A2%98-2025-09/index.md) — **Swizzer**（`10-ctf-writeups`）
@@ -1726,7 +1688,6 @@
 - `2025-09-05` [在iOS Simulator上运行拆壳的ipa应用](../articles/08-mobile-security/2025-09-05_nvme0n1p_%E5%9C%A8iOS-Simulator%E4%B8%8A%E8%BF%90%E8%A1%8C%E6%8B%86%E5%A3%B3%E7%9A%84ipa%E5%BA%94%E7%94%A8/index.md) — **nvme0n1p**（`08-mobile-security`）
 - `2025-09-05` [mod n -> mod p](../articles/99-uncategorized/2025-09-05_i_mod-n-mod-p/index.md) — **i**（`99-uncategorized`）
 - `2025-09-05` [CVE-2024-35250复现](../articles/04-vuln-research/2025-09-05_s1nec-1o_CVE-2024-35250%E5%A4%8D%E7%8E%B0/index.md) — **s1nec-1o**（`04-vuln-research`）
-- `2025-09-04` [JMX](../articles/01-web-security/2025-09-04_Z3n1th_JMX-92deb1/index.md) — **Z3n1th**（`01-web-security`）
 - `2025-09-04` [迁移到 Hugo](../articles/80-dev-ops/2025-09-04_virusdefender_%E8%BF%81%E7%A7%BB%E5%88%B0-Hugo/index.md) — **virusdefender**（`80-dev-ops`）
 - `2025-09-04` [MySQL JDBC反序列化链](../articles/01-web-security/2025-09-04_wanth3f1ag_MySQL-JDBC%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E9%93%BE/index.md) — **wanth3f1ag**（`01-web-security`）
 - `2025-09-04` [JMX](../articles/01-web-security/2025-09-04_Z3n1th_JMX/index.md) — **Z3n1th**（`01-web-security`）
@@ -1765,10 +1726,8 @@
 - `2025-08-25` [NSS 4th](../articles/12-cryptography/2025-08-25_N1gh7ma12e_NSS-4th/index.md) — **N1gh7ma12e**（`12-cryptography`）
 - `2025-08-25` [HITCON2025](../articles/01-web-security/2025-08-25_baozongwi_HITCON2025/index.md) — **baozongwi**（`01-web-security`）
 - `2025-08-25` [Crypto常用工具篇](../articles/12-cryptography/2025-08-25_N1gh7ma12e_Crypto%E5%B8%B8%E7%94%A8%E5%B7%A5%E5%85%B7%E7%AF%87/index.md) — **N1gh7ma12e**（`12-cryptography`）
-- `2025-08-24` [JEP290](../articles/01-web-security/2025-08-24_Z3n1th_JEP290-e97b63/index.md) — **Z3n1th**（`01-web-security`）
 - `2025-08-24` [JS对抗与逆向_实战篇](../articles/03-binary-reverse/2025-08-24_Satoru_JS%E5%AF%B9%E6%8A%97%E4%B8%8E%E9%80%86%E5%90%91_%E5%AE%9E%E6%88%98%E7%AF%87/index.md) — **Satoru**（`03-binary-reverse`）
 - `2025-08-24` [JEP290](../articles/01-web-security/2025-08-24_Z3n1th_JEP290/index.md) — **Z3n1th**（`01-web-security`）
-- `2025-08-23` [Machine - CodeTwo](../articles/10-ctf-writeups/2025-08-23_Z3n1th_Machine-CodeTwo-071831/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-08-23` [黑暗决斗wp](../articles/10-ctf-writeups/2025-08-23_%E4%BC%8A%E5%8D%A1%E6%B4%9B%E7%BB%B4%E5%A5%87_%E9%BB%91%E6%9A%97%E5%86%B3%E6%96%97wp/index.md) — **伊卡洛维奇**（`10-ctf-writeups`）
 - `2025-08-23` [身份隐藏_无痕系列(2)](../articles/02-redteam-intranet/2025-08-23_Satoru_%E8%BA%AB%E4%BB%BD%E9%9A%90%E8%97%8F_%E6%97%A0%E7%97%95%E7%B3%BB%E5%88%97-2/index.md) — **Satoru**（`02-redteam-intranet`）
 - `2025-08-23` [Machine - CodeTwo](../articles/10-ctf-writeups/2025-08-23_Z3n1th_Machine-CodeTwo/index.md) — **Z3n1th**（`10-ctf-writeups`）
@@ -1795,7 +1754,6 @@
 - `2025-08-20` [Live Alive](../articles/99-uncategorized/2025-08-20_Swizzer_Live-Alive/index.md) — **Swizzer**（`99-uncategorized`）
 - `2025-08-20` [KCTF2025](../articles/10-ctf-writeups/2025-08-20_Liv_KCTF2025/index.md) — **Liv**（`10-ctf-writeups`）
 - `2025-08-20` [JS对抗与逆向_基础篇](../articles/12-cryptography/2025-08-20_Satoru_JS%E5%AF%B9%E6%8A%97%E4%B8%8E%E9%80%86%E5%90%91_%E5%9F%BA%E7%A1%80%E7%AF%87/index.md) — **Satoru**（`12-cryptography`）
-- `2025-08-19` [JDWP](../articles/13-network-system/2025-08-19_Z3n1th_JDWP-7b1229/index.md) — **Z3n1th**（`13-network-system`）
 - `2025-08-19` [SekaiCTF 2025 Reverse WP](../articles/10-ctf-writeups/2025-08-19_Liv_SekaiCTF-2025-Reverse-WP/index.md) — **Liv**（`10-ctf-writeups`）
 - `2025-08-19` [SEKAI 2025 Discrepancy](../articles/10-ctf-writeups/2025-08-19_enoch_SEKAI-2025-Discrepancy/index.md) — **enoch**（`10-ctf-writeups`）
 - `2025-08-19` [LilCTF2025 Blockchain - 生蚝的宝藏 - 出题人WP](../articles/10-ctf-writeups/2025-08-19_shenghuo2_LilCTF2025-Blockchain-%E7%94%9F%E8%9A%9D%E7%9A%84%E5%AE%9D%E8%97%8F-%E5%87%BA%E9%A2%98%E4%BA%BAWP/index.md) — **shenghuo2**（`10-ctf-writeups`）
@@ -1828,7 +1786,6 @@
 - `2025-08-11` [春秋云镜Tsclient](../articles/10-ctf-writeups/2025-08-11_baozongwi_%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CTsclient/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-08-11` [Linear, Fractal, Tropical](../articles/99-uncategorized/2025-08-11_Swizzer_Linear-Fractal-Tropical/index.md) — **Swizzer**（`99-uncategorized`）
 - `2025-08-11` [AFL源码阅读之afl-fuzz(1)](../articles/04-vuln-research/2025-08-11_s1nec-1o_AFL%E6%BA%90%E7%A0%81%E9%98%85%E8%AF%BB%E4%B9%8Bafl-fuzz-1/index.md) — **s1nec-1o**（`04-vuln-research`）
-- `2025-08-10` [Machine - Cobblestone](../articles/10-ctf-writeups/2025-08-10_Z3n1th_Machine-Cobblestone-6b8c3c/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-08-10` [米家中枢自动化极客版案例分享](../articles/81-essays-life/2025-08-10_inkss_%E7%B1%B3%E5%AE%B6%E4%B8%AD%E6%9E%A2%E8%87%AA%E5%8A%A8%E5%8C%96%E6%9E%81%E5%AE%A2%E7%89%88%E6%A1%88%E4%BE%8B%E5%88%86%E4%BA%AB/index.md) — **inkss**（`81-essays-life`）
 - `2025-08-10` [春秋云镜Aoselu](../articles/10-ctf-writeups/2025-08-10_baozongwi_%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CAoselu/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-08-10` [sunburn](../articles/99-uncategorized/2025-08-10_Swizzer_sunburn/index.md) — **Swizzer**（`99-uncategorized`）
@@ -1841,7 +1798,6 @@
 - `2025-08-09` [LilCTF2025wp](../articles/10-ctf-writeups/2025-08-09_wanth3f1ag_LilCTF2025wp/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
 - `2025-08-08` [NewStarCTF 2023 公开赛道](../articles/10-ctf-writeups/2025-08-08_baozongwi_NewStarCTF-2023-%E5%85%AC%E5%BC%80%E8%B5%9B%E9%81%93/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-08-08` [Dest0g3 520迎新赛](../articles/01-web-security/2025-08-08_baozongwi_Dest0g3-520%E8%BF%8E%E6%96%B0%E8%B5%9B/index.md) — **baozongwi**（`01-web-security`）
-- `2025-08-07` [Java ClassLoader](../articles/01-web-security/2025-08-07_Z3n1th_Java-ClassLoader-a3f19c/index.md) — **Z3n1th**（`01-web-security`）
 - `2025-08-07` [边学边玩](../articles/99-uncategorized/2025-08-07_Swizzer_%E8%BE%B9%E5%AD%A6%E8%BE%B9%E7%8E%A9/index.md) — **Swizzer**（`99-uncategorized`）
 - `2025-08-07` [上海网络安全大赛2025"磐石行动"re](../articles/80-dev-ops/2025-08-07_w1n9_%E4%B8%8A%E6%B5%B7%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E5%A4%A7%E8%B5%9B2025-%E7%A3%90%E7%9F%B3%E8%A1%8C%E5%8A%A8-re/index.md) — **w1n9**（`80-dev-ops`）
 - `2025-08-07` [iOS下模仿SpringBoard获取/修改通知（一）](../articles/08-mobile-security/2025-08-07_nvme0n1p_iOS%E4%B8%8B%E6%A8%A1%E4%BB%BFSpringBoard%E8%8E%B7%E5%8F%96-%E4%BF%AE%E6%94%B9%E9%80%9A%E7%9F%A5-%E4%B8%80/index.md) — **nvme0n1p**（`08-mobile-security`）
@@ -1860,7 +1816,6 @@
 - `2025-08-04` [实习小记](../articles/03-binary-reverse/2025-08-04_lrhtony_%E5%AE%9E%E4%B9%A0%E5%B0%8F%E8%AE%B0/index.md) — **lrhtony**（`03-binary-reverse`）
 - `2025-08-04` [Terminal Configuration](../articles/10-ctf-writeups/2025-08-04_zsm_Terminal-Configuration/index.md) — **zsm**（`10-ctf-writeups`）
 - `2025-08-04` [Nepctf2025 safe_bank深究](../articles/10-ctf-writeups/2025-08-04_wanth3f1ag_Nepctf2025-safe_bank%E6%B7%B1%E7%A9%B6/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
-- `2025-08-03` [Machine - Editor](../articles/10-ctf-writeups/2025-08-03_Z3n1th_Machine-Editor-64b0b5/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-08-03` [长城杯 2025 决赛 - orw](../articles/10-ctf-writeups/2025-08-03_RocketDev_%E9%95%BF%E5%9F%8E%E6%9D%AF-2025-%E5%86%B3%E8%B5%9B-orw/index.md) — **RocketDev**（`10-ctf-writeups`）
 - `2025-08-03` [使用 USRP 设备搭建 4G-LTE 基站](../articles/14-hardware-iot-ics/2025-08-03_Lunatic_%E4%BD%BF%E7%94%A8-USRP-%E8%AE%BE%E5%A4%87%E6%90%AD%E5%BB%BA-4G-LTE-%E5%9F%BA%E7%AB%99/index.md) — **Lunatic**（`14-hardware-iot-ics`）
 - `2025-08-03` [Machine - Editor](../articles/10-ctf-writeups/2025-08-03_Z3n1th_Machine-Editor/index.md) — **Z3n1th**（`10-ctf-writeups`）
@@ -1897,7 +1852,6 @@
 - `2025-07-28` [NepCTF 2025](../articles/10-ctf-writeups/2025-07-28_seandictionary_NepCTF-2025/index.md) — **seandictionary**（`10-ctf-writeups`）
 - `2025-07-28` [DeadsecCTF2025](../articles/10-ctf-writeups/2025-07-28_baozongwi_DeadsecCTF2025/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-07-28` [AFL源码阅读之afl-gcc&afl-as](../articles/04-vuln-research/2025-07-28_s1nec-1o_AFL%E6%BA%90%E7%A0%81%E9%98%85%E8%AF%BB%E4%B9%8Bafl-gcc-afl-as/index.md) — **s1nec-1o**（`04-vuln-research`）
-- `2025-07-27` [Machine - Era](../articles/10-ctf-writeups/2025-07-27_Z3n1th_Machine-Era-afd612/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-07-27` [nepctf 2025 web wp](../articles/10-ctf-writeups/2025-07-27_LamentXU_nepctf-2025-web-wp/index.md) — **LamentXU**（`10-ctf-writeups`）
 - `2025-07-27` [Seccon beginner 2025 Wp](../articles/10-ctf-writeups/2025-07-27_zsm_Seccon-beginner-2025-Wp/index.md) — **zsm**（`10-ctf-writeups`）
 - `2025-07-27` [OLLVM平坦化源码分析](../articles/03-binary-reverse/2025-07-27_Jayuyu_OLLVM%E5%B9%B3%E5%9D%A6%E5%8C%96%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/index.md) — **Jayuyu**（`03-binary-reverse`）
@@ -1914,7 +1868,6 @@
 - `2025-07-23` [XXE&CTFshow XXE](../articles/10-ctf-writeups/2025-07-23_sunempty_XXE-CTFshow-XXE/index.md) — **sunempty**（`10-ctf-writeups`）
 - `2025-07-23` [Handlebars的ast语法树注入问题](../articles/05-code-audit/2025-07-23_enoch_Handlebars%E7%9A%84ast%E8%AF%AD%E6%B3%95%E6%A0%91%E6%B3%A8%E5%85%A5%E9%97%AE%E9%A2%98/index.md) — **enoch**（`05-code-audit`）
 - `2025-07-23` [CTFshow SSTI](../articles/10-ctf-writeups/2025-07-23_sunempty_CTFshow-SSTI/index.md) — **sunempty**（`10-ctf-writeups`）
-- `2025-07-22` [Machine - Mirage](../articles/10-ctf-writeups/2025-07-22_Z3n1th_Machine-Mirage-2481cc/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-07-22` [TPCTF_baby layout回看代码分析](../articles/10-ctf-writeups/2025-07-22_sunempty_TPCTF_baby-layout%E5%9B%9E%E7%9C%8B%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90/index.md) — **sunempty**（`10-ctf-writeups`）
 - `2025-07-22` [PHP死亡exit()绕过](../articles/01-web-security/2025-07-22_sunempty_PHP%E6%AD%BB%E4%BA%A1exit-%E7%BB%95%E8%BF%87/index.md) — **sunempty**（`01-web-security`）
 - `2025-07-22` [MySQL提权](../articles/02-redteam-intranet/2025-07-22_sunempty_MySQL%E6%8F%90%E6%9D%83/index.md) — **sunempty**（`02-redteam-intranet`）
@@ -1947,7 +1900,6 @@
 - `2025-07-14` [L3HCTF 2025 wp](../articles/10-ctf-writeups/2025-07-14_enoch_L3HCTF-2025-wp/index.md) — **enoch**（`10-ctf-writeups`）
 - `2025-07-14` [CVE-2021-3129漏洞复现](../articles/04-vuln-research/2025-07-14_wanth3f1ag_CVE-2021-3129%E6%BC%8F%E6%B4%9E%E5%A4%8D%E7%8E%B0/index.md) — **wanth3f1ag**（`04-vuln-research`）
 - `2025-07-14` [CRLF注入漏洞 \| Blog of AyaN0](../articles/04-vuln-research/2025-07-14_AyaN0_CRLF%E6%B3%A8%E5%85%A5%E6%BC%8F%E6%B4%9E-Blog-of-AyaN0/index.md) — **AyaN0**（`04-vuln-research`）
-- `2025-07-13` [Machine - Outbound](../articles/10-ctf-writeups/2025-07-13_Z3n1th_Machine-Outbound-1d5266/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-07-13` [Machine - Outbound](../articles/10-ctf-writeups/2025-07-13_Z3n1th_Machine-Outbound/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-07-13` [2025 l3hctf - misc - WriteUp](../articles/10-ctf-writeups/2025-07-13_2hi5hu_2025-l3hctf-misc-WriteUp/index.md) — **2hi5hu**（`10-ctf-writeups`）
 - `2025-07-12` [初识内网渗透](../articles/02-redteam-intranet/2025-07-12_A1ic3_%E5%88%9D%E8%AF%86%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F/index.md) — **A1ic3**（`02-redteam-intranet`）
@@ -1984,7 +1936,6 @@
 - `2025-07-07` [Apache Hertzbeat<=1.7.1 h2 jdbc RCE](../articles/01-web-security/2025-07-07_fushuling_Apache-Hertzbeat-1-7-1-h2-jdbc-RCE/index.md) — **fushuling**（`01-web-security`）
 - `2025-07-07` [2025 CubeCTF](../articles/10-ctf-writeups/2025-07-07_Swizzer_2025-CubeCTF/index.md) — **Swizzer**（`10-ctf-writeups`）
 - `2025-07-07` [114514分钟能了解SSRF吗 \| Blog of AyaN0](../articles/01-web-security/2025-07-07_AyaN0_114514%E5%88%86%E9%92%9F%E8%83%BD%E4%BA%86%E8%A7%A3SSRF%E5%90%97-Blog-of-AyaN0/index.md) — **AyaN0**（`01-web-security`）
-- `2025-07-06` [Machine - Voleur](../articles/10-ctf-writeups/2025-07-06_Z3n1th_Machine-Voleur-1f8a24/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-07-06` [玄机应急响应啊啊啊](../articles/10-ctf-writeups/2025-07-06_Somokel_%E7%8E%84%E6%9C%BA%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94%E5%95%8A%E5%95%8A%E5%95%8A/index.md) — **Somokel**（`10-ctf-writeups`）
 - `2025-07-06` [新生Lab-3 基本二进制攻防训练](../articles/03-binary-reverse/2025-07-06_fushuling_%E6%96%B0%E7%94%9FLab-3-%E5%9F%BA%E6%9C%AC%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%94%BB%E9%98%B2%E8%AE%AD%E7%BB%83/index.md) — **fushuling**（`03-binary-reverse`）
 - `2025-07-06` [应急响应哇](../articles/80-dev-ops/2025-07-06_Somokel_%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94%E5%93%87/index.md) — **Somokel**（`80-dev-ops`）
@@ -1998,17 +1949,14 @@
 - `2025-07-03` [W4terCTF 2025 WriteUp - Thops's Barrier](../articles/10-ctf-writeups/2025-07-03_SkyAur0ra_W4terCTF-2025-WriteUp-Thops-s-Barrier/index.md) — **SkyAur0ra**（`10-ctf-writeups`）
 - `2025-07-03` [Frida特征分析(基于去特征的FridaServer)](../articles/08-mobile-security/2025-07-03_pangbai_Frida%E7%89%B9%E5%BE%81%E5%88%86%E6%9E%90-%E5%9F%BA%E4%BA%8E%E5%8E%BB%E7%89%B9%E5%BE%81%E7%9A%84FridaServer/index.md) — **pangbai**（`08-mobile-security`）
 - `2025-07-03` [2025 Junior.Crypt.CTF](../articles/10-ctf-writeups/2025-07-03_Swizzer_2025-Junior-Crypt-CTF/index.md) — **Swizzer**（`10-ctf-writeups`）
-- `2025-07-02` [Java Bytecode](../articles/99-uncategorized/2025-07-02_Z3n1th_Java-Bytecode-17b8db/index.md) — **Z3n1th**（`99-uncategorized`）
 - `2025-07-02` [渗透学习](../articles/02-redteam-intranet/2025-07-02_MetaVi_%E6%B8%97%E9%80%8F%E5%AD%A6%E4%B9%A0/index.md) — **MetaVi**（`02-redteam-intranet`）
 - `2025-07-02` [学学渗透](../articles/02-redteam-intranet/2025-07-02_Somokel_%E5%AD%A6%E5%AD%A6%E6%B8%97%E9%80%8F/index.md) — **Somokel**（`02-redteam-intranet`）
 - `2025-07-02` [Java Bytecode](../articles/99-uncategorized/2025-07-02_Z3n1th_Java-Bytecode/index.md) — **Z3n1th**（`99-uncategorized`）
-- `2025-07-01` [Machine - RustyKey](../articles/10-ctf-writeups/2025-07-01_Z3n1th_Machine-RustyKey-2bd6ca/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-07-01` [磨好的利剑:PHP原生类 \| Blog of AyaN0](../articles/01-web-security/2025-07-01_AyaN0_%E7%A3%A8%E5%A5%BD%E7%9A%84%E5%88%A9%E5%89%91-PHP%E5%8E%9F%E7%94%9F%E7%B1%BB-Blog-of-AyaN0/index.md) — **AyaN0**（`01-web-security`）
 - `2025-07-01` [Nosql注入 \| Blog of AyaN0](../articles/01-web-security/2025-07-01_AyaN0_Nosql%E6%B3%A8%E5%85%A5-Blog-of-AyaN0/index.md) — **AyaN0**（`01-web-security`）
 - `2025-07-01` [Machine - RustyKey](../articles/10-ctf-writeups/2025-07-01_Z3n1th_Machine-RustyKey/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-07-01` [CVE-2025-36463 Sudo_chroot Elevation of Privilege 漏洞分析 // Swings' Blog 浮生若梦](../articles/04-vuln-research/2025-07-01_Swing_CVE-2025-36463-Sudo_chroot-Elevation-of-Privileg/index.md) — **Swing**（`04-vuln-research`）
 - `2025-06-30` [Google CTF 2025](../articles/10-ctf-writeups/2025-06-30_enoch_Google-CTF-2025/index.md) — **enoch**（`10-ctf-writeups`）
-- `2025-06-29` [K8S LAN PARTY WriteUp](../articles/10-ctf-writeups/2025-06-29_Z3n1th_K8S-LAN-PARTY-WriteUp-1f0868/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-06-29` [阿里云jtools详解及codeql分析调用链](../articles/05-code-audit/2025-06-29_aecous_%E9%98%BF%E9%87%8C%E4%BA%91jtools%E8%AF%A6%E8%A7%A3%E5%8F%8Acodeql%E5%88%86%E6%9E%90%E8%B0%83%E7%94%A8%E9%93%BE/index.md) — **aecous**（`05-code-audit`）
 - `2025-06-29` [格学习笔记](../articles/12-cryptography/2025-06-29_zsm_%E6%A0%BC%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/index.md) — **zsm**（`12-cryptography`）
 - `2025-06-29` [新生Lab-2 安卓静态程序分析](../articles/99-uncategorized/2025-06-29_fushuling_%E6%96%B0%E7%94%9FLab-2-%E5%AE%89%E5%8D%93%E9%9D%99%E6%80%81%E7%A8%8B%E5%BA%8F%E5%88%86%E6%9E%90/index.md) — **fushuling**（`99-uncategorized`）
@@ -2028,7 +1976,6 @@
 - `2025-06-25` [Java反序列化CC2链](../articles/01-web-security/2025-06-25_wanth3f1ag_Java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96CC2%E9%93%BE/index.md) — **wanth3f1ag**（`01-web-security`）
 - `2025-06-23` [从零开始的H2 JDBC url bypass之旅](../articles/01-web-security/2025-06-23_fushuling_%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84H2-JDBC-url-bypass%E4%B9%8B%E6%97%85/index.md) — **fushuling**（`01-web-security`）
 - `2025-06-23` [live functional](../articles/81-essays-life/2025-06-23_Swizzer_live-functional/index.md) — **Swizzer**（`81-essays-life`）
-- `2025-06-22` [Machine - Artificial](../articles/10-ctf-writeups/2025-06-22_Z3n1th_Machine-Artificial-6a55a4/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-06-22` [MaltaCTF 2025 wp](../articles/10-ctf-writeups/2025-06-22_enoch_MaltaCTF-2025-wp/index.md) — **enoch**（`10-ctf-writeups`）
 - `2025-06-22` [Machine - Artificial](../articles/10-ctf-writeups/2025-06-22_Z3n1th_Machine-Artificial/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-06-22` [DASCTF2025上半年赛](../articles/10-ctf-writeups/2025-06-22_baozongwi_DASCTF2025%E4%B8%8A%E5%8D%8A%E5%B9%B4%E8%B5%9B/index.md) — **baozongwi**（`10-ctf-writeups`）
@@ -2065,7 +2012,6 @@
 - `2025-06-14` [smileyCTF2025](../articles/10-ctf-writeups/2025-06-14_baozongwi_smileyCTF2025/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-06-14` [Linux编程入门-进程](../articles/03-binary-reverse/2025-06-14_Monoceros406_Linux%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8-%E8%BF%9B%E7%A8%8B/index.md) — **Monoceros406**（`03-binary-reverse`）
 - `2025-06-13` [RAG技术简单入门](../articles/99-uncategorized/2025-06-13_fushuling_RAG%E6%8A%80%E6%9C%AF%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/index.md) — **fushuling**（`99-uncategorized`）
-- `2025-06-12` [Machine - TombWatcher](../articles/10-ctf-writeups/2025-06-12_Z3n1th_Machine-TombWatcher-792aa5/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-06-12` [Machine - TombWatcher](../articles/10-ctf-writeups/2025-06-12_Z3n1th_Machine-TombWatcher/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-06-11` [云计算课设](../articles/80-dev-ops/2025-06-11_zsm_%E4%BA%91%E8%AE%A1%E7%AE%97%E8%AF%BE%E8%AE%BE/index.md) — **zsm**（`80-dev-ops`）
 - `2025-06-10` [聊聊python中的UUID安全](../articles/80-dev-ops/2025-06-10_LamentXU_%E8%81%8A%E8%81%8Apython%E4%B8%AD%E7%9A%84UUID%E5%AE%89%E5%85%A8/index.md) — **LamentXU**（`80-dev-ops`）
@@ -2095,16 +2041,13 @@
 - `2025-06-06` [ctfshow入门phpCVE](../articles/10-ctf-writeups/2025-06-06_wanth3f1ag_ctfshow%E5%85%A5%E9%97%A8phpCVE/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
 - `2025-06-06` [CVE-2018-19158漏洞复现](../articles/04-vuln-research/2025-06-06_wanth3f1ag_CVE-2018-19158%E6%BC%8F%E6%B4%9E%E5%A4%8D%E7%8E%B0/index.md) — **wanth3f1ag**（`04-vuln-research`）
 - `2025-06-06` [CVE-2012-1823漏洞复现](../articles/04-vuln-research/2025-06-06_wanth3f1ag_CVE-2012-1823%E6%BC%8F%E6%B4%9E%E5%A4%8D%E7%8E%B0/index.md) — **wanth3f1ag**（`04-vuln-research`）
-- `2025-06-04` [D3CTF 2025 - WriteUp](../articles/10-ctf-writeups/2025-06-04_Z3n1th_D3CTF-2025-WriteUp-6d239a/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-06-04` [ctfshow入门sqli-labs](../articles/10-ctf-writeups/2025-06-04_wanth3f1ag_ctfshow%E5%85%A5%E9%97%A8sqli-labs/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
 - `2025-06-04` [D3CTF 2025 - WriteUp](../articles/10-ctf-writeups/2025-06-04_Z3n1th_D3CTF-2025-WriteUp/index.md) — **Z3n1th**（`10-ctf-writeups`）
-- `2025-06-03` [在 ”此电脑“ 的 ”网络位置“ 中添加文件夹或文件](../articles/81-essays-life/2025-06-03_zeroqing_%E5%9C%A8-%E6%AD%A4%E7%94%B5%E8%84%91-%E7%9A%84-%E7%BD%91%E7%BB%9C%E4%BD%8D%E7%BD%AE-%E4%B8%AD%E6%B7%BB%E5%8A%A0%E6%96%87%E4%BB%B6%E5%A4%B9%E6%88%96%E6%96%87%E4%BB%B6-f32278/index.md) — **zeroqing**（`81-essays-life`）
 - `2025-06-03` [算法设计与分析 复习笔记](../articles/80-dev-ops/2025-06-03_nvme0n1p_%E7%AE%97%E6%B3%95%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%88%86%E6%9E%90-%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0/index.md) — **nvme0n1p**（`80-dev-ops`）
 - `2025-06-03` [在 ”此电脑“ 的 ”网络位置“ 中添加文件夹或文件](../articles/81-essays-life/2025-06-03_zeroqing_%E5%9C%A8-%E6%AD%A4%E7%94%B5%E8%84%91-%E7%9A%84-%E7%BD%91%E7%BB%9C%E4%BD%8D%E7%BD%AE-%E4%B8%AD%E6%B7%BB%E5%8A%A0%E6%96%87%E4%BB%B6%E5%A4%B9%E6%88%96%E6%96%87%E4%BB%B6/index.md) — **zeroqing**（`81-essays-life`）
 - `2025-06-03` [Posts In "学习笔记"](../articles/80-dev-ops/2025-06-03_nvme0n1p_Posts-In-%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/index.md) — **nvme0n1p**（`80-dev-ops`）
 - `2025-06-03` [Parloo杯 2025 线下](../articles/10-ctf-writeups/2025-06-03_seandictionary_Parloo%E6%9D%AF-2025-%E7%BA%BF%E4%B8%8B/index.md) — **seandictionary**（`10-ctf-writeups`）
 - `2025-06-03` [D^3CTF2025](../articles/10-ctf-writeups/2025-06-03_wanth3f1ag_D-3CTF2025/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
-- `2025-06-02` [Machine - Certificate](../articles/10-ctf-writeups/2025-06-02_Z3n1th_Machine-Certificate-2baabe/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-06-02` [基础劳动法入门](../articles/81-essays-life/2025-06-02_Monoceros406_%E5%9F%BA%E7%A1%80%E5%8A%B3%E5%8A%A8%E6%B3%95%E5%85%A5%E9%97%A8/index.md) — **Monoceros406**（`81-essays-life`）
 - `2025-06-02` [THM WhyHackMe](../articles/13-network-system/2025-06-02_zsm_THM-WhyHackMe/index.md) — **zsm**（`13-network-system`）
 - `2025-06-02` [Postgresql JDBC Attack and Stuff](../articles/01-web-security/2025-06-02_su18_Postgresql-JDBC-Attack-and-Stuff/index.md) — **su18**（`01-web-security`）
@@ -2124,11 +2067,9 @@
 - `2025-05-31` [Cobalt Strike主机隐藏](../articles/02-redteam-intranet/2025-05-31_nvme0n1p_Cobalt-Strike%E4%B8%BB%E6%9C%BA%E9%9A%90%E8%97%8F/index.md) — **nvme0n1p**（`02-redteam-intranet`）
 - `2025-05-31` [C++后端开发入门-服务器模型编程](../articles/80-dev-ops/2025-05-31_Monoceros406_C-%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8-%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%A8%A1%E5%9E%8B%E7%BC%96%E7%A8%8B/index.md) — **Monoceros406**（`80-dev-ops`）
 - `2025-05-31` [C++后端开发入门-HTTP服务器编程](../articles/80-dev-ops/2025-05-31_Monoceros406_C-%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8-HTTP%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%BC%96%E7%A8%8B/index.md) — **Monoceros406**（`80-dev-ops`）
-- `2025-05-30` [解决Windows远程桌面卡在“请稍后”的问题](../articles/99-uncategorized/2025-05-30_zeroqing_%E8%A7%A3%E5%86%B3Windows%E8%BF%9C%E7%A8%8B%E6%A1%8C%E9%9D%A2%E5%8D%A1%E5%9C%A8-%E8%AF%B7%E7%A8%8D%E5%90%8E-%E7%9A%84%E9%97%AE%E9%A2%98-f60622/index.md) — **zeroqing**（`99-uncategorized`）
 - `2025-05-30` [解决Windows远程桌面卡在“请稍后”的问题](../articles/99-uncategorized/2025-05-30_zeroqing_%E8%A7%A3%E5%86%B3Windows%E8%BF%9C%E7%A8%8B%E6%A1%8C%E9%9D%A2%E5%8D%A1%E5%9C%A8-%E8%AF%B7%E7%A8%8D%E5%90%8E-%E7%9A%84%E9%97%AE%E9%A2%98/index.md) — **zeroqing**（`99-uncategorized`）
 - `2025-05-30` [ctfshow入门nodejs](../articles/10-ctf-writeups/2025-05-30_wanth3f1ag_ctfshow%E5%85%A5%E9%97%A8nodejs/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
 - `2025-05-30` [D3CTF2025](../articles/10-ctf-writeups/2025-05-30_baozongwi_D3CTF2025/index.md) — **baozongwi**（`10-ctf-writeups`）
-- `2025-05-29` [Machine - Fluffy](../articles/10-ctf-writeups/2025-05-29_Z3n1th_Machine-Fluffy-d9a372/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-05-29` [使用Paddle进行图片ocr识别](../articles/10-ctf-writeups/2025-05-29_w3nx1z1_%E4%BD%BF%E7%94%A8Paddle%E8%BF%9B%E8%A1%8C%E5%9B%BE%E7%89%87ocr%E8%AF%86%E5%88%AB/index.md) — **w3nx1z1**（`10-ctf-writeups`）
 - `2025-05-29` [js原型链污染](../articles/01-web-security/2025-05-29_wanth3f1ag_js%E5%8E%9F%E5%9E%8B%E9%93%BE%E6%B1%A1%E6%9F%93/index.md) — **wanth3f1ag**（`01-web-security`）
 - `2025-05-29` [Machine - Fluffy](../articles/10-ctf-writeups/2025-05-29_Z3n1th_Machine-Fluffy/index.md) — **Z3n1th**（`10-ctf-writeups`）
@@ -2161,7 +2102,6 @@
 - `2025-05-24` [一场实战中的Jboss反序列化绕过](../articles/01-web-security/2025-05-24_aecous_%E4%B8%80%E5%9C%BA%E5%AE%9E%E6%88%98%E4%B8%AD%E7%9A%84Jboss%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%BB%95%E8%BF%87/index.md) — **aecous**（`01-web-security`）
 - `2025-05-24` [ruoyi4.8后台RCE分析](../articles/01-web-security/2025-05-24_aecous_ruoyi4-8%E5%90%8E%E5%8F%B0RCE%E5%88%86%E6%9E%90/index.md) — **aecous**（`01-web-security`）
 - `2025-05-23` [PHP反序列化-Yii框架](../articles/01-web-security/2025-05-23_wanth3f1ag_PHP%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96-Yii%E6%A1%86%E6%9E%B6/index.md) — **wanth3f1ag**（`01-web-security`）
-- `2025-05-22` [2025 Software System Competition Final WriteUp](../articles/10-ctf-writeups/2025-05-22_Z3n1th_2025-Software-System-Competition-Final-WriteUp-e3f5d2/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-05-22` [京麒CTF2025热身赛](../articles/10-ctf-writeups/2025-05-22_baozongwi_%E4%BA%AC%E9%BA%92CTF2025%E7%83%AD%E8%BA%AB%E8%B5%9B/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-05-22` [[读论文 ISSTA ’23]Tai-e: A Developer-Friendly Static Analysis Framework for Java by Harnessing the Good Designs of Classics](../articles/05-code-audit/2025-05-22_fushuling_%E8%AF%BB%E8%AE%BA%E6%96%87-ISSTA-23-Tai-e-A-Developer-Friendly-Static-A/index.md) — **fushuling**（`05-code-audit`）
 - `2025-05-22` [Parloo杯 2025](../articles/10-ctf-writeups/2025-05-22_seandictionary_Parloo%E6%9D%AF-2025/index.md) — **seandictionary**（`10-ctf-writeups`）
@@ -2175,7 +2115,6 @@
 - `2025-05-21` [I‘m back](../articles/80-dev-ops/2025-05-21_N1gh7ma12e_I-m-back/index.md) — **N1gh7ma12e**（`80-dev-ops`）
 - `2025-05-20` [2025ISCC 复现](../articles/10-ctf-writeups/2025-05-20_huanghunr_2025ISCC-%E5%A4%8D%E7%8E%B0/index.md) — **huanghunr**（`10-ctf-writeups`）
 - `2025-05-20` [SpringAop新链实现任意无参方法调用](../articles/01-web-security/2025-05-20_Infernity_SpringAop%E6%96%B0%E9%93%BE%E5%AE%9E%E7%8E%B0%E4%BB%BB%E6%84%8F%E6%97%A0%E5%8F%82%E6%96%B9%E6%B3%95%E8%B0%83%E7%94%A8/index.md) — **Infernity**（`01-web-security`）
-- `2025-05-19` [Machine - Puppy](../articles/10-ctf-writeups/2025-05-19_Z3n1th_Machine-Puppy-0e560f/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-05-19` [春秋GeatWall](../articles/01-web-security/2025-05-19_0raN9e_%E6%98%A5%E7%A7%8BGeatWall/index.md) — **0raN9e**（`01-web-security`）
 - `2025-05-19` [filters-chain实现RCE](../articles/01-web-security/2025-05-19_wanth3f1ag_filters-chain%E5%AE%9E%E7%8E%B0RCE/index.md) — **wanth3f1ag**（`01-web-security`）
 - `2025-05-19` [Machine - Puppy](../articles/10-ctf-writeups/2025-05-19_Z3n1th_Machine-Puppy/index.md) — **Z3n1th**（`10-ctf-writeups`）
@@ -2198,7 +2137,6 @@
 - `2025-05-15` [Misc-流量分析](../articles/01-web-security/2025-05-15_Lunatic_Misc-%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/index.md) — **Lunatic**（`01-web-security`）
 - `2025-05-15` [Frida检测下frida-dexdump的使用姿势](../articles/08-mobile-security/2025-05-15_%E4%B8%A4%E5%8F%AA%E7%BE%8A_Frida%E6%A3%80%E6%B5%8B%E4%B8%8Bfrida-dexdump%E7%9A%84%E4%BD%BF%E7%94%A8%E5%A7%BF%E5%8A%BF/index.md) — **两只羊**（`08-mobile-security`）
 - `2025-05-15` [CVE-2024-2961漏洞复现](../articles/04-vuln-research/2025-05-15_wanth3f1ag_CVE-2024-2961%E6%BC%8F%E6%B4%9E%E5%A4%8D%E7%8E%B0/index.md) — **wanth3f1ag**（`04-vuln-research`）
-- `2025-05-14` [网络通讯协议图](../articles/99-uncategorized/2025-05-14_zeroqing_%E7%BD%91%E7%BB%9C%E9%80%9A%E8%AE%AF%E5%8D%8F%E8%AE%AE%E5%9B%BE-ab5a98/index.md) — **zeroqing**（`99-uncategorized`）
 - `2025-05-14` [网络通讯协议图](../articles/99-uncategorized/2025-05-14_zeroqing_%E7%BD%91%E7%BB%9C%E9%80%9A%E8%AE%AF%E5%8D%8F%E8%AE%AE%E5%9B%BE/index.md) — **zeroqing**（`99-uncategorized`）
 - `2025-05-14` [ctfshow西瓜杯](../articles/10-ctf-writeups/2025-05-14_wanth3f1ag_ctfshow%E8%A5%BF%E7%93%9C%E6%9D%AF/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
 - `2025-05-14` [ISCC2025区域赛](../articles/01-web-security/2025-05-14_baozongwi_ISCC2025%E5%8C%BA%E5%9F%9F%E8%B5%9B/index.md) — **baozongwi**（`01-web-security`）
@@ -2209,7 +2147,6 @@
 - `2025-05-13` [[趣题记录] GCD Sum](../articles/99-uncategorized/2025-05-13_i_%E8%B6%A3%E9%A2%98%E8%AE%B0%E5%BD%95-GCD-Sum/index.md) — **i**（`99-uncategorized`）
 - `2025-05-13` [BUUCTF WEB入门题小记](../articles/10-ctf-writeups/2025-05-13_imi-imiab_BUUCTF-WEB%E5%85%A5%E9%97%A8%E9%A2%98%E5%B0%8F%E8%AE%B0/index.md) — **imi-imiab**（`10-ctf-writeups`）
 - `2025-05-12` [一些使用AI的小经验](../articles/99-uncategorized/2025-05-12_i_%E4%B8%80%E4%BA%9B%E4%BD%BF%E7%94%A8AI%E7%9A%84%E5%B0%8F%E7%BB%8F%E9%AA%8C/index.md) — **i**（`99-uncategorized`）
-- `2025-05-11` [Machine - Planning](../articles/10-ctf-writeups/2025-05-11_Z3n1th_Machine-Planning-8eef6e/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-05-11` [御网杯2025 wp by ENOCH](../articles/10-ctf-writeups/2025-05-11_enoch_%E5%BE%A1%E7%BD%91%E6%9D%AF2025-wp-by-ENOCH/index.md) — **enoch**（`10-ctf-writeups`）
 - `2025-05-11` [Qt6开发入门-常用控件简介](../articles/99-uncategorized/2025-05-11_Monoceros406_Qt6%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8-%E5%B8%B8%E7%94%A8%E6%8E%A7%E4%BB%B6%E7%AE%80%E4%BB%8B/index.md) — **Monoceros406**（`99-uncategorized`）
 - `2025-05-11` [Qt6开发入门-Qt框架综述](../articles/13-network-system/2025-05-11_Monoceros406_Qt6%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8-Qt%E6%A1%86%E6%9E%B6%E7%BB%BC%E8%BF%B0/index.md) — **Monoceros406**（`13-network-system`）
@@ -2247,8 +2184,6 @@
 - `2025-05-05` [sqlmap使用](../articles/01-web-security/2025-05-05_baozongwi_sqlmap%E4%BD%BF%E7%94%A8/index.md) — **baozongwi**（`01-web-security`）
 - `2025-05-05` [Qt6开发入门-环境配置与入门](../articles/80-dev-ops/2025-05-05_Monoceros406_Qt6%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8-%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%85%A5%E9%97%A8/index.md) — **Monoceros406**（`80-dev-ops`）
 - `2025-05-05` [C++后端开发入门-环境配置与多线程编程](../articles/80-dev-ops/2025-05-05_Monoceros406_C-%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8-%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%A4%9A%E7%BA%BF%E7%A8%8B%E7%BC%96%E7%A8%8B/index.md) — **Monoceros406**（`80-dev-ops`）
-- `2025-05-04` [Machine - Environment](../articles/10-ctf-writeups/2025-05-04_Z3n1th_Machine-Environment-7d335e/index.md) — **Z3n1th**（`10-ctf-writeups`）
-- `2025-05-04` [Java Reflection](../articles/99-uncategorized/2025-05-04_Z3n1th_Java-Reflection-474f61/index.md) — **Z3n1th**（`99-uncategorized`）
 - `2025-05-04` [渗透记录：春秋云镜 Flarum](../articles/10-ctf-writeups/2025-05-04_nvme0n1p_%E6%B8%97%E9%80%8F%E8%AE%B0%E5%BD%95-%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9C-Flarum/index.md) — **nvme0n1p**（`10-ctf-writeups`）
 - `2025-05-04` [渗透记录：春秋云镜 Delivery](../articles/10-ctf-writeups/2025-05-04_nvme0n1p_%E6%B8%97%E9%80%8F%E8%AE%B0%E5%BD%95-%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9C-Delivery/index.md) — **nvme0n1p**（`10-ctf-writeups`）
 - `2025-05-04` [五一长假vue3+nodejs全栈项目复盘](../articles/80-dev-ops/2025-05-04_zsm_%E4%BA%94%E4%B8%80%E9%95%BF%E5%81%87vue3-nodejs%E5%85%A8%E6%A0%88%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/index.md) — **zsm**（`80-dev-ops`）
@@ -2269,7 +2204,6 @@
 - `2025-04-29` [ctfshowSql注入](../articles/10-ctf-writeups/2025-04-29_baozongwi_ctfshowSql%E6%B3%A8%E5%85%A5/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-04-29` [PHP_=7.4.21 Development Server源码泄露漏洞](../articles/10-ctf-writeups/2025-04-29_YUNiversity_PHP_-7-4-21-Development-Server%E6%BA%90%E7%A0%81%E6%B3%84%E9%9C%B2%E6%BC%8F%E6%B4%9E/index.md) — **YUNiversity**（`10-ctf-writeups`）
 - `2025-04-29` [Jinjia2-SSTI请求头回显](../articles/01-web-security/2025-04-29_YUNiversity_Jinjia2-SSTI%E8%AF%B7%E6%B1%82%E5%A4%B4%E5%9B%9E%E6%98%BE/index.md) — **YUNiversity**（`01-web-security`）
-- `2025-04-28` [Machine - Eureka](../articles/10-ctf-writeups/2025-04-28_Z3n1th_Machine-Eureka-4d4a1b/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-04-28` [初见XXE \| Blog of AyaN0](../articles/01-web-security/2025-04-28_AyaN0_%E5%88%9D%E8%A7%81XXE-Blog-of-AyaN0/index.md) — **AyaN0**（`01-web-security`）
 - `2025-04-28` [关于HTB-THM连不上](../articles/10-ctf-writeups/2025-04-28_zsm_%E5%85%B3%E4%BA%8EHTB-THM%E8%BF%9E%E4%B8%8D%E4%B8%8A/index.md) — **zsm**（`10-ctf-writeups`）
 - `2025-04-28` [sekaiCTF-Untitled Encore](../articles/10-ctf-writeups/2025-04-28_Jayuyu_sekaiCTF-Untitled-Encore/index.md) — **Jayuyu**（`10-ctf-writeups`）
@@ -2285,11 +2219,9 @@
 - `2025-04-26` [ACTF2025misc题解](../articles/10-ctf-writeups/2025-04-26_MetaVi_ACTF2025misc%E9%A2%98%E8%A7%A3/index.md) — **MetaVi**（`10-ctf-writeups`）
 - `2025-04-26` [ACTF2025(webAK)](../articles/10-ctf-writeups/2025-04-26_baozongwi_ACTF2025-webAK/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-04-26` [2025ACTF](../articles/10-ctf-writeups/2025-04-26_Wh1teJ0ker_2025ACTF/index.md) — **Wh1teJ0ker**（`10-ctf-writeups`）
-- `2025-04-25` [Apache Tomcat RCE Analysis(CVE-2025-24813)](../articles/04-vuln-research/2025-04-25_Z3n1th_Apache-Tomcat-RCE-Analysis-CVE-2025-24813-67565b/index.md) — **Z3n1th**（`04-vuln-research`）
 - `2025-04-25` [常见加解密算法](../articles/12-cryptography/2025-04-25_Jayuyu_%E5%B8%B8%E8%A7%81%E5%8A%A0%E8%A7%A3%E5%AF%86%E7%AE%97%E6%B3%95/index.md) — **Jayuyu**（`12-cryptography`）
 - `2025-04-25` [Apache Tomcat RCE Analysis(CVE-2025-24813)](../articles/04-vuln-research/2025-04-25_Z3n1th_Apache-Tomcat-RCE-Analysis-CVE-2025-24813/index.md) — **Z3n1th**（`04-vuln-research`）
 - `2025-04-24` [2025TGCTF Re-Wp+复现](../articles/10-ctf-writeups/2025-04-24_huanghunr_2025TGCTF-Re-Wp-%E5%A4%8D%E7%8E%B0/index.md) — **huanghunr**（`10-ctf-writeups`）
-- `2025-04-23` [Machine - Scepter](../articles/10-ctf-writeups/2025-04-23_Z3n1th_Machine-Scepter-f362af/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-04-23` [能源大赛2025](../articles/12-cryptography/2025-04-23_zsm_%E8%83%BD%E6%BA%90%E5%A4%A7%E8%B5%9B2025/index.md) — **zsm**（`12-cryptography`）
 - `2025-04-23` [成长之始](../articles/81-essays-life/2025-04-23_SkyAur0ra_%E6%88%90%E9%95%BF%E4%B9%8B%E5%A7%8B/index.md) — **SkyAur0ra**（`81-essays-life`）
 - `2025-04-23` [关于靶场网络配置](../articles/10-ctf-writeups/2025-04-23_zsm_%E5%85%B3%E4%BA%8E%E9%9D%B6%E5%9C%BA%E7%BD%91%E7%BB%9C%E9%85%8D%E7%BD%AE/index.md) — **zsm**（`10-ctf-writeups`）
@@ -2335,7 +2267,6 @@
 - `2025-04-17` [Frida-Labs wp](../articles/10-ctf-writeups/2025-04-17_arch3rn4r_Frida-Labs-wp/index.md) — **arch3rn4r**（`10-ctf-writeups`）
 - `2025-04-17` [2022 unctf wp \| s1rius' space](../articles/10-ctf-writeups/2025-04-17_s1rius_2022-unctf-wp-s1rius-space/index.md) — **s1rius**（`10-ctf-writeups`）
 - `2025-04-17` [1753ctf - WriteUp & 复现](../articles/10-ctf-writeups/2025-04-17_2hi5hu_1753ctf-WriteUp-%E5%A4%8D%E7%8E%B0/index.md) — **2hi5hu**（`10-ctf-writeups`）
-- `2025-04-16` [What's the hash of HTB WriteUp](../articles/10-ctf-writeups/2025-04-16_Z3n1th_What-s-the-hash-of-HTB-WriteUp-cf5467/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-04-16` [春秋云境-Flarum](../articles/02-redteam-intranet/2025-04-16_s1mh0_%E6%98%A5%E7%A7%8B%E4%BA%91%E5%A2%83-Flarum/index.md) — **s1mh0**（`02-redteam-intranet`）
 - `2025-04-16` [对于RCE和文件包含的一点总结](../articles/01-web-security/2025-04-16_wanth3f1ag_%E5%AF%B9%E4%BA%8ERCE%E5%92%8C%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E7%9A%84%E4%B8%80%E7%82%B9%E6%80%BB%E7%BB%93/index.md) — **wanth3f1ag**（`01-web-security`）
 - `2025-04-16` [关于汽车固件及逆向的一点学习](../articles/14-hardware-iot-ics/2025-04-16_xyy9233_%E5%85%B3%E4%BA%8E%E6%B1%BD%E8%BD%A6%E5%9B%BA%E4%BB%B6%E5%8F%8A%E9%80%86%E5%90%91%E7%9A%84%E4%B8%80%E7%82%B9%E5%AD%A6%E4%B9%A0/index.md) — **xyy9233**（`14-hardware-iot-ics`）
@@ -2365,21 +2296,18 @@
 - `2025-04-14` [TGCTF2025](../articles/10-ctf-writeups/2025-04-14_zsm_TGCTF2025/index.md) — **zsm**（`10-ctf-writeups`）
 - `2025-04-14` [TGCTF](../articles/10-ctf-writeups/2025-04-14_Jayuyu_TGCTF/index.md) — **Jayuyu**（`10-ctf-writeups`）
 - `2025-04-14` [Android逆向之Wiki篇](../articles/08-mobile-security/2025-04-14_s1nec-1o_Android%E9%80%86%E5%90%91%E4%B9%8BWiki%E7%AF%87/index.md) — **s1nec-1o**（`08-mobile-security`）
-- `2025-04-13` [Machine - Nocturnal](../articles/10-ctf-writeups/2025-04-13_Z3n1th_Machine-Nocturnal-78fe64/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-04-13` [unidbg模拟执行的去除ollvm混淆 - Aaron](../articles/03-binary-reverse/2025-04-13_aar0n3906_unidbg%E6%A8%A1%E6%8B%9F%E6%89%A7%E8%A1%8C%E7%9A%84%E5%8E%BB%E9%99%A4ollvm%E6%B7%B7%E6%B7%86-Aaron/index.md) — **aar0n3906**（`03-binary-reverse`）
 - `2025-04-13` [TGCTF2025misc全解](../articles/10-ctf-writeups/2025-04-13_MetaVi_TGCTF2025misc%E5%85%A8%E8%A7%A3/index.md) — **MetaVi**（`10-ctf-writeups`）
 - `2025-04-13` [TGCTF 2025 逆向WP](../articles/10-ctf-writeups/2025-04-13_Liv_TGCTF-2025-%E9%80%86%E5%90%91WP/index.md) — **Liv**（`10-ctf-writeups`）
 - `2025-04-13` [TGCTF 2025 - Misc - WriteUp](../articles/10-ctf-writeups/2025-04-13_2hi5hu_TGCTF-2025-Misc-WriteUp/index.md) — **2hi5hu**（`10-ctf-writeups`）
 - `2025-04-13` [Machine - Nocturnal](../articles/10-ctf-writeups/2025-04-13_Z3n1th_Machine-Nocturnal/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-04-13` [1753CTF2025](../articles/10-ctf-writeups/2025-04-13_baozongwi_1753CTF2025/index.md) — **baozongwi**（`10-ctf-writeups`）
-- `2025-04-12` [Python Prototype Pollution Analysis](../articles/01-web-security/2025-04-12_Z3n1th_Python-Prototype-Pollution-Analysis-98e5b9/index.md) — **Z3n1th**（`01-web-security`）
 - `2025-04-12` [渗透记录：春秋云镜 Initial](../articles/10-ctf-writeups/2025-04-12_nvme0n1p_%E6%B8%97%E9%80%8F%E8%AE%B0%E5%BD%95-%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9C-Initial/index.md) — **nvme0n1p**（`10-ctf-writeups`）
 - `2025-04-12` [渗透记录：春秋云镜 2022网鼎杯半决赛复盘](../articles/10-ctf-writeups/2025-04-12_nvme0n1p_%E6%B8%97%E9%80%8F%E8%AE%B0%E5%BD%95-%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9C-2022%E7%BD%91%E9%BC%8E%E6%9D%AF%E5%8D%8A%E5%86%B3%E8%B5%9B%E5%A4%8D%E7%9B%98/index.md) — **nvme0n1p**（`10-ctf-writeups`）
 - `2025-04-12` [反序列化payload缩小技术](../articles/01-web-security/2025-04-12_aiyakami_%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96payload%E7%BC%A9%E5%B0%8F%E6%8A%80%E6%9C%AF/index.md) — **aiyakami**（`01-web-security`）
 - `2025-04-12` [内存马的一些学习](../articles/01-web-security/2025-04-12_aiyakami_%E5%86%85%E5%AD%98%E9%A9%AC%E7%9A%84%E4%B8%80%E4%BA%9B%E5%AD%A6%E4%B9%A0/index.md) — **aiyakami**（`01-web-security`）
 - `2025-04-12` [log4j2（CVE-2021-44228） 漏洞分析](../articles/04-vuln-research/2025-04-12_Jasper_sec_log4j2-CVE-2021-44228-%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/index.md) — **Jasper_sec**（`04-vuln-research`）
 - `2025-04-12` [Python Prototype Pollution Analysis](../articles/01-web-security/2025-04-12_Z3n1th_Python-Prototype-Pollution-Analysis/index.md) — **Z3n1th**（`01-web-security`）
-- `2025-04-11` [Machine - WhiteRabbit](../articles/10-ctf-writeups/2025-04-11_Z3n1th_Machine-WhiteRabbit-05783e/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-04-11` [玄机第七章](../articles/10-ctf-writeups/2025-04-11_baozongwi_%E7%8E%84%E6%9C%BA%E7%AC%AC%E4%B8%83%E7%AB%A0/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-04-11` [漏洞分析之 CVE-2021-44228](../articles/04-vuln-research/2025-04-11_weyung_%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90%E4%B9%8B-CVE-2021-44228/index.md) — **weyung**（`04-vuln-research`）
 - `2025-04-11` [渗透记录：春秋云镜 GreatWall](../articles/10-ctf-writeups/2025-04-11_nvme0n1p_%E6%B8%97%E9%80%8F%E8%AE%B0%E5%BD%95-%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9C-GreatWall/index.md) — **nvme0n1p**（`10-ctf-writeups`）
@@ -2428,10 +2356,8 @@
 - `2025-04-05` [squ1rrelCTF2025](../articles/10-ctf-writeups/2025-04-05_baozongwi_squ1rrelCTF2025/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-04-05` [plaidCTF2025](../articles/10-ctf-writeups/2025-04-05_baozongwi_plaidCTF2025/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-04-05` [2025阴间CTF](../articles/10-ctf-writeups/2025-04-05_Wh1teJ0ker_2025%E9%98%B4%E9%97%B4CTF/index.md) — **Wh1teJ0ker**（`10-ctf-writeups`）
-- `2025-04-04` [NCTF2024 WriteUp](../articles/10-ctf-writeups/2025-04-04_Z3n1th_NCTF2024-WriteUp-c68587/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-04-04` [NCTF2024 WriteUp](../articles/10-ctf-writeups/2025-04-04_Z3n1th_NCTF2024-WriteUp/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-04-04` [2025 XYCTF](../articles/10-ctf-writeups/2025-04-04_weyung_2025-XYCTF/index.md) — **weyung**（`10-ctf-writeups`）
-- `2025-04-03` [Machine - Haze](../articles/10-ctf-writeups/2025-04-03_Z3n1th_Machine-Haze-f0637d/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-04-03` [玄机靶场第一章学习笔记](../articles/10-ctf-writeups/2025-04-03_Chimedal_%E7%8E%84%E6%9C%BA%E9%9D%B6%E5%9C%BA%E7%AC%AC%E4%B8%80%E7%AB%A0%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/index.md) — **Chimedal**（`10-ctf-writeups`）
 - `2025-04-03` [春秋云境-Delegation](../articles/02-redteam-intranet/2025-04-03_s1mh0_%E6%98%A5%E7%A7%8B%E4%BA%91%E5%A2%83-Delegation/index.md) — **s1mh0**（`02-redteam-intranet`）
 - `2025-04-03` [SSRF & CSRF](../articles/01-web-security/2025-04-03_weyung_SSRF-CSRF/index.md) — **weyung**（`01-web-security`）
@@ -2479,8 +2405,6 @@
 - `2025-03-27` [Tomcat CVE-2025-24813 复现](../articles/04-vuln-research/2025-03-27_Jasper_sec_Tomcat-CVE-2025-24813-%E5%A4%8D%E7%8E%B0/index.md) — **Jasper_sec**（`04-vuln-research`）
 - `2025-03-27` [TIMECapsule & justDeserialize 学习动态代理](../articles/10-ctf-writeups/2025-03-27_AsaL1n_TIMECapsule-justDeserialize-%E5%AD%A6%E4%B9%A0%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86/index.md) — **AsaL1n**（`10-ctf-writeups`）
 - `2025-03-27` [2024 网鼎杯网络安全大赛青龙组 Misc Writeup](../articles/10-ctf-writeups/2025-03-27_Lunatic_2024-%E7%BD%91%E9%BC%8E%E6%9D%AF%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E5%A4%A7%E8%B5%9B%E9%9D%92%E9%BE%99%E7%BB%84-Misc-Writeup/index.md) — **Lunatic**（`10-ctf-writeups`）
-- `2025-03-26` [解决 After Effects 软件非正版弹窗问题](../articles/99-uncategorized/2025-03-26_zeroqing_%E8%A7%A3%E5%86%B3-After-Effects-%E8%BD%AF%E4%BB%B6%E9%9D%9E%E6%AD%A3%E7%89%88%E5%BC%B9%E7%AA%97%E9%97%AE%E9%A2%98-d80316/index.md) — **zeroqing**（`99-uncategorized`）
-- `2025-03-26` [2025 Software System Competition Semi-Finals WriteUp](../articles/10-ctf-writeups/2025-03-26_Z3n1th_2025-Software-System-Competition-Semi-Finals-Wri-adbf62/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-03-26` [解决 After Effects 软件非正版弹窗问题](../articles/99-uncategorized/2025-03-26_zeroqing_%E8%A7%A3%E5%86%B3-After-Effects-%E8%BD%AF%E4%BB%B6%E9%9D%9E%E6%AD%A3%E7%89%88%E5%BC%B9%E7%AA%97%E9%97%AE%E9%A2%98/index.md) — **zeroqing**（`99-uncategorized`）
 - `2025-03-26` [Docker 应用分享](../articles/80-dev-ops/2025-03-26_inkss_Docker-%E5%BA%94%E7%94%A8%E5%88%86%E4%BA%AB/index.md) — **inkss**（`80-dev-ops`）
 - `2025-03-26` [Cyber Apocalypse CTF 2025 - WriteUp](../articles/10-ctf-writeups/2025-03-26_2hi5hu_Cyber-Apocalypse-CTF-2025-WriteUp/index.md) — **2hi5hu**（`10-ctf-writeups`）
@@ -2492,7 +2416,6 @@
 - `2025-03-25` [CVE-2017-15715漏洞复现](../articles/04-vuln-research/2025-03-25_wanth3f1ag_CVE-2017-15715%E6%BC%8F%E6%B4%9E%E5%A4%8D%E7%8E%B0/index.md) — **wanth3f1ag**（`04-vuln-research`）
 - `2025-03-25` [CTFshow文件上传](../articles/10-ctf-writeups/2025-03-25_sunempty_CTFshow%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/index.md) — **sunempty**（`10-ctf-writeups`）
 - `2025-03-25` [CTFshow1024杯](../articles/10-ctf-writeups/2025-03-25_sunempty_CTFshow1024%E6%9D%AF/index.md) — **sunempty**（`10-ctf-writeups`）
-- `2025-03-24` [Machine - Code](../articles/10-ctf-writeups/2025-03-24_Z3n1th_Machine-Code-e36d7d/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-03-24` [软件安全赛复现](../articles/13-network-system/2025-03-24_Lwwww_%E8%BD%AF%E4%BB%B6%E5%AE%89%E5%85%A8%E8%B5%9B%E5%A4%8D%E7%8E%B0/index.md) — **Lwwww**（`13-network-system`）
 - `2025-03-24` [极客大挑战2020wp--web(已做完)](../articles/01-web-security/2025-03-24_wanth3f1ag_%E6%9E%81%E5%AE%A2%E5%A4%A7%E6%8C%91%E6%88%982020wp-web-%E5%B7%B2%E5%81%9A%E5%AE%8C/index.md) — **wanth3f1ag**（`01-web-security`）
 - `2025-03-24` [NCTF2024](../articles/10-ctf-writeups/2025-03-24_Liv_NCTF2024/index.md) — **Liv**（`10-ctf-writeups`）
@@ -2506,7 +2429,6 @@
 - `2025-03-24` [2025第五届“红明谷”杯大赛｜初赛Writeup](../articles/10-ctf-writeups/2025-03-24_1cePeak_2025%E7%AC%AC%E4%BA%94%E5%B1%8A-%E7%BA%A2%E6%98%8E%E8%B0%B7-%E6%9D%AF%E5%A4%A7%E8%B5%9B-%E5%88%9D%E8%B5%9BWriteup/index.md) — **1cePeak**（`10-ctf-writeups`）
 - `2025-03-24` [EventListenerList触发任意toString](../articles/04-vuln-research/2025-03-24_Infernity_EventListenerList%E8%A7%A6%E5%8F%91%E4%BB%BB%E6%84%8FtoString/index.md) — **Infernity**（`04-vuln-research`）
 - `2025-03-24` [Aspectjweaver反序列化](../articles/01-web-security/2025-03-24_Infernity_Aspectjweaver%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) — **Infernity**（`01-web-security`）
-- `2025-03-23` [如何在 WordPress 中禁用 xmlrpc.php 以提高安全性](../articles/01-web-security/2025-03-23_zeroqing_%E5%A6%82%E4%BD%95%E5%9C%A8-WordPress-%E4%B8%AD%E7%A6%81%E7%94%A8-xmlrpc-php-%E4%BB%A5%E6%8F%90%E9%AB%98%E5%AE%89%E5%85%A8%E6%80%A7-a4df07/index.md) — **zeroqing**（`01-web-security`）
 - `2025-03-23` [（100%）408 操作系统完整笔记](../articles/13-network-system/2025-03-23_Ner0p1r_100-408-%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%AE%8C%E6%95%B4%E7%AC%94%E8%AE%B0/index.md) — **Ner0p1r**（`13-network-system`）
 - `2025-03-23` [记一次weblogic-10.3.6.0靶场漏洞利用](../articles/04-vuln-research/2025-03-23_wanth3f1ag_%E8%AE%B0%E4%B8%80%E6%AC%A1weblogic-10-3-6-0%E9%9D%B6%E5%9C%BA%E6%BC%8F%E6%B4%9E%E5%88%A9%E7%94%A8/index.md) — **wanth3f1ag**（`04-vuln-research`）
 - `2025-03-23` [如何在 WordPress 中禁用 xmlrpc.php 以提高安全性](../articles/01-web-security/2025-03-23_zeroqing_%E5%A6%82%E4%BD%95%E5%9C%A8-WordPress-%E4%B8%AD%E7%A6%81%E7%94%A8-xmlrpc-php-%E4%BB%A5%E6%8F%90%E9%AB%98%E5%AE%89%E5%85%A8%E6%80%A7/index.md) — **zeroqing**（`01-web-security`）
@@ -2517,9 +2439,6 @@
 - `2025-03-22` [2025PolarCTF春季赛](../articles/10-ctf-writeups/2025-03-22_zsm_2025PolarCTF%E6%98%A5%E5%AD%A3%E8%B5%9B/index.md) — **zsm**（`10-ctf-writeups`）
 - `2025-03-22` [2025 红明谷杯初赛部分题解](../articles/10-ctf-writeups/2025-03-22_nvme0n1p_2025-%E7%BA%A2%E6%98%8E%E8%B0%B7%E6%9D%AF%E5%88%9D%E8%B5%9B%E9%83%A8%E5%88%86%E9%A2%98%E8%A7%A3/index.md) — **nvme0n1p**（`10-ctf-writeups`）
 - `2025-03-22` [2025 红明谷杯 - Crypto](../articles/10-ctf-writeups/2025-03-22_weyung_2025-%E7%BA%A2%E6%98%8E%E8%B0%B7%E6%9D%AF-Crypto/index.md) — **weyung**（`10-ctf-writeups`）
-- `2025-03-21` [使用WP Mail SMTP让你的博客实现邮件提醒](../articles/10-ctf-writeups/2025-03-21_zeroqing_%E4%BD%BF%E7%94%A8WP-Mail-SMTP%E8%AE%A9%E4%BD%A0%E7%9A%84%E5%8D%9A%E5%AE%A2%E5%AE%9E%E7%8E%B0%E9%82%AE%E4%BB%B6%E6%8F%90%E9%86%92-c77d44/index.md) — **zeroqing**（`10-ctf-writeups`）
-- `2025-03-21` [Machine - TheFrizz](../articles/10-ctf-writeups/2025-03-21_Z3n1th_Machine-TheFrizz-2737bb/index.md) — **Z3n1th**（`10-ctf-writeups`）
-- `2025-03-21` [ARL资产灯塔忘记密码重置](../articles/80-dev-ops/2025-03-21_zeroqing_ARL%E8%B5%84%E4%BA%A7%E7%81%AF%E5%A1%94%E5%BF%98%E8%AE%B0%E5%AF%86%E7%A0%81%E9%87%8D%E7%BD%AE-919de1/index.md) — **zeroqing**（`80-dev-ops`）
 - `2025-03-21` [浅谈 AI 如何与电商精细化运营相结合](../articles/99-uncategorized/2025-03-21_Ner0p1r_%E6%B5%85%E8%B0%88-AI-%E5%A6%82%E4%BD%95%E4%B8%8E%E7%94%B5%E5%95%86%E7%B2%BE%E7%BB%86%E5%8C%96%E8%BF%90%E8%90%A5%E7%9B%B8%E7%BB%93%E5%90%88/index.md) — **Ner0p1r**（`99-uncategorized`）
 - `2025-03-21` [密码学！！救救我！！！](../articles/12-cryptography/2025-03-21_xyy9233_%E5%AF%86%E7%A0%81%E5%AD%A6-%E6%95%91%E6%95%91%E6%88%91/index.md) — **xyy9233**（`12-cryptography`）
 - `2025-03-21` [去除花指令](../articles/03-binary-reverse/2025-03-21_Jayuyu_%E5%8E%BB%E9%99%A4%E8%8A%B1%E6%8C%87%E4%BB%A4/index.md) — **Jayuyu**（`03-binary-reverse`）
@@ -2548,10 +2467,8 @@
 - `2025-03-16` [OpsManager前台远程代码执行漏洞](../articles/05-code-audit/2025-03-16_Sp4ce_OpsManager%E5%89%8D%E5%8F%B0%E8%BF%9C%E7%A8%8B%E4%BB%A3%E7%A0%81%E6%89%A7%E8%A1%8C%E6%BC%8F%E6%B4%9E/index.md) — **Sp4ce**（`05-code-audit`）
 - `2025-03-16` [Java基础漏洞 - SQLI](../articles/05-code-audit/2025-03-16_Jasper_sec_Java%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E-SQLI/index.md) — **Jasper_sec**（`05-code-audit`）
 - `2025-03-16` [2025 CISCN&长城杯半决赛部分题解](../articles/10-ctf-writeups/2025-03-16_nvme0n1p_2025-CISCN-%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%8D%8A%E5%86%B3%E8%B5%9B%E9%83%A8%E5%88%86%E9%A2%98%E8%A7%A3/index.md) — **nvme0n1p**（`10-ctf-writeups`）
-- `2025-03-15` [给Windows的右键菜单添加新建bat批处理文件](../articles/99-uncategorized/2025-03-15_zeroqing_%E7%BB%99Windows%E7%9A%84%E5%8F%B3%E9%94%AE%E8%8F%9C%E5%8D%95%E6%B7%BB%E5%8A%A0%E6%96%B0%E5%BB%BAbat%E6%89%B9%E5%A4%84%E7%90%86%E6%96%87%E4%BB%B6-b1ca0b/index.md) — **zeroqing**（`99-uncategorized`）
 - `2025-03-15` [给Windows的右键菜单添加新建bat批处理文件](../articles/99-uncategorized/2025-03-15_zeroqing_%E7%BB%99Windows%E7%9A%84%E5%8F%B3%E9%94%AE%E8%8F%9C%E5%8D%95%E6%B7%BB%E5%8A%A0%E6%96%B0%E5%BB%BAbat%E6%89%B9%E5%A4%84%E7%90%86%E6%96%87%E4%BB%B6/index.md) — **zeroqing**（`99-uncategorized`）
 - `2025-03-15` [fastjson反序列化 不出网利用](../articles/01-web-security/2025-03-15_Jasper_sec_fastjson%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96-%E4%B8%8D%E5%87%BA%E7%BD%91%E5%88%A9%E7%94%A8/index.md) — **Jasper_sec**（`01-web-security`）
-- `2025-03-14` [WSL2 Configuration](../articles/80-dev-ops/2025-03-14_Z3n1th_WSL2-Configuration-440139/index.md) — **Z3n1th**（`80-dev-ops`）
 - `2025-03-14` [第四章 windows实战-emlog](../articles/10-ctf-writeups/2025-03-14_T1ng_%E7%AC%AC%E5%9B%9B%E7%AB%A0-windows%E5%AE%9E%E6%88%98-emlog/index.md) — **T1ng**（`10-ctf-writeups`）
 - `2025-03-14` [第六章 流量特征分析-蚁剑流量分析](../articles/10-ctf-writeups/2025-03-14_T1ng_%E7%AC%AC%E5%85%AD%E7%AB%A0-%E6%B5%81%E9%87%8F%E7%89%B9%E5%BE%81%E5%88%86%E6%9E%90-%E8%9A%81%E5%89%91%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/index.md) — **T1ng**（`10-ctf-writeups`）
 - `2025-03-14` [第六章 流量特征分析-常见攻击事件 tomcat](../articles/10-ctf-writeups/2025-03-14_T1ng_%E7%AC%AC%E5%85%AD%E7%AB%A0-%E6%B5%81%E9%87%8F%E7%89%B9%E5%BE%81%E5%88%86%E6%9E%90-%E5%B8%B8%E8%A7%81%E6%94%BB%E5%87%BB%E4%BA%8B%E4%BB%B6-tomcat/index.md) — **T1ng**（`10-ctf-writeups`）
@@ -2593,7 +2510,6 @@
 - `2025-03-14` [2024铁人三项决赛CTFMISC-BlindFlowanalyis](../articles/10-ctf-writeups/2025-03-14_T1ng_2024%E9%93%81%E4%BA%BA%E4%B8%89%E9%A1%B9%E5%86%B3%E8%B5%9BCTFMISC-BlindFlowanalyis/index.md) — **T1ng**（`10-ctf-writeups`）
 - `2025-03-14` [2024 年度总结](../articles/81-essays-life/2025-03-14_Tr0y_2024-%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/index.md) — **Tr0y**（`81-essays-life`）
 - `2025-03-14` [2023CISCN初赛unzip](../articles/10-ctf-writeups/2025-03-14_T1ng_2023CISCN%E5%88%9D%E8%B5%9Bunzip/index.md) — **T1ng**（`10-ctf-writeups`）
-- `2025-03-13` [TPCTF2025 WriteUp](../articles/10-ctf-writeups/2025-03-13_Z3n1th_TPCTF2025-WriteUp-b8597c/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-03-13` [开源docker面板Dpanel任意用户登录漏洞](../articles/04-vuln-research/2025-03-13_Sp4ce_%E5%BC%80%E6%BA%90docker%E9%9D%A2%E6%9D%BFDpanel%E4%BB%BB%E6%84%8F%E7%94%A8%E6%88%B7%E7%99%BB%E5%BD%95%E6%BC%8F%E6%B4%9E/index.md) — **Sp4ce**（`04-vuln-research`）
 - `2025-03-13` [内网穿透Windows&&代理搭建](../articles/02-redteam-intranet/2025-03-13_baozongwi_%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8FWindows-%E4%BB%A3%E7%90%86%E6%90%AD%E5%BB%BA/index.md) — **baozongwi**（`02-redteam-intranet`）
 - `2025-03-13` [内网代理的搭建学习](../articles/02-redteam-intranet/2025-03-13_wanth3f1ag_%E5%86%85%E7%BD%91%E4%BB%A3%E7%90%86%E7%9A%84%E6%90%AD%E5%BB%BA%E5%AD%A6%E4%B9%A0/index.md) — **wanth3f1ag**（`02-redteam-intranet`）
@@ -2610,7 +2526,6 @@
 - `2025-03-12` [DOS程序逆向学习](../articles/03-binary-reverse/2025-03-12_huanghunr_DOS%E7%A8%8B%E5%BA%8F%E9%80%86%E5%90%91%E5%AD%A6%E4%B9%A0/index.md) — **huanghunr**（`03-binary-reverse`）
 - `2025-03-12` [Codeql全新版本从0到1](../articles/10-ctf-writeups/2025-03-12_aecous_Codeql%E5%85%A8%E6%96%B0%E7%89%88%E6%9C%AC%E4%BB%8E0%E5%88%B01/index.md) — **aecous**（`10-ctf-writeups`）
 - `2025-03-12` [CVE-2024-22399 Seata Hessian反序列化漏洞分析](../articles/04-vuln-research/2025-03-12_aecous_CVE-2024-22399-Seata-Hessian%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/index.md) — **aecous**（`04-vuln-research`）
-- `2025-03-11` [Machine - Dog](../articles/10-ctf-writeups/2025-03-11_Z3n1th_Machine-Dog-9b4fc0/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-03-11` [来点小小的算法练习](../articles/80-dev-ops/2025-03-11_xyy9233_%E6%9D%A5%E7%82%B9%E5%B0%8F%E5%B0%8F%E7%9A%84%E7%AE%97%E6%B3%95%E7%BB%83%E4%B9%A0/index.md) — **xyy9233**（`80-dev-ops`）
 - `2025-03-11` [本地证书腾讯云托管及 CDN 同步部署](../articles/80-dev-ops/2025-03-11_inkss_%E6%9C%AC%E5%9C%B0%E8%AF%81%E4%B9%A6%E8%85%BE%E8%AE%AF%E4%BA%91%E6%89%98%E7%AE%A1%E5%8F%8A-CDN-%E5%90%8C%E6%AD%A5%E9%83%A8%E7%BD%B2/index.md) — **inkss**（`80-dev-ops`）
 - `2025-03-11` [文件上传的一些积累](../articles/01-web-security/2025-03-11_wanth3f1ag_%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E7%9A%84%E4%B8%80%E4%BA%9B%E7%A7%AF%E7%B4%AF/index.md) — **wanth3f1ag**（`01-web-security`）
@@ -2663,7 +2578,6 @@
 - `2025-03-04` [ctfshowCMS](../articles/10-ctf-writeups/2025-03-04_baozongwi_ctfshowCMS/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-03-04` [SSRF - 服务端请求伪造 - 题目集](../articles/10-ctf-writeups/2025-03-04_i_SSRF-%E6%9C%8D%E5%8A%A1%E7%AB%AF%E8%AF%B7%E6%B1%82%E4%BC%AA%E9%80%A0-%E9%A2%98%E7%9B%AE%E9%9B%86/index.md) — **i**（`10-ctf-writeups`）
 - `2025-03-04` [2025GHCTF Re-wp+复现](../articles/10-ctf-writeups/2025-03-04_huanghunr_2025GHCTF-Re-wp-%E5%A4%8D%E7%8E%B0/index.md) — **huanghunr**（`10-ctf-writeups`）
-- `2025-03-03` [Machine - Cypher](../articles/10-ctf-writeups/2025-03-03_Z3n1th_Machine-Cypher-e28837/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-03-03` [漏洞分析之 CVE-2024-21626](../articles/04-vuln-research/2025-03-03_weyung_%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90%E4%B9%8B-CVE-2024-21626/index.md) — **weyung**（`04-vuln-research`）
 - `2025-03-03` [固件下的hook & patch](../articles/14-hardware-iot-ics/2025-03-03_s1nec-1o_%E5%9B%BA%E4%BB%B6%E4%B8%8B%E7%9A%84hook-patch/index.md) — **s1nec-1o**（`14-hardware-iot-ics`）
 - `2025-03-03` [VulnHub-w1r3s-1.0.1](../articles/10-ctf-writeups/2025-03-03_Wh1teJ0ker_VulnHub-w1r3s-1-0-1/index.md) — **Wh1teJ0ker**（`10-ctf-writeups`）
@@ -2680,7 +2594,6 @@
 - `2025-03-02` [NCTF 2024 Reverse Writeup](../articles/10-ctf-writeups/2025-03-02_%E4%B8%A4%E5%8F%AA%E7%BE%8A_NCTF-2024-Reverse-Writeup/index.md) — **两只羊**（`10-ctf-writeups`）
 - `2025-03-02` [HMV Metamorphose](../articles/10-ctf-writeups/2025-03-02_zsm_HMV-Metamorphose/index.md) — **zsm**（`10-ctf-writeups`）
 - `2025-03-02` [Resin反序列化](../articles/01-web-security/2025-03-02_Infernity_Resin%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) — **Infernity**（`01-web-security`）
-- `2025-03-01` [Machine - Checker](../articles/10-ctf-writeups/2025-03-01_Z3n1th_Machine-Checker-048620/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-03-01` [春秋云境-2022网鼎杯半决赛](../articles/10-ctf-writeups/2025-03-01_s1mh0_%E6%98%A5%E7%A7%8B%E4%BA%91%E5%A2%83-2022%E7%BD%91%E9%BC%8E%E6%9D%AF%E5%8D%8A%E5%86%B3%E8%B5%9B/index.md) — **s1mh0**（`10-ctf-writeups`）
 - `2025-03-01` [大语言模型应用中的提示词注入风险识别与缓解方案](../articles/09-ai-llm-security/2025-03-01_Ner0p1r_%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E4%B8%AD%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%B3%A8%E5%85%A5%E9%A3%8E%E9%99%A9%E8%AF%86%E5%88%AB%E4%B8%8E%E7%BC%93%E8%A7%A3%E6%96%B9%E6%A1%88/index.md) — **Ner0p1r**（`09-ai-llm-security`）
 - `2025-03-01` [Spring内存马](../articles/01-web-security/2025-03-01_luokuang_Spring%E5%86%85%E5%AD%98%E9%A9%AC/index.md) — **luokuang**（`01-web-security`）
@@ -2738,7 +2651,6 @@
 - `2025-02-18` [HMV VivifyTech](../articles/10-ctf-writeups/2025-02-18_zsm_HMV-VivifyTech/index.md) — **zsm**（`10-ctf-writeups`）
 - `2025-02-18` [HGAME 2025](../articles/10-ctf-writeups/2025-02-18_seandictionary_HGAME-2025/index.md) — **seandictionary**（`10-ctf-writeups`）
 - `2025-02-18` [CS制作木马的简易小教程（纯娱乐不要拿来干坏事！）](../articles/03-binary-reverse/2025-02-18_Lwwww_CS%E5%88%B6%E4%BD%9C%E6%9C%A8%E9%A9%AC%E7%9A%84%E7%AE%80%E6%98%93%E5%B0%8F%E6%95%99%E7%A8%8B-%E7%BA%AF%E5%A8%B1%E4%B9%90%E4%B8%8D%E8%A6%81%E6%8B%BF%E6%9D%A5%E5%B9%B2%E5%9D%8F%E4%BA%8B/index.md) — **Lwwww**（`03-binary-reverse`）
-- `2025-02-17` [Machine - Titanic](../articles/10-ctf-writeups/2025-02-17_Z3n1th_Machine-Titanic-5f5114/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-02-17` [windowsAPC学习（2）——APC挂入与执行](../articles/03-binary-reverse/2025-02-17_xia0ji233_windowsAPC%E5%AD%A6%E4%B9%A0-2-APC%E6%8C%82%E5%85%A5%E4%B8%8E%E6%89%A7%E8%A1%8C/index.md) — **xia0ji233**（`03-binary-reverse`）
 - `2025-02-17` [PWN学习笔记vol.2 —— Off by one、Unlink和巅峰极客 2022的smallcontainer](../articles/10-ctf-writeups/2025-02-17_Tover-L_PWN%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0vol-2-Off-by-one-Unlink%E5%92%8C%E5%B7%85%E5%B3%B0%E6%9E%81%E5%AE%A2-2022%E7%9A%84smallco/index.md) — **Tover. L**（`10-ctf-writeups`）
 - `2025-02-17` [Machine - Titanic](../articles/10-ctf-writeups/2025-02-17_Z3n1th_Machine-Titanic/index.md) — **Z3n1th**（`10-ctf-writeups`）
@@ -2812,7 +2724,6 @@
 - `2025-02-06` [24年10月学习历程总结](../articles/01-web-security/2025-02-06_aiyakami_24%E5%B9%B410%E6%9C%88%E5%AD%A6%E4%B9%A0%E5%8E%86%E7%A8%8B%E6%80%BB%E7%BB%93/index.md) — **aiyakami**（`01-web-security`）
 - `2025-02-05` [聊聊用爱发电、公益精神与开源社区](../articles/04-vuln-research/2025-02-05_Ner0p1r_%E8%81%8A%E8%81%8A%E7%94%A8%E7%88%B1%E5%8F%91%E7%94%B5-%E5%85%AC%E7%9B%8A%E7%B2%BE%E7%A5%9E%E4%B8%8E%E5%BC%80%E6%BA%90%E7%A4%BE%E5%8C%BA/index.md) — **Ner0p1r**（`04-vuln-research`）
 - `2025-02-05` [春秋CVE刷题学习](../articles/04-vuln-research/2025-02-05_wanth3f1ag_%E6%98%A5%E7%A7%8BCVE%E5%88%B7%E9%A2%98%E5%AD%A6%E4%B9%A0/index.md) — **wanth3f1ag**（`04-vuln-research`）
-- `2025-02-04` [Machine - Cat](../articles/10-ctf-writeups/2025-02-04_Z3n1th_Machine-Cat-83c726/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-02-04` [Machine - Cat](../articles/10-ctf-writeups/2025-02-04_Z3n1th_Machine-Cat/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-02-04` [2025Hgame- Week1 - WriteUp](../articles/10-ctf-writeups/2025-02-04_2hi5hu_2025Hgame-Week1-WriteUp/index.md) — **2hi5hu**（`10-ctf-writeups`）
 - `2025-02-03` [Ciao~ 2024再见， 2025你好](../articles/10-ctf-writeups/2025-02-03_shenghuo2_Ciao-2024%E5%86%8D%E8%A7%81-2025%E4%BD%A0%E5%A5%BD/index.md) — **shenghuo2**（`10-ctf-writeups`）
@@ -2824,7 +2735,6 @@
 - `2025-02-01` [2024年终总结](../articles/81-essays-life/2025-02-01_s1nec-1o_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **s1nec-1o**（`81-essays-life`）
 - `2025-01-31` [浅学PHP反序列化](../articles/01-web-security/2025-01-31_Lwwww_%E6%B5%85%E5%AD%A6PHP%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) — **Lwwww**（`01-web-security`）
 - `2025-01-31` [JavaScript原型链污染](../articles/10-ctf-writeups/2025-01-31_baozongwi_JavaScript%E5%8E%9F%E5%9E%8B%E9%93%BE%E6%B1%A1%E6%9F%93/index.md) — **baozongwi**（`10-ctf-writeups`）
-- `2025-01-29` [Machine - BigBang](../articles/10-ctf-writeups/2025-01-29_Z3n1th_Machine-BigBang-813aa9/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-01-29` [VScode调试运行时终端输出重复显示运行命令的问题 \| 已解决](../articles/80-dev-ops/2025-01-29_seandictionary_VScode%E8%B0%83%E8%AF%95%E8%BF%90%E8%A1%8C%E6%97%B6%E7%BB%88%E7%AB%AF%E8%BE%93%E5%87%BA%E9%87%8D%E5%A4%8D%E6%98%BE%E7%A4%BA%E8%BF%90%E8%A1%8C%E5%91%BD%E4%BB%A4%E7%9A%84%E9%97%AE%E9%A2%98-%E5%B7%B2%E8%A7%A3%E5%86%B3/index.md) — **seandictionary**（`80-dev-ops`）
 - `2025-01-29` [Machine - BigBang](../articles/10-ctf-writeups/2025-01-29_Z3n1th_Machine-BigBang/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-01-29` [2024年终总结](../articles/81-essays-life/2025-01-29_Lwwww_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **Lwwww**（`81-essays-life`）
@@ -2850,7 +2760,6 @@
 - `2025-01-25` [Damn Vulnerable DeFi WP(已完结)](../articles/10-ctf-writeups/2025-01-25_zysgmzb_Damn-Vulnerable-DeFi-WP-%E5%B7%B2%E5%AE%8C%E7%BB%93/index.md) — **zysgmzb**（`10-ctf-writeups`）
 - `2025-01-25` [2025启航杯wp](../articles/10-ctf-writeups/2025-01-25_w3nx1z1_2025%E5%90%AF%E8%88%AA%E6%9D%AFwp/index.md) — **w3nx1z1**（`10-ctf-writeups`）
 - `2025-01-25` [2021 to 2025](../articles/81-essays-life/2025-01-25_Bi0x_2021-to-2025/index.md) — **Bi0x**（`81-essays-life`）
-- `2025-01-24` [Terminal Beautify (Oh-my-posh && PowerShell)](../articles/02-redteam-intranet/2025-01-24_Z3n1th_Terminal-Beautify-Oh-my-posh-PowerShell-2f9a66/index.md) — **Z3n1th**（`02-redteam-intranet`）
 - `2025-01-24` [windows进程与线程学习——调度相关结构学习](../articles/99-uncategorized/2025-01-24_xia0ji233_windows%E8%BF%9B%E7%A8%8B%E4%B8%8E%E7%BA%BF%E7%A8%8B%E5%AD%A6%E4%B9%A0-%E8%B0%83%E5%BA%A6%E7%9B%B8%E5%85%B3%E7%BB%93%E6%9E%84%E5%AD%A6%E4%B9%A0/index.md) — **xia0ji233**（`99-uncategorized`）
 - `2025-01-24` [windows进程与线程学习——调度实现的学习](../articles/03-binary-reverse/2025-01-24_xia0ji233_windows%E8%BF%9B%E7%A8%8B%E4%B8%8E%E7%BA%BF%E7%A8%8B%E5%AD%A6%E4%B9%A0-%E8%B0%83%E5%BA%A6%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%AD%A6%E4%B9%A0/index.md) — **xia0ji233**（`03-binary-reverse`）
 - `2025-01-24` [windows进程与线程学习——深入研究线程调度（1）](../articles/03-binary-reverse/2025-01-24_xia0ji233_windows%E8%BF%9B%E7%A8%8B%E4%B8%8E%E7%BA%BF%E7%A8%8B%E5%AD%A6%E4%B9%A0-%E6%B7%B1%E5%85%A5%E7%A0%94%E7%A9%B6%E7%BA%BF%E7%A8%8B%E8%B0%83%E5%BA%A6-1/index.md) — **xia0ji233**（`03-binary-reverse`）
@@ -2863,7 +2772,6 @@
 - `2025-01-23` [中文字符形近字的研究](../articles/01-web-security/2025-01-23_Tr0y_%E4%B8%AD%E6%96%87%E5%AD%97%E7%AC%A6%E5%BD%A2%E8%BF%91%E5%AD%97%E7%9A%84%E7%A0%94%E7%A9%B6/index.md) — **Tr0y**（`01-web-security`）
 - `2025-01-23` [PHP反序列化(浅学)](../articles/01-web-security/2025-01-23_sunempty_PHP%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96-%E6%B5%85%E5%AD%A6/index.md) — **sunempty**（`01-web-security`）
 - `2025-01-23` [JNDI注入](../articles/01-web-security/2025-01-23_luokuang_JNDI%E6%B3%A8%E5%85%A5/index.md) — **luokuang**（`01-web-security`）
-- `2025-01-22` [Machine - Backfire](../articles/10-ctf-writeups/2025-01-22_Z3n1th_Machine-Backfire-ccb392/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-01-22` [windows系统调用学习——调用细节与系统服务表](../articles/13-network-system/2025-01-22_xia0ji233_windows%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%94%A8%E5%AD%A6%E4%B9%A0-%E8%B0%83%E7%94%A8%E7%BB%86%E8%8A%82%E4%B8%8E%E7%B3%BB%E7%BB%9F%E6%9C%8D%E5%8A%A1%E8%A1%A8/index.md) — **xia0ji233**（`13-network-system`）
 - `2025-01-22` [windows系统调用学习——调用相关结构体学习](../articles/13-network-system/2025-01-22_xia0ji233_windows%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%94%A8%E5%AD%A6%E4%B9%A0-%E8%B0%83%E7%94%A8%E7%9B%B8%E5%85%B3%E7%BB%93%E6%9E%84%E4%BD%93%E5%AD%A6%E4%B9%A0/index.md) — **xia0ji233**（`13-network-system`）
 - `2025-01-22` [SSTI漏洞 \| Blog of AyaN0](../articles/01-web-security/2025-01-22_AyaN0_SSTI%E6%BC%8F%E6%B4%9E-Blog-of-AyaN0/index.md) — **AyaN0**（`01-web-security`）
@@ -2883,7 +2791,6 @@
 - `2025-01-20` [Linux提权浅析](../articles/02-redteam-intranet/2025-01-20_MetaVi_Linux%E6%8F%90%E6%9D%83%E6%B5%85%E6%9E%90/index.md) — **MetaVi**（`02-redteam-intranet`）
 - `2025-01-20` [IDA的一些用法笔记](../articles/03-binary-reverse/2025-01-20_huanghunr_IDA%E7%9A%84%E4%B8%80%E4%BA%9B%E7%94%A8%E6%B3%95%E7%AC%94%E8%AE%B0/index.md) — **huanghunr**（`03-binary-reverse`）
 - `2025-01-20` [2024冬季春秋杯部分wp](../articles/10-ctf-writeups/2025-01-20_MetaVi_2024%E5%86%AC%E5%AD%A3%E6%98%A5%E7%A7%8B%E6%9D%AF%E9%83%A8%E5%88%86wp/index.md) — **MetaVi**（`10-ctf-writeups`）
-- `2025-01-19` [Machine - University](../articles/10-ctf-writeups/2025-01-19_Z3n1th_Machine-University-bf3f77/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-01-19` [春秋杯冬季赛2025](../articles/10-ctf-writeups/2025-01-19_0raN9e_%E6%98%A5%E7%A7%8B%E6%9D%AF%E5%86%AC%E5%AD%A3%E8%B5%9B2025/index.md) — **0raN9e**（`10-ctf-writeups`）
 - `2025-01-19` [春秋杯 2024 冬季赛](../articles/10-ctf-writeups/2025-01-19_seandictionary_%E6%98%A5%E7%A7%8B%E6%9D%AF-2024-%E5%86%AC%E5%AD%A3%E8%B5%9B/index.md) — **seandictionary**（`10-ctf-writeups`）
 - `2025-01-19` [春秋冬季赛 web方向 除零解题外全解 wp](../articles/10-ctf-writeups/2025-01-19_LamentXU_%E6%98%A5%E7%A7%8B%E5%86%AC%E5%AD%A3%E8%B5%9B-web%E6%96%B9%E5%90%91-%E9%99%A4%E9%9B%B6%E8%A7%A3%E9%A2%98%E5%A4%96%E5%85%A8%E8%A7%A3-wp/index.md) — **LamentXU**（`10-ctf-writeups`）
@@ -2897,7 +2804,6 @@
 - `2025-01-18` [2025 第八届西湖论剑网络安全技能大赛 网络攻防实战赛初赛 Writeup](../articles/10-ctf-writeups/2025-01-18_lrhtony_2025-%E7%AC%AC%E5%85%AB%E5%B1%8A%E8%A5%BF%E6%B9%96%E8%AE%BA%E5%89%91%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%8A%80%E8%83%BD%E5%A4%A7%E8%B5%9B-%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E5%AE%9E%E6%88%98%E8%B5%9B%E5%88%9D%E8%B5%9B-Writeup/index.md) — **lrhtony**（`10-ctf-writeups`）
 - `2025-01-18` [2024春秋杯冬季赛-Day01-MISC方向WP](../articles/10-ctf-writeups/2025-01-18_2hi5hu_2024%E6%98%A5%E7%A7%8B%E6%9D%AF%E5%86%AC%E5%AD%A3%E8%B5%9B-Day01-MISC%E6%96%B9%E5%90%91WP/index.md) — **2hi5hu**（`10-ctf-writeups`）
 - `2025-01-18` [第八届西湖论剑初赛web全题解](../articles/10-ctf-writeups/2025-01-18_Infernity_%E7%AC%AC%E5%85%AB%E5%B1%8A%E8%A5%BF%E6%B9%96%E8%AE%BA%E5%89%91%E5%88%9D%E8%B5%9Bweb%E5%85%A8%E9%A2%98%E8%A7%A3/index.md) — **Infernity**（`10-ctf-writeups`）
-- `2025-01-17` [Machine - EscapeTwo](../articles/10-ctf-writeups/2025-01-17_Z3n1th_Machine-EscapeTwo-0a7d7f/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-01-17` [ctfshow大牛杯](../articles/10-ctf-writeups/2025-01-17_baozongwi_ctfshow%E5%A4%A7%E7%89%9B%E6%9D%AF/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-01-17` [ctfshowF5杯](../articles/10-ctf-writeups/2025-01-17_baozongwi_ctfshowF5%E6%9D%AF/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-01-17` [Machine - EscapeTwo](../articles/10-ctf-writeups/2025-01-17_Z3n1th_Machine-EscapeTwo/index.md) — **Z3n1th**（`10-ctf-writeups`）
@@ -2907,7 +2813,6 @@
 - `2025-01-16` [XSS攻击绕过方法](../articles/01-web-security/2025-01-16_sunempty_XSS%E6%94%BB%E5%87%BB%E7%BB%95%E8%BF%87%E6%96%B9%E6%B3%95/index.md) — **sunempty**（`01-web-security`）
 - `2025-01-16` [XSS-Labs靶场](../articles/01-web-security/2025-01-16_sunempty_XSS-Labs%E9%9D%B6%E5%9C%BA/index.md) — **sunempty**（`01-web-security`）
 - `2025-01-16` [MoeCTF2024 \| Reverse \| done](../articles/10-ctf-writeups/2025-01-16_xyy9233_MoeCTF2024-Reverse-done/index.md) — **xyy9233**（`10-ctf-writeups`）
-- `2025-01-15` [SUCTF2025 WriteUp](../articles/10-ctf-writeups/2025-01-15_Z3n1th_SUCTF2025-WriteUp-a181a7/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-01-15` [乐健APP逆向](../articles/03-binary-reverse/2025-01-15_Jayuyu_%E4%B9%90%E5%81%A5APP%E9%80%86%E5%90%91/index.md) — **Jayuyu**（`03-binary-reverse`）
 - `2025-01-15` [ctfshow1024杯](../articles/10-ctf-writeups/2025-01-15_baozongwi_ctfshow1024%E6%9D%AF/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2025-01-15` [SageMath小白自用向导](../articles/12-cryptography/2025-01-15_seandictionary_SageMath%E5%B0%8F%E7%99%BD%E8%87%AA%E7%94%A8%E5%90%91%E5%AF%BC/index.md) — **seandictionary**（`12-cryptography`）
@@ -2938,7 +2843,6 @@
 - `2025-01-08` [DASCTF 2024最后一战 \| Misc](../articles/10-ctf-writeups/2025-01-08_w3nx1z1_DASCTF-2024%E6%9C%80%E5%90%8E%E4%B8%80%E6%88%98-Misc/index.md) — **w3nx1z1**（`10-ctf-writeups`）
 - `2025-01-08` [2025 CCSSSC Reverse Writeup](../articles/10-ctf-writeups/2025-01-08_lrhtony_2025-CCSSSC-Reverse-Writeup/index.md) — **lrhtony**（`10-ctf-writeups`）
 - `2025-01-08` [2024年终总结੭ ᐕ)੭](../articles/81-essays-life/2025-01-08_pangbai_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **pangbai**（`81-essays-life`）
-- `2025-01-07` [Machine - Resource](../articles/10-ctf-writeups/2025-01-07_Z3n1th_Machine-Resource-d42ace/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-01-07` [ctfshow刷题笔记-misc入门](../articles/10-ctf-writeups/2025-01-07_2hi5hu_ctfshow%E5%88%B7%E9%A2%98%E7%AC%94%E8%AE%B0-misc%E5%85%A5%E9%97%A8/index.md) — **2hi5hu**（`10-ctf-writeups`）
 - `2025-01-07` [Machine - Resource](../articles/10-ctf-writeups/2025-01-07_Z3n1th_Machine-Resource/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-01-07` [HTTP响应状态码以及请求头和响应头（不全）](../articles/99-uncategorized/2025-01-07_sunempty_HTTP%E5%93%8D%E5%BA%94%E7%8A%B6%E6%80%81%E7%A0%81%E4%BB%A5%E5%8F%8A%E8%AF%B7%E6%B1%82%E5%A4%B4%E5%92%8C%E5%93%8D%E5%BA%94%E5%A4%B4-%E4%B8%8D%E5%85%A8/index.md) — **sunempty**（`99-uncategorized`）
@@ -2952,8 +2856,6 @@
 - `2025-01-06` [127.0.0.1和localhost的关系和区别](../articles/13-network-system/2025-01-06_sunempty_127-0-0-1%E5%92%8Clocalhost%E7%9A%84%E5%85%B3%E7%B3%BB%E5%92%8C%E5%8C%BA%E5%88%AB/index.md) — **sunempty**（`13-network-system`）
 - `2025-01-05` [2024软件创新大赛部分Re-wp](../articles/10-ctf-writeups/2025-01-05_huanghunr_2024%E8%BD%AF%E4%BB%B6%E5%88%9B%E6%96%B0%E5%A4%A7%E8%B5%9B%E9%83%A8%E5%88%86Re-wp/index.md) — **huanghunr**（`10-ctf-writeups`）
 - `2025-01-05` [18届软件创新攻防赛部分wp](../articles/10-ctf-writeups/2025-01-05_MetaVi_18%E5%B1%8A%E8%BD%AF%E4%BB%B6%E5%88%9B%E6%96%B0%E6%94%BB%E9%98%B2%E8%B5%9B%E9%83%A8%E5%88%86wp/index.md) — **MetaVi**（`10-ctf-writeups`）
-- `2025-01-04` [Sherlocks - Brutus](../articles/02-redteam-intranet/2025-01-04_Z3n1th_Sherlocks-Brutus-94a6e0/index.md) — **Z3n1th**（`02-redteam-intranet`）
-- `2025-01-04` [Machine - Runner](../articles/10-ctf-writeups/2025-01-04_Z3n1th_Machine-Runner-9a3147/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2025-01-04` [恶意软件开发前置](../articles/03-binary-reverse/2025-01-04_arch3rn4r_%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91%E5%89%8D%E7%BD%AE/index.md) — **arch3rn4r**（`03-binary-reverse`）
 - `2025-01-04` [openwrt路由器启动流程](../articles/14-hardware-iot-ics/2025-01-04_s1nec-1o_openwrt%E8%B7%AF%E7%94%B1%E5%99%A8%E5%90%AF%E5%8A%A8%E6%B5%81%E7%A8%8B/index.md) — **s1nec-1o**（`14-hardware-iot-ics`）
 - `2025-01-04` [Sherlocks - Brutus](../articles/02-redteam-intranet/2025-01-04_Z3n1th_Sherlocks-Brutus/index.md) — **Z3n1th**（`02-redteam-intranet`）
@@ -2965,7 +2867,7 @@
 - `2025-01-01` [GZCTF Platform Deployment with k3s](../articles/10-ctf-writeups/2025-01-01_Jasper_sec_GZCTF-Platform-Deployment-with-k3s/index.md) — **Jasper_sec**（`10-ctf-writeups`）
 - `2025-01-01` [Arduino入门了解 \| 课程记录](../articles/99-uncategorized/2025-01-01_xyy9233_Arduino%E5%85%A5%E9%97%A8%E4%BA%86%E8%A7%A3-%E8%AF%BE%E7%A8%8B%E8%AE%B0%E5%BD%95/index.md) — **xyy9233**（`99-uncategorized`）
 
-## 2024（1416 篇）
+## 2024（1402 篇）
 
 - `2024-12-31` [记录2024](../articles/81-essays-life/2024-12-31_s1mh0_%E8%AE%B0%E5%BD%952024/index.md) — **s1mh0**（`81-essays-life`）
 - `2024-12-31` [我的 2024 年度总结](../articles/81-essays-life/2024-12-31_Ner0p1r_%E6%88%91%E7%9A%84-2024-%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/index.md) — **Ner0p1r**（`81-essays-life`）
@@ -2974,9 +2876,9 @@
 - `2024-12-31` [ctfshow 2025元旦渗透赛 wp](../articles/10-ctf-writeups/2024-12-31_LamentXU_ctfshow-2025%E5%85%83%E6%97%A6%E6%B8%97%E9%80%8F%E8%B5%9B-wp/index.md) — **LamentXU**（`10-ctf-writeups`）
 - `2024-12-31` [SqlServer不出网文件落地上线姿势](../articles/01-web-security/2024-12-31_AabyssZG_SqlServer%E4%B8%8D%E5%87%BA%E7%BD%91%E6%96%87%E4%BB%B6%E8%90%BD%E5%9C%B0%E4%B8%8A%E7%BA%BF%E5%A7%BF%E5%8A%BF/index.md) — **AabyssZG**（`01-web-security`）
 - `2024-12-31` [Goodbye 2024,Hello 2025.](../articles/81-essays-life/2024-12-31_blog_Goodbye-2024-Hello-2025/index.md) — **blog**（`81-essays-life`）
+- `2024-12-31` [2024年终总结](../articles/81-essays-life/2024-12-31_aecous_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **aecous**（`81-essays-life`）
 - `2024-12-31` [2024年终总结](../articles/81-essays-life/2024-12-31_Chu0_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **Chu0**（`81-essays-life`）
 - `2024-12-31` [2024年终总结](../articles/81-essays-life/2024-12-31_Fup1p1_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **Fup1p1**（`81-essays-life`）
-- `2024-12-31` [2024年终总结](../articles/81-essays-life/2024-12-31_aecous_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **aecous**（`81-essays-life`）
 - `2024-12-31` [2024年终总结](../articles/81-essays-life/2024-12-31_nvme0n1p_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **nvme0n1p**（`81-essays-life`）
 - `2024-12-31` [2024年终总结](../articles/81-essays-life/2024-12-31_xia0ji233_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **xia0ji233**（`81-essays-life`）
 - `2024-12-31` [2024](../articles/81-essays-life/2024-12-31_hosch3n_2024/index.md) — **hosch3n**（`81-essays-life`）
@@ -2996,8 +2898,6 @@
 - `2024-12-24` [TSG CTF 2024 \| Re](../articles/10-ctf-writeups/2024-12-24_xyy9233_TSG-CTF-2024-Re/index.md) — **xyy9233**（`10-ctf-writeups`）
 - `2024-12-24` [4G5G网络安全相关内容的研究](../articles/14-hardware-iot-ics/2024-12-24_Lunatic_4G5G%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9%E7%9A%84%E7%A0%94%E7%A9%B6/index.md) — **Lunatic**（`14-hardware-iot-ics`）
 - `2024-12-24` [2024长城杯初赛Re部分复现](../articles/10-ctf-writeups/2024-12-24_huanghunr_2024%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9BRe%E9%83%A8%E5%88%86%E5%A4%8D%E7%8E%B0/index.md) — **huanghunr**（`10-ctf-writeups`）
-- `2024-12-23` [Machine - UnderPass](../articles/10-ctf-writeups/2024-12-23_Z3n1th_Machine-UnderPass-7bd771/index.md) — **Z3n1th**（`10-ctf-writeups`）
-- `2024-12-23` [Blog Configuration(Github+Cloudflare+FixIt)](../articles/80-dev-ops/2024-12-23_Z3n1th_Blog-Configuration-Github-Cloudflare-FixIt-6ba243/index.md) — **Z3n1th**（`80-dev-ops`）
 - `2024-12-23` [软件安全实验1-6详解](../articles/03-binary-reverse/2024-12-23_xyy9233_%E8%BD%AF%E4%BB%B6%E5%AE%89%E5%85%A8%E5%AE%9E%E9%AA%8C1-6%E8%AF%A6%E8%A7%A3/index.md) — **xyy9233**（`03-binary-reverse`）
 - `2024-12-23` [命令执行总结](../articles/10-ctf-writeups/2024-12-23_Chu0_%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C%E6%80%BB%E7%BB%93/index.md) — **Chu0**（`10-ctf-writeups`）
 - `2024-12-23` [Rime+小模型优化输入体验](../articles/99-uncategorized/2024-12-23_nvme0n1p_Rime-%E5%B0%8F%E6%A8%A1%E5%9E%8B%E4%BC%98%E5%8C%96%E8%BE%93%E5%85%A5%E4%BD%93%E9%AA%8C/index.md) — **nvme0n1p**（`99-uncategorized`）
@@ -3012,7 +2912,6 @@
 - `2024-12-21` [近期一些Java题](../articles/10-ctf-writeups/2024-12-21_aecous_%E8%BF%91%E6%9C%9F%E4%B8%80%E4%BA%9BJava%E9%A2%98/index.md) — **aecous**（`10-ctf-writeups`）
 - `2024-12-21` [ctfshowAK赛](../articles/10-ctf-writeups/2024-12-21_wanth3f1ag_ctfshowAK%E8%B5%9B/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
 - `2024-12-21` [DASCTF2024最后一战](../articles/10-ctf-writeups/2024-12-21_baozongwi_DASCTF2024%E6%9C%80%E5%90%8E%E4%B8%80%E6%88%98/index.md) — **baozongwi**（`10-ctf-writeups`）
-- `2024-12-20` [Machine - Heal](../articles/10-ctf-writeups/2024-12-20_Z3n1th_Machine-Heal-ba4c24/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2024-12-20` [awd初体验](../articles/10-ctf-writeups/2024-12-20_MetaVi_awd%E5%88%9D%E4%BD%93%E9%AA%8C/index.md) — **MetaVi**（`10-ctf-writeups`）
 - `2024-12-20` [Machine - Heal](../articles/10-ctf-writeups/2024-12-20_Z3n1th_Machine-Heal/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2024-12-20` [IDApython的初步学习](../articles/03-binary-reverse/2024-12-20_huanghunr_IDApython%E7%9A%84%E5%88%9D%E6%AD%A5%E5%AD%A6%E4%B9%A0/index.md) — **huanghunr**（`03-binary-reverse`）
@@ -3084,10 +2983,6 @@
 - `2024-12-09` [Offensive Pentesting-Steel Mountain](../articles/02-redteam-intranet/2024-12-09_w3nx1z1_Offensive-Pentesting-Steel-Mountain/index.md) — **w3nx1z1**（`02-redteam-intranet`）
 - `2024-12-09` [Offensive Pentesting-Alfred](../articles/02-redteam-intranet/2024-12-09_w3nx1z1_Offensive-Pentesting-Alfred/index.md) — **w3nx1z1**（`02-redteam-intranet`）
 - `2024-12-09` [2024 强网杯决赛 - st](../articles/10-ctf-writeups/2024-12-09_weyung_2024-%E5%BC%BA%E7%BD%91%E6%9D%AF%E5%86%B3%E8%B5%9B-st/index.md) — **weyung**（`10-ctf-writeups`）
-- `2024-12-08` [Machine - Vintage](../articles/10-ctf-writeups/2024-12-08_Z3n1th_Machine-Vintage-4c33d1/index.md) — **Z3n1th**（`10-ctf-writeups`）
-- `2024-12-08` [Machine - Sightless](../articles/10-ctf-writeups/2024-12-08_Z3n1th_Machine-Sightless-191f68/index.md) — **Z3n1th**（`10-ctf-writeups`）
-- `2024-12-08` [Machine - MonitorsThree](../articles/10-ctf-writeups/2024-12-08_Z3n1th_Machine-MonitorsThree-635162/index.md) — **Z3n1th**（`10-ctf-writeups`）
-- `2024-12-08` [Machine - LinkVortex](../articles/10-ctf-writeups/2024-12-08_Z3n1th_Machine-LinkVortex-865dc4/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2024-12-08` [我与流量周旋久](../articles/10-ctf-writeups/2024-12-08_Somokel_%E6%88%91%E4%B8%8E%E6%B5%81%E9%87%8F%E5%91%A8%E6%97%8B%E4%B9%85/index.md) — **Somokel**（`10-ctf-writeups`）
 - `2024-12-08` [基于异常处理的HOOK](../articles/03-binary-reverse/2024-12-08_Jayuyu_%E5%9F%BA%E4%BA%8E%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86%E7%9A%84HOOK/index.md) — **Jayuyu**（`03-binary-reverse`）
 - `2024-12-08` [OpenSSL入门-椭圆曲线](../articles/12-cryptography/2024-12-08_Monoceros406_OpenSSL%E5%85%A5%E9%97%A8-%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF/index.md) — **Monoceros406**（`12-cryptography`）
@@ -3107,7 +3002,6 @@
 - `2024-12-06` [wsl启动出错](../articles/80-dev-ops/2024-12-06_MetaVi_wsl%E5%90%AF%E5%8A%A8%E5%87%BA%E9%94%99/index.md) — **MetaVi**（`80-dev-ops`）
 - `2024-12-06` [qwb-final-dataease代码审计](../articles/10-ctf-writeups/2024-12-06_N1ght_qwb-final-dataease%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/index.md) — **N1ght**（`10-ctf-writeups`）
 - `2024-12-06` [2024 总结](../articles/10-ctf-writeups/2024-12-06_AsaL1n_2024-%E6%80%BB%E7%BB%93/index.md) — **AsaL1n**（`10-ctf-writeups`）
-- `2024-12-05` [CrewCTF 2024 Partial Writeup](../articles/10-ctf-writeups/2024-12-05_Z3n1th_CrewCTF-2024-Partial-Writeup-ea9e2b/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2024-12-05` [大学回忆录（二）——社团的二三点事](../articles/81-essays-life/2024-12-05_blog_%E5%A4%A7%E5%AD%A6%E5%9B%9E%E5%BF%86%E5%BD%95-%E4%BA%8C-%E7%A4%BE%E5%9B%A2%E7%9A%84%E4%BA%8C%E4%B8%89%E7%82%B9%E4%BA%8B/index.md) — **blog**（`81-essays-life`）
 - `2024-12-05` [Xdebug配置](../articles/10-ctf-writeups/2024-12-05_baozongwi_Xdebug%E9%85%8D%E7%BD%AE/index.md) — **baozongwi**（`10-ctf-writeups`）
 - `2024-12-05` [WindowsAPI编程核心技术-内核枚举](../articles/03-binary-reverse/2024-12-05_Monoceros406_WindowsAPI%E7%BC%96%E7%A8%8B%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF-%E5%86%85%E6%A0%B8%E6%9E%9A%E4%B8%BE/index.md) — **Monoceros406**（`03-binary-reverse`）
@@ -3127,14 +3021,10 @@
 - `2024-12-03` [2024 国赛 Reverse 方向](../articles/03-binary-reverse/2024-12-03_carbofish_2024-%E5%9B%BD%E8%B5%9B-Reverse-%E6%96%B9%E5%90%91/index.md) — **carbofish**（`03-binary-reverse`）
 - `2024-12-03` [2024 吾杯网络安全大赛 Misc Writeup](../articles/10-ctf-writeups/2024-12-03_Lunatic_2024-%E5%90%BE%E6%9D%AF%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E5%A4%A7%E8%B5%9B-Misc-Writeup/index.md) — **Lunatic**（`10-ctf-writeups`）
 - `2024-12-03` [2024 古剑山网络安全大赛 Reverse 方向](../articles/03-binary-reverse/2024-12-03_carbofish_2024-%E5%8F%A4%E5%89%91%E5%B1%B1%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E5%A4%A7%E8%B5%9B-Reverse-%E6%96%B9%E5%90%91/index.md) — **carbofish**（`03-binary-reverse`）
-- `2024-12-02` [WMCTF 2024 Forensics Writeup](../articles/10-ctf-writeups/2024-12-02_Z3n1th_WMCTF-2024-Forensics-Writeup-279d06/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2024-12-02` [玄机第四章windows实战](../articles/10-ctf-writeups/2024-12-02_wanth3f1ag_%E7%8E%84%E6%9C%BA%E7%AC%AC%E5%9B%9B%E7%AB%A0windows%E5%AE%9E%E6%88%98/index.md) — **wanth3f1ag**（`10-ctf-writeups`）
 - `2024-12-02` [WMCTF 2024 Forensics Writeup](../articles/10-ctf-writeups/2024-12-02_Z3n1th_WMCTF-2024-Forensics-Writeup/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2024-12-02` [IATHOOK](../articles/03-binary-reverse/2024-12-02_Jayuyu_IATHOOK/index.md) — **Jayuyu**（`03-binary-reverse`）
 - `2024-12-02` [CTF-misc专项学习笔记02——图片隐写和压缩包](../articles/10-ctf-writeups/2024-12-02_2hi5hu_CTF-misc%E4%B8%93%E9%A1%B9%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B002-%E5%9B%BE%E7%89%87%E9%9A%90%E5%86%99%E5%92%8C%E5%8E%8B%E7%BC%A9%E5%8C%85/index.md) — **2hi5hu**（`10-ctf-writeups`）
-- `2024-12-01` [Machine - Yummy](../articles/10-ctf-writeups/2024-12-01_Z3n1th_Machine-Yummy-55c3bc/index.md) — **Z3n1th**（`10-ctf-writeups`）
-- `2024-12-01` [Machine - Trickster](../articles/10-ctf-writeups/2024-12-01_Z3n1th_Machine-Trickster-efe4b0/index.md) — **Z3n1th**（`10-ctf-writeups`）
-- `2024-12-01` [Machine - Cicada](../articles/10-ctf-writeups/2024-12-01_Z3n1th_Machine-Cicada-539a87/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2024-12-01` [春秋云镜-Initial](../articles/10-ctf-writeups/2024-12-01_Mash1r0_%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9C-Initial/index.md) — **Mash1r0**（`10-ctf-writeups`）
 - `2024-12-01` [对称密码、线性代数和2024网鼎杯白虎的crypto01](../articles/10-ctf-writeups/2024-12-01_Tover-L_%E5%AF%B9%E7%A7%B0%E5%AF%86%E7%A0%81-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E5%92%8C2024%E7%BD%91%E9%BC%8E%E6%9D%AF%E7%99%BD%E8%99%8E%E7%9A%84crypto01/index.md) — **Tover. L**（`10-ctf-writeups`）
 - `2024-12-01` [从0开始的SQL生活](../articles/01-web-security/2024-12-01_Somokel_%E4%BB%8E0%E5%BC%80%E5%A7%8B%E7%9A%84SQL%E7%94%9F%E6%B4%BB/index.md) — **Somokel**（`01-web-security`）
@@ -3145,8 +3035,6 @@
 - `2024-12-01` [BlueHat2022](../articles/99-uncategorized/2024-12-01_Jayuyu_BlueHat2022/index.md) — **Jayuyu**（`99-uncategorized`）
 - `2024-12-01` [2024第二届福建省数据安全大赛](../articles/99-uncategorized/2024-12-01_DexterJie_2024%E7%AC%AC%E4%BA%8C%E5%B1%8A%E7%A6%8F%E5%BB%BA%E7%9C%81%E6%95%B0%E6%8D%AE%E5%AE%89%E5%85%A8%E5%A4%A7%E8%B5%9B/index.md) — **DexterJie**（`99-uncategorized`）
 - `2024-12-01` [2024 古剑山全国大学生网络攻防大赛 Misc Writeup](../articles/10-ctf-writeups/2024-12-01_Lunatic_2024-%E5%8F%A4%E5%89%91%E5%B1%B1%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E5%A4%A7%E8%B5%9B-Misc-Writeup/index.md) — **Lunatic**（`10-ctf-writeups`）
-- `2024-11-30` [Machine - Instant](../articles/10-ctf-writeups/2024-11-30_Z3n1th_Machine-Instant-a4b352/index.md) — **Z3n1th**（`10-ctf-writeups`）
-- `2024-11-30` [Machine - Chemistry](../articles/10-ctf-writeups/2024-11-30_Z3n1th_Machine-Chemistry-d7f41e/index.md) — **Z3n1th**（`10-ctf-writeups`）
 - `2024-11-30` [春秋云境-Tsclient](../articles/02-redteam-intranet/2024-11-30_s1mh0_%E6%98%A5%E7%A7%8B%E4%BA%91%E5%A2%83-Tsclient/index.md) — **s1mh0**（`02-redteam-intranet`）
 - `2024-11-30` [古剑山2024](../articles/01-web-security/2024-11-30_baozongwi_%E5%8F%A4%E5%89%91%E5%B1%B12024/index.md) — **baozongwi**（`01-web-security`）
 - `2024-11-30` [博客外链播放器-随机播放](../articles/99-uncategorized/2024-11-30_seandictionary_%E5%8D%9A%E5%AE%A2%E5%A4%96%E9%93%BE%E6%92%AD%E6%94%BE%E5%99%A8-%E9%9A%8F%E6%9C%BA%E6%92%AD%E6%94%BE/index.md) — **seandictionary**（`99-uncategorized`）
@@ -4384,7 +4272,7 @@
 - `2024-01-01` [SQLMap常用方法](../articles/01-web-security/2024-01-01_Monoceros406_SQLMap%E5%B8%B8%E7%94%A8%E6%96%B9%E6%B3%95/index.md) — **Monoceros406**（`01-web-security`）
 - `2024-01-01` [Nmap基本使用](../articles/13-network-system/2024-01-01_Monoceros406_Nmap%E5%9F%BA%E6%9C%AC%E4%BD%BF%E7%94%A8/index.md) — **Monoceros406**（`13-network-system`）
 
-## 2023（870 篇）
+## 2023（869 篇）
 
 - `2023-12-31` [我的 2023 年度总结](../articles/81-essays-life/2023-12-31_Ner0p1r_%E6%88%91%E7%9A%84-2023-%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/index.md) — **Ner0p1r**（`81-essays-life`）
 - `2023-12-31` [快速幂 与 矩阵快速幂](../articles/80-dev-ops/2023-12-31_i_%E5%BF%AB%E9%80%9F%E5%B9%82-%E4%B8%8E-%E7%9F%A9%E9%98%B5%E5%BF%AB%E9%80%9F%E5%B9%82/index.md) — **i**（`80-dev-ops`）
@@ -4563,7 +4451,6 @@
 - `2023-11-08` [恶意代码逆向分析基础详解读书笔记](../articles/03-binary-reverse/2023-11-08_Monoceros406_%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E9%80%86%E5%90%91%E5%88%86%E6%9E%90%E5%9F%BA%E7%A1%80%E8%AF%A6%E8%A7%A3%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/index.md) — **Monoceros406**（`03-binary-reverse`）
 - `2023-11-08` [【NewStarCTF2023】Unserialize Again phar 文件反序列化](../articles/10-ctf-writeups/2023-11-08_214_NewStarCTF2023-Unserialize-Again-phar-%E6%96%87%E4%BB%B6%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/index.md) — **214**（`10-ctf-writeups`）
 - `2023-11-08` [Go语言基础](../articles/80-dev-ops/2023-11-08_Monoceros406_Go%E8%AF%AD%E8%A8%80%E5%9F%BA%E7%A1%80/index.md) — **Monoceros406**（`80-dev-ops`）
-- `2023-11-07` [基于爱快路由的 IPV6 网络防火墙设置](../articles/13-network-system/2023-11-07_inkss_%E5%9F%BA%E4%BA%8E%E7%88%B1%E5%BF%AB%E8%B7%AF%E7%94%B1%E7%9A%84-IPV6-%E7%BD%91%E7%BB%9C%E9%98%B2%E7%81%AB%E5%A2%99%E8%AE%BE%E7%BD%AE-eab3a4/index.md) — **inkss**（`13-network-system`）
 - `2023-11-07` [浙江省2023网络安全信息竞赛(初赛)Reverse 复现](../articles/03-binary-reverse/2023-11-07_Straw_%E6%B5%99%E6%B1%9F%E7%9C%812023%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E4%BF%A1%E6%81%AF%E7%AB%9E%E8%B5%9B-%E5%88%9D%E8%B5%9B-Reverse-%E5%A4%8D%E7%8E%B0/index.md) — **Straw**（`03-binary-reverse`）
 - `2023-11-07` [基于爱快路由的 IPV6 网络防火墙设置](../articles/13-network-system/2023-11-07_inkss_%E5%9F%BA%E4%BA%8E%E7%88%B1%E5%BF%AB%E8%B7%AF%E7%94%B1%E7%9A%84-IPV6-%E7%BD%91%E7%BB%9C%E9%98%B2%E7%81%AB%E5%A2%99%E8%AE%BE%E7%BD%AE/index.md) — **inkss**（`13-network-system`）
 - `2023-11-07` [【运维】Wireguard+OpenVPN解决跨地区VPN的连接稳定性问题](../articles/13-network-system/2023-11-07_blog_%E8%BF%90%E7%BB%B4-Wireguard-OpenVPN%E8%A7%A3%E5%86%B3%E8%B7%A8%E5%9C%B0%E5%8C%BAVPN%E7%9A%84%E8%BF%9E%E6%8E%A5%E7%A8%B3%E5%AE%9A%E6%80%A7%E9%97%AE%E9%A2%98/index.md) — **blog**（`13-network-system`）
@@ -5257,7 +5144,7 @@
 - `2023-01-02` [【Reverse】[GKCTF 2020]EzMachine复现(VM逆向)](../articles/10-ctf-writeups/2023-01-02_Fup1p1_Reverse-GKCTF-2020-EzMachine%E5%A4%8D%E7%8E%B0-VM%E9%80%86%E5%90%91/index.md) — **Fup1p1**（`10-ctf-writeups`）
 - `2023-01-02` [Nepnep x CATCTF wp by shenghuo2](../articles/10-ctf-writeups/2023-01-02_shenghuo2_Nepnep-x-CATCTF-wp-by-shenghuo2/index.md) — **shenghuo2**（`10-ctf-writeups`）
 
-## 2022（555 篇）
+## 2022（554 篇）
 
 - `2022-12-31` [学习目标](../articles/80-dev-ops/2022-12-31_xia0ji233_%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87/index.md) — **xia0ji233**（`80-dev-ops`）
 - `2022-12-31` [Goodbye 2022,Hello 2023](../articles/99-uncategorized/2022-12-31_blog_Goodbye-2022-Hello-2023/index.md) — **blog**（`99-uncategorized`）
@@ -5400,7 +5287,6 @@
 - `2022-09-01` [ByteCodeDL 学习 \| Y4er](../articles/05-code-audit/2022-09-01_Y4er_ByteCodeDL-%E5%AD%A6%E4%B9%A0-Y4er/index.md) — **Y4er**（`05-code-audit`）
 - `2022-08-31` [【LeetCode】2022 8月 每日一题](../articles/80-dev-ops/2022-08-31_woodwhale_LeetCode-2022-8%E6%9C%88-%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A2%98/index.md) — **woodwhale**（`80-dev-ops`）
 - `2022-08-30` [HWS-easyRSA-Wp](../articles/10-ctf-writeups/2022-08-30_i_HWS-easyRSA-Wp/index.md) — **i**（`10-ctf-writeups`）
-- `2022-08-28` [动画](../articles/01-web-security/2022-08-28_Chu0_%E5%8A%A8%E7%94%BB/index.md) — **Chu0**（`01-web-security`）
 - `2022-08-27` [网鼎杯2022 BadBean Hessian2反序列化 \| Y4er](../articles/10-ctf-writeups/2022-08-27_Y4er_%E7%BD%91%E9%BC%8E%E6%9D%AF2022-BadBean-Hessian2%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96-Y4er/index.md) — **Y4er**（`10-ctf-writeups`）
 - `2022-08-26` [【Reverse】手脱UPX&&网鼎杯Re694](../articles/10-ctf-writeups/2022-08-26_Fup1p1_Reverse-%E6%89%8B%E8%84%B1UPX-%E7%BD%91%E9%BC%8E%E6%9D%AFRe694/index.md) — **Fup1p1**（`10-ctf-writeups`）
 - `2022-08-26` [AirDrop主题密码题Wp](../articles/10-ctf-writeups/2022-08-26_i_AirDrop%E4%B8%BB%E9%A2%98%E5%AF%86%E7%A0%81%E9%A2%98Wp/index.md) — **i**（`10-ctf-writeups`）

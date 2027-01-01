@@ -83,6 +83,13 @@ _FUNCTIONAL_PAGE_TITLES = {
     "categories",
     "guestbook",
     "recruitment",
+    "项目",
+    "项目列表",
+    "赞助",
+    "赞助我们",
+    "sponsor",
+    "donate",
+    "projects",
 }
 
 _FUNCTIONAL_PATH_SEGMENT_RE = re.compile(
@@ -108,6 +115,11 @@ _FUNCTIONAL_PAGE_PATTERNS = (
     re.compile(r"^(?:/index\.php)?/(?:19|20)\d{2}/\d{2}/?$", re.IGNORECASE),
     re.compile(r"^(?:/index\.php)?/atom(?:\.xml)?/?$", re.IGNORECASE),
     re.compile(r"^(?:/index\.php)?/page/(?:cc(?:/.*)?|tools(?:/.*)?|\d+)/?$", re.IGNORECASE),
+    re.compile(
+        r"^(?:/index\.php)?/page/(?:friends?|friendlinks?|links?|sponsor|donate|atom|rss|feed|projects?)(?:\.html?|/.*)?$",
+        re.IGNORECASE,
+    ),
+    re.compile(r"^(?:/index\.php)?/(?:sponsor|sponsorship|donate)(?:\.html?|/)?$", re.IGNORECASE),
     re.compile(r"^(?:/index\.php)?/blog/\d+/?$", re.IGNORECASE),
     re.compile(r"^(?:.*/)?google[0-9a-f]+\.html$", re.IGNORECASE),
     re.compile(r"^(?:/index\.php)?/directory/?$", re.IGNORECASE),
@@ -132,7 +144,7 @@ _FUNCTIONAL_PAGE_PATTERNS = (
         re.IGNORECASE,
     ),
     re.compile(
-        r"^(?:/index\.php)?/box(?:/(?:gallery|music|movies|games?|bangumis?)(?:\.html?|/.*)?)?/?$",
+        r"^(?:/index\.php)?/box(?:/.*)?$",
         re.IGNORECASE,
     ),
     re.compile(

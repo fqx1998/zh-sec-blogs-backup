@@ -9,7 +9,7 @@
 ## 收录概览
 
 <!-- STATS:START -->
-- **已归档文章**：8205 篇
+- **已归档文章**：8091 篇
 - **已收录独立博主**：154 位
 - **覆盖技术标签**：2004 个
 - **索引更新时间**：2027-01-01
@@ -33,28 +33,28 @@
 
 | 分类目录 | 安全领域 | 收录篇数 | 覆盖范围 |
 | :--- | :--- | :---: | :--- |
-| [`01-web-security`](articles/01-web-security/) | Web 安全 | 1115 | 通用 Web 漏洞原理、Java/PHP/Python/Node 安全、反序列化利用链、WAF 绕过、内存马 |
-| [`02-redteam-intranet`](articles/02-redteam-intranet/) | 红队与内网渗透 | 659 | AD 域渗透、ATT&CK 攻击技术、Metasploit、横向移动、权限维持、免杀 Bypass AV/EDR、C2 与代理隧道 |
+| [`01-web-security`](articles/01-web-security/) | Web 安全 | 1108 | 通用 Web 漏洞原理、Java/PHP/Python/Node 安全、反序列化利用链、WAF 绕过、内存马 |
+| [`02-redteam-intranet`](articles/02-redteam-intranet/) | 红队与内网渗透 | 655 | AD 域渗透、ATT&CK 攻击技术、Metasploit、横向移动、权限维持、免杀 Bypass AV/EDR、C2 与代理隧道 |
 | [`03-binary-reverse`](articles/03-binary-reverse/) | 二进制与逆向工程 | 729 | Pwn、Windows/Linux 逆向、恶意样本分析、内核安全与提权、IDA/GDB/ROP/堆利用 |
-| [`04-vuln-research`](articles/04-vuln-research/) | 漏洞挖掘与分析 | 356 | 具体 CVE/Nday/0day 漏洞复现与根因分析、Fuzzing、中间件/组件/浏览器漏洞 |
+| [`04-vuln-research`](articles/04-vuln-research/) | 漏洞挖掘与分析 | 354 | 具体 CVE/Nday/0day 漏洞复现与根因分析、Fuzzing、中间件/组件/浏览器漏洞 |
 | [`05-code-audit`](articles/05-code-audit/) | 代码审计 | 82 | 完整 CMS/框架/开源项目的系统性源码审计方法论与实战案例 |
 | [`06-cloud-container`](articles/06-cloud-container/) | 云原生与基础设施 | 21 | K8s/Docker 容器逃逸、云 IAM/AK 利用、虚拟化与供应链投毒（需明确安全攻防上下文） |
 | [`07-blueteam-defense`](articles/07-blueteam-defense/) | 蓝队防守与应急响应 | 55 | 溯源取证、威胁狩猎、YARA/Sigma 检测规则、HIDS/WAF/SIEM 与入侵排查 |
-| [`08-mobile-security`](articles/08-mobile-security/) | 移动安全 | 134 | Android/iOS/小程序/App 逆向与安全、Frida/Xposed/脱壳 |
+| [`08-mobile-security`](articles/08-mobile-security/) | 移动安全 | 133 | Android/iOS/小程序/App 逆向与安全、Frida/Xposed/脱壳 |
 | [`09-ai-llm-security`](articles/09-ai-llm-security/) | AI 与大模型安全 | 11 | Prompt 注入、Agent 安全、MCP/RAG 安全、越狱与 AI 辅助攻防 |
-| [`10-ctf-writeups`](articles/10-ctf-writeups/) | CTF 与靶场实战 | 2749 | 明确竞赛/靶场（XXCTF/HTB/OSCP/CTFShow 等）解题 Writeup 与靶机复盘 |
-| [`11-tools-engineering`](articles/11-tools-engineering/) | 安全开发与工具 | 28 | 自研安全工具设计、扫描器/代理原理、Burp/Yakit 插件、自动化攻防工程 |
+| [`10-ctf-writeups`](articles/10-ctf-writeups/) | CTF 与靶场实战 | 2669 | 明确竞赛/靶场（XXCTF/HTB/OSCP/CTFShow 等）解题 Writeup 与靶机复盘 |
+| [`11-tools-engineering`](articles/11-tools-engineering/) | 安全开发与工具 | 27 | 自研安全工具设计、扫描器/代理原理、Burp/Yakit 插件、自动化攻防工程 |
 | [`12-cryptography`](articles/12-cryptography/) | 密码学与安全算法 | 133 | 非 CTF 密码学理论、RSA/AES/ECC/格密码/ZKP/国密算法与可证明安全 |
-| [`13-network-system`](articles/13-network-system/) | 网络协议与系统底层 | 156 | TCP/IP、TLS/HTTPS、DNS/DNSSEC、路由代理与 Windows/Linux/macOS 系统底层机制 |
-| [`14-hardware-iot-ics`](articles/14-hardware-iot-ics/) | 硬件、IoT 与无线/工控安全 | 53 | 固件提取分析、路由器、SDR/USRP/4G/5G/Wi-Fi 破解、蓝牙、车联网、嵌入式与工控安全 |
+| [`13-network-system`](articles/13-network-system/) | 网络协议与系统底层 | 154 | TCP/IP、TLS/HTTPS、DNS/DNSSEC、路由代理与 Windows/Linux/macOS 系统底层机制 |
+| [`14-hardware-iot-ics`](articles/14-hardware-iot-ics/) | 硬件、IoT 与无线/工控安全 | 52 | 固件提取分析、路由器、SDR/USRP/4G/5G/Wi-Fi 破解、蓝牙、车联网、嵌入式与工控安全 |
 
 ### 通用开发、随笔与兜底 (80–81, 99)
 
 | 分类目录 | 分类名称 | 收录篇数 | 覆盖范围 |
 | :--- | :--- | :---: | :--- |
-| [`80-dev-ops`](articles/80-dev-ops/) | 通用开发与运维 | 924 | 编程语言、算法刷题/数据结构、前后端/数据库、日常 Linux/Docker 运维、博客搭建（Hexo/Hugo/图床） |
-| [`81-essays-life`](articles/81-essays-life/) | 随笔总结与行业思考 | 291 | 年度总结、学习路线、面试/SRC 感悟、读书笔记、游记生活、智能家居折腾 |
-| [`99-uncategorized`](articles/99-uncategorized/) | 待整理 / 跨领域兜底 | 709 | 跨领域难以单一归类或置信度不足的兜底文章池 |
+| [`80-dev-ops`](articles/80-dev-ops/) | 通用开发与运维 | 921 | 编程语言、算法刷题/数据结构、前后端/数据库、日常 Linux/Docker 运维、博客搭建（Hexo/Hugo/图床） |
+| [`81-essays-life`](articles/81-essays-life/) | 随笔总结与行业思考 | 289 | 年度总结、学习路线、面试/SRC 感悟、读书笔记、游记生活、智能家居折腾 |
+| [`99-uncategorized`](articles/99-uncategorized/) | 待整理 / 跨领域兜底 | 698 | 跨领域难以单一归类或置信度不足的兜底文章池 |
 <!-- CATEGORIES:END -->
 
 ---
@@ -64,10 +64,6 @@
 <!-- RECENT:START -->
 | 发布日期 | 文章标题 | 博主 | 分类 | 原文 |
 | :---: | :--- | :--- | :--- | :---: |
-| 2027-01-01 | [ＲＳＳ](articles/99-uncategorized/2027-01-01_inkss_post/index.md) | inkss | `99-uncategorized` | [原链](https://intl.inkss.cn/page/atom) |
-| 2027-01-01 | [项目](articles/99-uncategorized/2027-01-01_D05TL3_%E9%A1%B9%E7%9B%AE/index.md) | D05TL3 | `99-uncategorized` | [原链](https://ml-hacker.github.io/projects) |
-| 2027-01-01 | [赞助](articles/99-uncategorized/2027-01-01_Rvn0xsy_%E8%B5%9E%E5%8A%A9/index.md) | Rvn0xsy | `99-uncategorized` | [原链](https://payloads.online/sponsor) |
-| 2027-01-01 | [Projects](articles/02-redteam-intranet/2027-01-01_Rvn0xsy_Projects/index.md) | Rvn0xsy | `02-redteam-intranet` | [原链](https://payloads.online/projects) |
 | 2027-01-01 | [MinerU 4.5 把复杂文档拆成 Agent 能直接读的 Markdown](articles/80-dev-ops/2027-01-01_dujie-dujie-cc_MinerU-4-5-%E6%8A%8A%E5%A4%8D%E6%9D%82%E6%96%87%E6%A1%A3%E6%8B%86%E6%88%90-Agent-%E8%83%BD%E7%9B%B4%E6%8E%A5%E8%AF%BB%E7%9A%84-Markdown/index.md) | dujie (dujie.cc) | `80-dev-ops` | [原链](https://blog.dujie.cc/post/153.html) |
 | 2027-01-01 | [Csome - Blog](articles/10-ctf-writeups/2027-01-01_Csome_Csome-Blog/index.md) | Csome | `10-ctf-writeups` | [原链](https://blog.csome.cc/2) |
 | 2027-01-01 | [Csome - Blog](articles/10-ctf-writeups/2027-01-01_Csome_Csome-Blog-0817a4/index.md) | Csome | `10-ctf-writeups` | [原链](https://blog.csome.cc/3) |
@@ -77,13 +73,17 @@
 | 2026-12-31 | [浮生半刻写过屎山代码鉴定器，如今仓库评分已经反了过来](articles/80-dev-ops/2026-12-31_dujie-dujie-cc_%E6%B5%AE%E7%94%9F%E5%8D%8A%E5%88%BB%E5%86%99%E8%BF%87%E5%B1%8E%E5%B1%B1%E4%BB%A3%E7%A0%81%E9%89%B4%E5%AE%9A%E5%99%A8-%E5%A6%82%E4%BB%8A%E4%BB%93%E5%BA%93%E8%AF%84%E5%88%86%E5%B7%B2%E7%BB%8F%E5%8F%8D%E4%BA%86%E8%BF%87%E6%9D%A5/index.md) | dujie (dujie.cc) | `80-dev-ops` | [原链](https://blog.dujie.cc/post/152.html) |
 | 2026-12-31 | [小白的 AI 入门笔记-走进开源大语言模型](articles/99-uncategorized/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E8%B5%B0%E8%BF%9B%E5%BC%80%E6%BA%90%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/index.md) | fushuling | `99-uncategorized` | [原链](https://fushuling.com/index.php/2026/12/31/%E5%B0%8F%E7%99%BD%E7%9A%84-ai-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E8%B5%B0%E8%BF%9B%E5%BC%80%E6%BA%90%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B) |
 | 2026-12-31 | [小白的 AI 入门笔记-语言模型基础](articles/99-uncategorized/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/index.md) | fushuling | `99-uncategorized` | [原链](https://fushuling.com/index.php/2026/12/31/%E5%B0%8F%E7%99%BD%E7%9A%84-ai-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80) |
-| 2026-12-31 | [小白的 AI 入门笔记-监督微调](articles/14-hardware-iot-ics/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83/index.md) | fushuling | `14-hardware-iot-ics` | [原链](https://fushuling.com/index.php/2026/12/31/%E5%B0%8F%E7%99%BD%E7%9A%84-ai-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83) |
+| 2026-12-31 | [小白的 AI 入门笔记-监督微调](articles/80-dev-ops/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83/index.md) | fushuling | `80-dev-ops` | [原链](https://fushuling.com/index.php/2026/12/31/%E5%B0%8F%E7%99%BD%E7%9A%84-ai-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83) |
 | 2026-12-31 | [小白的 AI 入门笔记-深度学习基础](articles/80-dev-ops/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80/index.md) | fushuling | `80-dev-ops` | [原链](https://fushuling.com/index.php/2026/12/31/%E5%B0%8F%E7%99%BD%E7%9A%84-ai-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80) |
 | 2026-12-31 | [小白的 AI 入门笔记-大语言模型的预训练与后训练](articles/80-dev-ops/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E9%A2%84%E8%AE%AD%E7%BB%83%E4%B8%8E%E5%90%8E%E8%AE%AD%E7%BB%83/index.md) | fushuling | `80-dev-ops` | [原链](https://fushuling.com/index.php/2026/12/31/%E5%B0%8F%E7%99%BD%E7%9A%84-ai-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E9%A2%84%E8%AE%AD%E7%BB%83%E4%B8%8E%E5%90%8E%E8%AE%AD%E7%BB%83) |
 | 2026-12-31 | [小白的 AI 入门笔记-Transformer 架构](articles/80-dev-ops/2026-12-31_fushuling_%E5%B0%8F%E7%99%BD%E7%9A%84-AI-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-Transformer-%E6%9E%B6%E6%9E%84/index.md) | fushuling | `80-dev-ops` | [原链](https://fushuling.com/index.php/2026/12/31/%E5%B0%8F%E7%99%BD%E7%9A%84-ai-%E5%85%A5%E9%97%A8%E7%AC%94%E8%AE%B0-transformer-%E6%9E%B6%E6%9E%84) |
 | 2026-12-31 | [从自我分析到极致对齐](articles/99-uncategorized/2026-12-31_Rvn0xsy_%E4%BB%8E%E8%87%AA%E6%88%91%E5%88%86%E6%9E%90%E5%88%B0%E6%9E%81%E8%87%B4%E5%AF%B9%E9%BD%90/index.md) | Rvn0xsy | `99-uncategorized` | [原链](https://payloads.online/archivers/2026-12-31/coding-agent-efficiency) |
 | 2026-12-31 | [cursor/plugins 把六百零七个插件排进一张清单](articles/99-uncategorized/2026-12-31_dujie-dujie-cc_cursor-plugins-%E6%8A%8A%E5%85%AD%E7%99%BE%E9%9B%B6%E4%B8%83%E4%B8%AA%E6%8F%92%E4%BB%B6%E6%8E%92%E8%BF%9B%E4%B8%80%E5%BC%A0%E6%B8%85%E5%8D%95/index.md) | dujie (dujie.cc) | `99-uncategorized` | [原链](https://blog.dujie.cc/post/150.html) |
 | 2026-12-31 | [Year-end Summary of 2026](articles/81-essays-life/2026-12-31_Z3n1th_Year-end-Summary-of-2026/index.md) | Z3n1th | `81-essays-life` | [原链](https://z3n1th1.com/posts/year-end-summary-of-2026) |
+| 2026-12-31 | [I,Dream,and IDOLM@STER](articles/99-uncategorized/2026-12-31_AyaN0_I-Dream-and-IDOLM-STER/index.md) | AyaN0 | `99-uncategorized` | [原链](https://ayan0.top/blog/idreamand-idolmster) |
+| 2026-12-31 | [2026年终总结 ——『 人 』](articles/81-essays-life/2026-12-31_2hi5hu_2026%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93-%E4%BA%BA/index.md) | 2hi5hu | `81-essays-life` | [原链](https://2hi5hu.cn/posts/2026-year-review) |
+| 2026-12-31 | [2026年终总结](articles/81-essays-life/2026-12-31_wanth3f1ag_2026%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) | wanth3f1ag | `81-essays-life` | [原链](https://wanth3f1ag.top/posts/2026%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93) |
+| 2026-12-31 | [2026 年度总结](articles/81-essays-life/2026-12-31_lrhtony_2026-%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/index.md) | lrhtony | `81-essays-life` | [原链](https://lrhtony.cn/2026/12/31/2026-Annual-Summary) |
 <!-- RECENT:END -->
 
 ---
