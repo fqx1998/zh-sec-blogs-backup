@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/76.html
 published_at: '2026-12-03'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' Cloudflare'
+- ' Workers'
+- ' 边缘计算'
+- ' VPS'
 summary: 为什么个人项目用 Cloudflare 而不是传统服务器。运维时间、免费额度怎么按形态分层、KV 写次数这条先撞的墙、国内访问的 Gitee 镜像兜底，以及 DO class 未声明、站长验证文件被 307 这些真踩过的坑。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:324c279eb9e9c6c1504e546aee5ab0dd8541cc8c614d9e6da0fc1e7b0ce017cb

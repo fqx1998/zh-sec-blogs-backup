@@ -7,7 +7,10 @@ source_url: https://blog.dujie.cc/post/39.html
 published_at: '2026-10-27'
 archived_at: '2027-01-01'
 category: 01-web-security
-tags: []
+tags:
+- ' Cloudflare'
+- ' Workers'
+- ' 安全'
 summary: 只看 MIME 能被改名绕过，z.string().url() 会放行 javascript:。记录文件头魔数校验、httpUrlSchema 协议白名单、抓取内网地址拦截、RateLimiter 限流与完整 CSP 的落地和实测。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:1a0873cfae58d12b8a3a7fbf925282090222380e3ede55228477efa4e80d5ba9

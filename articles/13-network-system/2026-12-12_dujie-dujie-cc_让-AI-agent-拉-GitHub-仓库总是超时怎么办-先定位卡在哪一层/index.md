@@ -7,7 +7,10 @@ source_url: https://blog.dujie.cc/post/83.html
 published_at: '2026-12-12'
 archived_at: '2027-01-01'
 category: 13-network-system
-tags: []
+tags:
+- ' TypeScript'
+- ' 独立开发'
+- ' 调试'
 summary: agent 拉仓库卡住，直接加 --depth 1 常常只是碰运气。这篇用一条只读命令把卡点分层定位出来，再对号入座地修，覆盖非交互等输入、代理没传、IPv6 黑洞、仓库过大和外层超时打断五种高频原因。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:547469449f163c8d746b9e5f53765c9b490157a293b9b19a5520ac758572ce4e

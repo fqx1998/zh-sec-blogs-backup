@@ -7,7 +7,10 @@ source_url: https://blog.akyuu.space/blog/ductf2024
 published_at: '2024-07-10'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- Pwn
+- WriteUp
+- Competitions
 summary: DownUnderCTF2024 - PWN ??? 又是一个摸摸的比赛... ... ... ... ... ... ... 但是难题难度不低，简单题也是真的送分。 正文 vectoroverflow 之前做过一个C++ vector的堆题目。不知道为啥CTF那么喜欢出vector的堆题...
   ... 读取buf的时
 license: 版权归原作者所有

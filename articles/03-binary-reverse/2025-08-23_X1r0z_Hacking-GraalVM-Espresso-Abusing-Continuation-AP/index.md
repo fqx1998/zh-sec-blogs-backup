@@ -7,7 +7,11 @@ source_url: https://exp10it.io/posts/hacking-graalvm-espresso-abusing-continuati
 published_at: '2025-08-23'
 archived_at: '2027-01-01'
 category: 03-binary-reverse
-tags: []
+tags:
+- Java
+- GraalVM
+- Deserialization
+- ROP
 summary: 'Hacking GraalVM Espresso: Abusing Continuation API to Make ROP-Like Attack'
 license: 版权归原作者所有
 content_hash: sha256:eb15810ba01cf4f77af9688f97131a19349eed58c5e7463133ed72618931ff60

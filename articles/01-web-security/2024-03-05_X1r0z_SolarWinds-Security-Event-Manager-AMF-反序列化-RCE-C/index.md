@@ -7,7 +7,12 @@ source_url: https://exp10it.io/posts/solarwinds-security-event-manager-amf-deser
 published_at: '2024-03-05'
 archived_at: '2027-01-01'
 category: 01-web-security
-tags: []
+tags:
+- Java
+- SolarWinds
+- Deserialization
+- AMF
+- H2
 summary: SolarWinds Security Event Manager AMF 反序列化 RCE (CVE-2024-0692)
 license: 版权归原作者所有
 content_hash: sha256:2950c6a5946ed3af8f291438e3b12f257f8740aa87a35d141ce06e6f91282c2a

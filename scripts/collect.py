@@ -119,7 +119,7 @@ _FUNCTIONAL_PAGE_PATTERNS = (
         r"^(?:/index\.php)?/page/(?:friends?|friendlinks?|links?|sponsor|donate|atom|rss|feed|projects?)(?:\.html?|/.*)?$",
         re.IGNORECASE,
     ),
-    re.compile(r"^(?:/index\.php)?/(?:sponsor|sponsorship|donate)(?:\.html?|/)?$", re.IGNORECASE),
+    re.compile(r"^(?:/index\.php)?/(?:sponsor|sponsorship|donate|now|works)(?:\.html?|/)?$", re.IGNORECASE),
     re.compile(r"^(?:/index\.php)?/blog/\d+/?$", re.IGNORECASE),
     re.compile(r"^(?:.*/)?google[0-9a-f]+\.html$", re.IGNORECASE),
     re.compile(r"^(?:/index\.php)?/directory/?$", re.IGNORECASE),

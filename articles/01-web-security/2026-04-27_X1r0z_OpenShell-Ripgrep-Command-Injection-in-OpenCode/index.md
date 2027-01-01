@@ -7,7 +7,9 @@ source_url: https://exp10it.io/posts/openshell-ripgrep-command-injection-in-open
 published_at: '2026-04-27'
 archived_at: '2027-01-01'
 category: 01-web-security
-tags: []
+tags:
+- LLM
+- OpenCode
 summary: 'OpenShell: Ripgrep Command Injection in OpenCode Web UI'
 license: 版权归原作者所有
 content_hash: sha256:cd373cc2e5eb332c0fcd22ab1b980125ed36f0be44d9cb3b6a0ffb69cce95af9

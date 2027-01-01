@@ -7,7 +7,9 @@ source_url: https://blog.dujie.cc/post/51.html
 published_at: '2026-11-21'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' Cloudflare'
+- ' 调试'
 summary: 域名换完不等于完事，OAuth 回调没改登录直接废、发件域名没验证验证码发不出、DOMAIN 是 secret 改了没用、KV 缓存让前台一直显示旧链接、89 个友链的 logo 全是旧地址。这篇把我这一周真碰到的坑和填法一个个记下来。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:994fc317b4d39d506ff257e69f74a31ff3182c11ee898ff818ece1f9bff338aa

@@ -7,7 +7,10 @@ source_url: https://exp10it.io/posts/dotnet-insecure-serialization
 published_at: '2024-02-11'
 archived_at: '2027-01-01'
 category: 01-web-security
-tags: []
+tags:
+- dotnet
+- Deserialization
+- Bypass
 summary: dotnet Insecure Serialization
 license: 版权归原作者所有
 content_hash: sha256:11fcdeb7abfbb02fce1e420ee5375b01aad6bfbf9d0a79eae3ca4b840abadf61

@@ -556,6 +556,16 @@ def _extract_tags(soup: BeautifulSoup) -> list[str]:
                     raw_tags.append(cleaned)
             if raw_tags:
                 break
+    if not raw_tags:
+        generic_labels = {"tags", "tag", "标签", "标签列表", "所有标签", "标签云"}
+        for node in soup.select("a[href*='/tags/'], a[href*='/tag/']"):
+            href_path = urlsplit(str(node.get("href") or "")).path.lower()
+            m = re.search(r"/tags?/([^/?#]+)/?$", href_path)
+            if not m or m.group(1) in ("page", "index.html", "index.php"):
+                continue
+            cleaned = _clean_text(node.get_text(" ", strip=True)).lstrip("#")
+            if cleaned and cleaned.lower() not in generic_labels and len(cleaned) <= 32:
+                raw_tags.append(cleaned)
     # Deduplicate preserving order (case-insensitive)
     seen: set[str] = set()
     deduped: list[str] = []

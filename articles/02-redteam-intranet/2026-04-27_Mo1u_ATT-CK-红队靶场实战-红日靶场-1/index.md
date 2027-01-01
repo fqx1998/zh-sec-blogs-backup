@@ -7,7 +7,8 @@ source_url: https://blog.molulu.top/posts/hongri-range-1
 published_at: '2026-04-27'
 archived_at: '2027-01-01'
 category: 02-redteam-intranet
-tags: []
+tags:
+- 红日靶场
 summary: 红日靶场 1 渗透测试实战记录。
 license: 版权归原作者所有
 content_hash: sha256:a582f1b116ed087bc5bd3b87371c0433bbeaa86f2b420b4416b68ad19de02b80

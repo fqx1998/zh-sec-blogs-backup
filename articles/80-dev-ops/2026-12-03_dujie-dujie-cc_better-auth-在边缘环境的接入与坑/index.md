@@ -7,7 +7,12 @@ source_url: https://blog.dujie.cc/post/65.html
 published_at: '2026-12-03'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' D1'
+- ' Turnstile'
+- ' Cloudflare Workers'
+- ' better-auth'
+- ' 邮件登录'
 summary: better-auth 接进 Cloudflare Workers 的实战记录。drizzleAdapter 走 D1、secret 和 baseURL 从环境变量读、genericOAuth 接渡劫账号、cookieCache
   五分钟，外加邮件验证四分法排查和 Turnstile 灰度 fail-open 两个真实坑...
 license: 版权归原作者所有（原站含禁止转载声明）

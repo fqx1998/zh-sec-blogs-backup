@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/80.html
 published_at: '2026-12-06'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' SEO'
+- ' Cloudflare'
+- ' 独立开发'
+- ' 调试'
 summary: 有人问我博客能不能装成 App，安卓苹果电脑都要。我没自己一个个搭，找了个现成的开源方案，一天时间把六个端的包都做出来了。记一下踩的坑。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:a345b44dfc15ff6566563eccf9c35db19dfd2062469e2dd053a07a9ee4073ef2

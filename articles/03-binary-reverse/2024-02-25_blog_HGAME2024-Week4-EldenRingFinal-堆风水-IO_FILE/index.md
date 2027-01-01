@@ -7,7 +7,9 @@ source_url: https://blog.akyuu.space/blog/io_file
 published_at: '2024-02-25'
 archived_at: '2027-01-01'
 category: 03-binary-reverse
-tags: []
+tags:
+- Pwn
+- Heap
 summary: '[HGAME2024] Week4-EldenRingFinal 题目描述 年轻人的第一道IOFILE题目 结构体比较复杂的heap，看似free函数之后没有清空指针会有uaf漏洞，但是由于chunk之间采用链表链接，取出chunk也就没法遍历到了，所以就相当于清空指针的作用。而且创建指向内容的chunk的chunk在'
 license: 版权归原作者所有
 content_hash: sha256:06109344c2ee66f9bff1dd098e5127426abd2721bed221c10ab60943266ff7ca

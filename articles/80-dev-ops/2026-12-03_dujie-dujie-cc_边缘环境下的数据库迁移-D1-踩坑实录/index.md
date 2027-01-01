@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/73.html
 published_at: '2026-12-03'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' Cloudflare'
+- ' D1'
+- ' SQLite'
+- ' 数据库迁移'
 summary: D1 数据库迁移实录。迁移文件、journal 和 statement-breakpoint 怎么组织，加列回填再删列的三步走，Tiptap JSON 正文回填纯文本，FTS5 虚拟表和触发器，以及只追加不回滚、改了配置没生效、深分页烧额度这些真踩过的坑。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:e083bed5dc62fcb2c6efc90a2ed40c76d9008171a8384016168890dbc905b51d

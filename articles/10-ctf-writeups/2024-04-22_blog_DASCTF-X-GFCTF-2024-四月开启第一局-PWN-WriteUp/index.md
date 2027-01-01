@@ -7,7 +7,10 @@ source_url: https://blog.akyuu.space/blog/das24-04
 published_at: '2024-04-22'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- Pwn
+- WriteUp
+- Competitions
 summary: '[DASCTF X GFCTF 2024 | 四月开启第一局] pwnwp Control IDA识别有点问题，重新识别后是个静态链接的题目。能拿到syscall的地址，而且没有开沙箱，所以想到直接syscall来execve(''/bin/sh'',0,0).
   利用栈溢出漏洞就需要通过exception的catch。但是'
 license: 版权归原作者所有

@@ -7,7 +7,10 @@ source_url: https://exp10it.io/posts/h2-rce-in-jre-17
 published_at: '2025-03-24'
 archived_at: '2027-01-01'
 category: 01-web-security
-tags: []
+tags:
+- Java
+- JRE
+- H2
 summary: H2 RCE 在 JRE 17 环境下的利用
 license: 版权归原作者所有
 content_hash: sha256:43951430cbed46ab7f68893cde67543e1a79ab01005d96aea4f501a762392c31

@@ -7,7 +7,10 @@ source_url: https://exp10it.io/posts/exploring-mcp-security-risks
 published_at: '2025-12-30'
 archived_at: '2027-01-01'
 category: 09-ai-llm-security
-tags: []
+tags:
+- LLM
+- MCP
+- Prompt Injection
 summary: MCP 安全风险初探
 license: 版权归原作者所有
 content_hash: sha256:9cf5a1209f2cfce334760f1c887c1f11fb9ab5e040affd6cac7cd8b847b28217

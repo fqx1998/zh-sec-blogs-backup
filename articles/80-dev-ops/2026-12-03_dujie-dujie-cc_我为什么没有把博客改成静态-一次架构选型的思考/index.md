@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/69.html
 published_at: '2026-12-03'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' Cloudflare'
+- ' SSR'
+- ' 架构选型'
+- ' 静态站'
 summary: 博客要不要改成静态站，我的真实取舍。评论、搜索、友链、音乐、后台写作这些需求为什么不适合纯静态，SSR 32 秒和中文 slug 迁移两个坑怎么收的，以及砍掉 5 个项目之后给自己定的边界。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:a27b75d6951369c14a580102f61cacf38ee6069dd5371e0037fdb62f4fb1a4b8

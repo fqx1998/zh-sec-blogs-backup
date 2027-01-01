@@ -7,7 +7,10 @@ source_url: https://blog.akyuu.space/blog/akasecctf2024
 published_at: '2024-06-10'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- Pwn
+- WriteUp
+- Competitions
 summary: AkasecCTF2024 WriteUp-Pwn yapping 题目分析 一个纯汇编搓的程序，也就没有动态链接了。 没有栈溢出 但是能够覆盖栈上面保存的循环使用的i变量。用过修改这个变量实现一次任意地址写。 存在后门函数：win函数
   但是需要先修改bss上面的变量才能通过检查拿到flag。 因此我们需要干的事情就是
 license: 版权归原作者所有

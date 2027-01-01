@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/81.html
 published_at: '2026-12-12'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' Cloudflare'
+- ' 独立开发'
+- ' 博客'
+- ' 调试'
 summary: 用浏览器语言和 IP 判断访客该看中文还是英文，79 篇文章批量英译，爬虫却要强制留中文原版。这篇记下我给博客做国际站时，语言协商、翻译入库、缓存隔离和收录上真碰到的坑。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:c41dde55fce7ed2eac5c6642b73e50ac5c097695fb37d75416b79ea51272549d

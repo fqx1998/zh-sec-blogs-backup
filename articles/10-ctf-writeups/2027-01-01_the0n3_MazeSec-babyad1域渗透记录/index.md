@@ -7,7 +7,8 @@ source_url: https://the0n3.top/posts/maze-babyad1
 published_at: '2027-01-01'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- 域渗透
 summary: 本文记录了 MazeSec babyad1（Windows 域靶机）的完整渗透过程：从 SMB 匿名登录下载加密的 backup.zip，通过 john 爆破得到初始域用户 test 的凭据；利用 LDAP 枚举发现用户 ll104567
   注册了 SPN 且属于 Backup Operators 和 Remote Ma...
 license: 版权归原作者所有

@@ -7,7 +7,10 @@ source_url: https://blog.dujie.cc/post/7.html
 published_at: '2026-10-20'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' Cloudflare'
+- ' 独立开发'
+- ' 复盘'
 summary: 从 Hexo 到全边缘架构，独立开发一整年的选型复盘：Cloudflare 而不是 VPS、D1 而不是自建 Postgres、自建评论而不是 Giscus，以及那节最贵的手写 HTML 学费。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:d2c7df7bfdbd082b4bfcc8d31dc6e22d9dd9c1b4f7923bf88b1bcafb2db8ded4

@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/41.html
 published_at: '2026-10-28'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' Cloudflare'
+- ' Workers'
+- ' 渡劫code'
+- ' AI'
 summary: 用一条命令让云端 AI 直接在手机上执行操作，整条链路的设计、踩坑和实测，全是真数字。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:29a4a23c921ef84343fffe668eaa81729ec8613545dbf738b8fdc57e7cbea2d9

@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/60.html
 published_at: '2026-12-03'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' Cloudflare'
+- ' R2'
+- ' 图床'
+- ' 对象存储'
 summary: 用 R2 对象存储做图床的完整流程，Worker 绑定上传、魔数校验、协议白名单、SSRF 拦截、限流 CSP 与 CDN 缓存加速，附真实踩坑。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:0edb8462fc5c9a9b22474b723db88332d00bd692bcb073ee0614a9f791e0f1b4

@@ -7,7 +7,9 @@ source_url: https://blog.hanahime.online/post/hadoop-340-on-windows-guide
 published_at: '2024-09-05'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- Click Me
+- Go!
 summary: 'Windows 上的 Hadoop 安装指北: 本文提供了有关如何在 Windows 环境中运行 Hadoop 的详细指南，无需在 Linux 和 Windows 之间切换。 准备工作：列出必要的材料和工具，包括 Apache
   Hadoop、Windows Native Libraries、OpenJDK 11 和 W...'
 license: 版权归原作者所有

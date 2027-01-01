@@ -7,7 +7,9 @@ source_url: https://blog.dujie.cc/post/152.html
 published_at: '2026-12-31'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' 独立开发'
+- ' 博客'
 summary: 友链浮生半刻在 2025 年介绍的那款 Go 代码检测器还在，上游仓库却换成了 TypeScript 与 npm 分发，总分方向、检测维度和 AI 审查都改了，旧文里的命令和示例得分已经对不上现在的版本。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:a318f38ae4373f69b58ba25b3807c776535114aa29d39a3c3edabd64bff7603b

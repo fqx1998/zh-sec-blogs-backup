@@ -7,7 +7,10 @@ source_url: https://blog.akyuu.space/blog/geekctf2024
 published_at: '2024-04-15'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- Pwn
+- WriteUp
+- Competitions
 summary: GeekCTF2024 - WriteUp 得分总览 现在竟然排名还在 [Rank 19/633]{.label .primary} |Category|题目名称|得分|解题人数| |-|------|----|-------|
   |[Misc]{.label .primary}|[Welcome]{.label .pr
 license: 版权归原作者所有

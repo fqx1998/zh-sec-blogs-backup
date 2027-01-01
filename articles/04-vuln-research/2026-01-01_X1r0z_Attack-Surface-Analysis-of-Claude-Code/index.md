@@ -7,7 +7,10 @@ source_url: https://exp10it.io/posts/attack-surface-analysis-of-claude-code
 published_at: '2026-01-01'
 archived_at: '2027-01-01'
 category: 04-vuln-research
-tags: []
+tags:
+- LLM
+- Claude Code
+- Prompt Injection
 summary: Claude Code 攻击面分析
 license: 版权归原作者所有
 content_hash: sha256:e3b755b84ff3bde362e7f2249c50ba4e4f20f5f391d9d6f048f515ba229fa93d

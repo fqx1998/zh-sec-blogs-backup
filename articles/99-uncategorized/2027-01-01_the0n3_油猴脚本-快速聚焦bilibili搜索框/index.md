@@ -7,7 +7,8 @@ source_url: https://the0n3.top/posts/bilibili-tampermonkey-focus-search
 published_at: '2027-01-01'
 archived_at: '2027-01-01'
 category: 99-uncategorized
-tags: []
+tags:
+- 油猴
 summary: bilibili油猴脚本，按 / 快速聚焦搜索框，按 Esc 取消聚焦，另外 https://www.bilibili.com/zh-Hans/ 这个路径访问 bilibili 似乎是专门给简中定制的界面，非常清新没有广告。
   页面任意位置（非输入状态）按 / → 光标跳入顶部搜索框 搜索框聚焦时按 Esc → 失焦，面...
 license: 版权归原作者所有

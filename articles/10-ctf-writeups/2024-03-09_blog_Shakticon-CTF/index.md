@@ -7,7 +7,10 @@ source_url: https://blog.akyuu.space/blog/shakticon
 published_at: '2024-03-09'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- Pwn
+- WriteUp
+- Competitions
 summary: shakticon-ctf-WP 总览 rank 8/596 solved 20/28 很水的国外比赛，只有前三名全是女生的队伍才有奖金，最高512$，最低100$ 感觉适合拿来招新赛。 PWN方向题目，过于简单，以至于太friendly，不到半小时ak了
   reverse那里最难的那一道题思路100%正确，但是写出来的
 license: 版权归原作者所有

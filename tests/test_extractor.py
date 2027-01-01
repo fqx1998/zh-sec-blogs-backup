@@ -126,6 +126,25 @@ class TestExtractor(unittest.TestCase):
         self.assertIn("```bash", res.markdown_body)
         self.assertIn("ls -la /.dockerenv\ncat /proc/1/cgroup", res.markdown_body)
 
+    def test_tags_from_href_tag_slugs(self) -> None:
+        html = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head><title>ASP.NET 序列化分析</title></head>
+<body>
+<article><p>本文分析 ASP.NET 序列化链的构造方式与利用过程，包含详细代码示例与调试步骤说明。</p></article>
+<nav class="tag-list">
+  <ul>
+    <li><a href="/tags">Tags</a></li>
+    <li><a href="/tags/dotnet/">dotnet</a></li>
+    <li><a href="/tags/deserialization/">Deserialization</a></li>
+    <li><a href="/tags/bypass/">Bypass</a></li>
+  </ul>
+</nav>
+</body>
+</html>"""
+        res = extract_article(html, "https://example.top/posts/serial/", [])
+        self.assertEqual(res.tags, ["dotnet", "Deserialization", "Bypass"])
+
     def test_detect_reprint_prohibition_cases(self) -> None:
         cases = [
             (

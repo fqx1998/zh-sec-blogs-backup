@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/68.html
 published_at: '2026-12-03'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' Cloudflare'
+- ' Workers'
+- ' SSR'
+- ' Cache API'
 summary: Worker Cache API 让动态页面秒开的做法。用 caches.open、match、put 把整份 HTML 缓到边缘，讲清 cache key 设计、clone 响应体、跳过缓存的条件和分钟桶失效策略，代码取自真实源码。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:cdc9435515b2692fbb7777f7dc376d0c6c90515b8b2e616ecbe9b426d622261b

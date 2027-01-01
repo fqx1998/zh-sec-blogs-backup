@@ -7,7 +7,10 @@ source_url: https://blog.dujie.cc/post/52.html
 published_at: '2026-11-21'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' SEO'
+- ' IndexNow'
+- ' Bing'
 summary: 换域最怕收录清零。这篇记我换到 dujie.cc 之后做的全套动作，sitemap 用环境变量动态生成、IndexNow 推 54 个新 URL、Bing 站长重新验证、robots 指向新域、旧域全量 301 保权重，以及爬虫正文
   fallback 为什么不能丢。
 license: 版权归原作者所有（原站含禁止转载声明）

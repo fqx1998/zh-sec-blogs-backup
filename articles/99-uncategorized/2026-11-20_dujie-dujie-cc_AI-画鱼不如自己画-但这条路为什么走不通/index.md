@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/45.html
 published_at: '2026-11-20'
 archived_at: '2027-01-01'
 category: 99-uncategorized
-tags: []
+tags:
+- ' AI'
+- ' 灵光'
+- ' 捕鱼大作战'
+- ' 素材'
 summary: 绕开 AI 用代码画鱼又慢又丑这个破事，自己生成一套透明背景素材，抠图干净、效果满意。结果整条路在灵光上压根走不通。一次白忙活复盘，执行每一步都做到了，错在最初的前提。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:f84909fc2fda608737a1caae2a6075d2d534b47772fd436175f9d806363e1888

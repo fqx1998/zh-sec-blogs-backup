@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/8.html
 published_at: '2026-10-20'
 archived_at: '2027-01-01'
 category: 01-web-security
-tags: []
+tags:
+- ' Workers'
+- ' 安全'
+- ' JWT'
+- ' CORS'
 summary: 渡劫code 边缘上那套安全四件套是咋整的，JWT、限流、XSS 转义、CORS 白名单，全是线上跑着的代码，能直接抄。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:52d74065741b5a265c2e8c315957db1ee377807e9f851ab041efa66f1cd80f0d

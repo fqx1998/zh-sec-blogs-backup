@@ -7,7 +7,9 @@ source_url: https://exp10it.io/posts/dotnet-objref-rogue-remoting-server-analysi
 published_at: '2024-02-14'
 archived_at: '2027-01-01'
 category: 01-web-security
-tags: []
+tags:
+- dotnet
+- Deserialization
 summary: dotnet ObjRef Gadget 分析
 license: 版权归原作者所有
 content_hash: sha256:8fd3042c2b9e2091ab174a17d7a1f183af8d63782a1ad844d9046090bbe9fd6b

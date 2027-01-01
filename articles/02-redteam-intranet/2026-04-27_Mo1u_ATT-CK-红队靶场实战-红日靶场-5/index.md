@@ -7,7 +7,8 @@ source_url: https://blog.molulu.top/posts/hongri-range-5
 published_at: '2026-04-27'
 archived_at: '2027-01-01'
 category: 02-redteam-intranet
-tags: []
+tags:
+- 红日靶场
 summary: 红日靶场 5 渗透测试实战记录。
 license: 版权归原作者所有
 content_hash: sha256:55e5638e5c51988123d416b8baf7c818b29f49715b8f15ebb9d1c8cacc657096

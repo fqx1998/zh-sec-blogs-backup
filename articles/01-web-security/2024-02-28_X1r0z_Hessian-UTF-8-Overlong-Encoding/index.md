@@ -7,7 +7,11 @@ source_url: https://exp10it.io/posts/hessian-utf-8-overlong-encoding
 published_at: '2024-02-28'
 archived_at: '2027-01-01'
 category: 01-web-security
-tags: []
+tags:
+- Java
+- Hessian
+- Deserialization
+- UTF-8
 summary: Hessian UTF-8 Overlong Encoding
 license: 版权归原作者所有
 content_hash: sha256:5570c512f2b6cf3b08183ffc0e1de4f095f0f55c0db77ab6e04a1768a310b484

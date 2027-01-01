@@ -7,7 +7,10 @@ source_url: https://baozongwi.xyz/p/dubbo-hessian-deserialization
 published_at: '2026-12-26'
 archived_at: '2027-01-01'
 category: 04-vuln-research
-tags: []
+tags:
+- Dubbo
+- Java反序列化
+- Hessian
 summary: TL;DR 最近有一场分享会，就是说的 Dubbo 的一些 CVE 在实际的影响利用，我看了很多，有很多文章、CVE，我和 Gemini 挑出来了三个比较有代表性，用处比较多的 CVE 了解，学习看看。
 license: 版权归原作者所有
 content_hash: sha256:310ca4f888bd8da161fb1f0093b85970e51ccbfd095943615caed6af8d47421a

@@ -777,6 +777,8 @@ class TestCollect(unittest.TestCase):
             "/page/friends",
             "/page/atom",
             "/sponsor",
+            "/now",
+            "/works",
             "/page/cc",
             "/page/tools/MD5_BCrypt.html",
         )

@@ -2,10 +2,9 @@
 
 > 本文件由 `scripts/build_index.py` 自动生成，请勿手动编辑。
 
-## 2027（96 篇）
+## 2027（94 篇）
 
 - `2027-01-01` [🔍 别让大模型”想太多”：SKILL开发中的语义陷阱与抗幻觉设计](../articles/99-uncategorized/2027-01-01_sumsec_%E5%88%AB%E8%AE%A9%E5%A4%A7%E6%A8%A1%E5%9E%8B-%E6%83%B3%E5%A4%AA%E5%A4%9A-SKILL%E5%BC%80%E5%8F%91%E4%B8%AD%E7%9A%84%E8%AF%AD%E4%B9%89%E9%99%B7%E9%98%B1%E4%B8%8E%E6%8A%97%E5%B9%BB%E8%A7%89%E8%AE%BE%E8%AE%A1/index.md) — **sumsec**（`99-uncategorized`）
-- `2027-01-01` [项目 & 作品](../articles/80-dev-ops/2027-01-01_zgq_%E9%A1%B9%E7%9B%AE-%E4%BD%9C%E5%93%81/index.md) — **zgq**（`80-dev-ops`）
 - `2027-01-01` [送别](../articles/81-essays-life/2027-01-01_mas0n_%E9%80%81%E5%88%AB/index.md) — **mas0n**（`81-essays-life`）
 - `2027-01-01` [谁能想到，电视遥控器竟成了 Vibe Coding 神器](../articles/99-uncategorized/2027-01-01_sumsec_%E8%B0%81%E8%83%BD%E6%83%B3%E5%88%B0-%E7%94%B5%E8%A7%86%E9%81%A5%E6%8E%A7%E5%99%A8%E7%AB%9F%E6%88%90%E4%BA%86-Vibe-Coding-%E7%A5%9E%E5%99%A8/index.md) — **sumsec**（`99-uncategorized`）
 - `2027-01-01` [论如何优雅注入 Java 内存马](../articles/01-web-security/2027-01-01_sumsec_%E8%AE%BA%E5%A6%82%E4%BD%95%E4%BC%98%E9%9B%85%E6%B3%A8%E5%85%A5-Java-%E5%86%85%E5%AD%98%E9%A9%AC/index.md) — **sumsec**（`01-web-security`）
@@ -23,7 +22,6 @@
 - `2027-01-01` [朋友圈](../articles/10-ctf-writeups/2027-01-01_Yolo-Blog_%E6%9C%8B%E5%8F%8B%E5%9C%88/index.md) — **Yolo の Blog**（`10-ctf-writeups`）
 - `2027-01-01` [我的书架](../articles/10-ctf-writeups/2027-01-01_Yolo-Blog_%E6%88%91%E7%9A%84%E4%B9%A6%E6%9E%B6/index.md) — **Yolo の Blog**（`10-ctf-writeups`）
 - `2027-01-01` [影视与游戏](../articles/10-ctf-writeups/2027-01-01_Yolo-Blog_%E5%BD%B1%E8%A7%86%E4%B8%8E%E6%B8%B8%E6%88%8F/index.md) — **Yolo の Blog**（`10-ctf-writeups`）
-- `2027-01-01` [当下](../articles/80-dev-ops/2027-01-01_zgq_%E5%BD%93%E4%B8%8B/index.md) — **zgq**（`80-dev-ops`）
 - `2027-01-01` [在 AGI 降临前，先给 AI 开一条”脑内弹幕”通道](../articles/03-binary-reverse/2027-01-01_sumsec_%E5%9C%A8-AGI-%E9%99%8D%E4%B8%B4%E5%89%8D-%E5%85%88%E7%BB%99-AI-%E5%BC%80%E4%B8%80%E6%9D%A1-%E8%84%91%E5%86%85%E5%BC%B9%E5%B9%95-%E9%80%9A%E9%81%93/index.md) — **sumsec**（`03-binary-reverse`）
 - `2027-01-01` [去过的地方](../articles/10-ctf-writeups/2027-01-01_Yolo-Blog_%E5%8E%BB%E8%BF%87%E7%9A%84%E5%9C%B0%E6%96%B9/index.md) — **Yolo の Blog**（`10-ctf-writeups`）
 - `2027-01-01` [华硕奥创扫描wsl文件导致容器自启的解决方案 n0o0b](../articles/80-dev-ops/2027-01-01_n0o0b_%E5%8D%8E%E7%A1%95%E5%A5%A5%E5%88%9B%E6%89%AB%E6%8F%8Fwsl%E6%96%87%E4%BB%B6%E5%AF%BC%E8%87%B4%E5%AE%B9%E5%99%A8%E8%87%AA%E5%90%AF%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88-n0o0b/index.md) — **n0o0b**（`80-dev-ops`）
@@ -3437,9 +3435,9 @@
 - `2024-12-31` [ctfshow 2025元旦渗透赛 wp](../articles/10-ctf-writeups/2024-12-31_LamentXU_ctfshow-2025%E5%85%83%E6%97%A6%E6%B8%97%E9%80%8F%E8%B5%9B-wp/index.md) — **LamentXU**（`10-ctf-writeups`）
 - `2024-12-31` [SqlServer不出网文件落地上线姿势](../articles/01-web-security/2024-12-31_AabyssZG_SqlServer%E4%B8%8D%E5%87%BA%E7%BD%91%E6%96%87%E4%BB%B6%E8%90%BD%E5%9C%B0%E4%B8%8A%E7%BA%BF%E5%A7%BF%E5%8A%BF/index.md) — **AabyssZG**（`01-web-security`）
 - `2024-12-31` [Goodbye 2024,Hello 2025.](../articles/81-essays-life/2024-12-31_blog_Goodbye-2024-Hello-2025/index.md) — **blog**（`81-essays-life`）
+- `2024-12-31` [2024年终总结](../articles/81-essays-life/2024-12-31_aecous_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **aecous**（`81-essays-life`）
 - `2024-12-31` [2024年终总结](../articles/81-essays-life/2024-12-31_Chu0_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **Chu0**（`81-essays-life`）
 - `2024-12-31` [2024年终总结](../articles/81-essays-life/2024-12-31_Fup1p1_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **Fup1p1**（`81-essays-life`）
-- `2024-12-31` [2024年终总结](../articles/81-essays-life/2024-12-31_aecous_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **aecous**（`81-essays-life`）
 - `2024-12-31` [2024年终总结](../articles/81-essays-life/2024-12-31_nvme0n1p_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **nvme0n1p**（`81-essays-life`）
 - `2024-12-31` [2024年终总结](../articles/81-essays-life/2024-12-31_xia0ji233_2024%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/index.md) — **xia0ji233**（`81-essays-life`）
 - `2024-12-31` [2024](../articles/81-essays-life/2024-12-31_hosch3n_2024/index.md) — **hosch3n**（`81-essays-life`）

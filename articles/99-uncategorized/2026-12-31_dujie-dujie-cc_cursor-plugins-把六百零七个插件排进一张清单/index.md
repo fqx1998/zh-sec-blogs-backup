@@ -7,7 +7,8 @@ source_url: https://blog.dujie.cc/post/150.html
 published_at: '2026-12-31'
 archived_at: '2027-01-01'
 category: 99-uncategorized
-tags: []
+tags:
+- ' 独立开发'
 summary: 今天新增 2574 星的项目把插件规范、目录清单和自动合并条件全写进一个仓库。表格里 590 个第三方目录共用一套 manifest 与只读验证门槛，读它的 README 比逐个装插件更划算。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:571f96436e11ea0cbdad8e52a35b61c5ad25243c379a935cdf608dca5f5c2a56

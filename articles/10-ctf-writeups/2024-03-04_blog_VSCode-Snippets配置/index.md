@@ -7,7 +7,8 @@ source_url: https://blog.akyuu.space/blog/vscode-snippets
 published_at: '2024-03-04'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- Pwn
 summary: 持续更新ing... ... Origin... 之前打OI的时候接触了缺省源这个东西，现在打CTF的时候某些模板语句都懒得写，到别的文件去Copy，但是这样无疑还能够压榨时间。于是想把高中DEV-C++的缺省源类似的东西运用到VSCode编写EXP的过程里面，于是就有了今天这篇文章。
   [原来你也玩缺省源]{.labe
 license: 版权归原作者所有

@@ -9,9 +9,9 @@
 ## 收录概览
 
 <!-- STATS:START -->
-- **已归档文章**：8986 篇
+- **已归档文章**：8984 篇
 - **已收录独立博主**：200 位
-- **覆盖技术标签**：2419 个
+- **覆盖技术标签**：2478 个
 - **索引更新时间**：2027-01-01
 <!-- STATS:END -->
 
@@ -52,7 +52,7 @@
 
 | 分类目录 | 分类名称 | 收录篇数 | 覆盖范围 |
 | :--- | :--- | :---: | :--- |
-| [`80-dev-ops`](articles/80-dev-ops/) | 通用开发与运维 | 1027 | 编程语言、算法刷题/数据结构、前后端/数据库、日常 Linux/Docker 运维、博客搭建（Hexo/Hugo/图床） |
+| [`80-dev-ops`](articles/80-dev-ops/) | 通用开发与运维 | 1025 | 编程语言、算法刷题/数据结构、前后端/数据库、日常 Linux/Docker 运维、博客搭建（Hexo/Hugo/图床） |
 | [`81-essays-life`](articles/81-essays-life/) | 随笔总结与行业思考 | 335 | 年度总结、学习路线、面试/SRC 感悟、读书笔记、游记生活、智能家居折腾 |
 | [`99-uncategorized`](articles/99-uncategorized/) | 待整理 / 跨领域兜底 | 831 | 跨领域难以单一归类或置信度不足的兜底文章池 |
 <!-- CATEGORIES:END -->
@@ -65,7 +65,6 @@
 | 发布日期 | 文章标题 | 博主 | 分类 | 原文 |
 | :---: | :--- | :--- | :--- | :---: |
 | 2027-01-01 | [🔍 别让大模型”想太多”：SKILL开发中的语义陷阱与抗幻觉设计](articles/99-uncategorized/2027-01-01_sumsec_%E5%88%AB%E8%AE%A9%E5%A4%A7%E6%A8%A1%E5%9E%8B-%E6%83%B3%E5%A4%AA%E5%A4%9A-SKILL%E5%BC%80%E5%8F%91%E4%B8%AD%E7%9A%84%E8%AF%AD%E4%B9%89%E9%99%B7%E9%98%B1%E4%B8%8E%E6%8A%97%E5%B9%BB%E8%A7%89%E8%AE%BE%E8%AE%A1/index.md) | sumsec | `99-uncategorized` | [原链](https://sumsec.me/2026/skill-semantic-traps-anti-hallucination.html) |
-| 2027-01-01 | [项目 & 作品](articles/80-dev-ops/2027-01-01_zgq_%E9%A1%B9%E7%9B%AE-%E4%BD%9C%E5%93%81/index.md) | zgq | `80-dev-ops` | [原链](https://zgq.me/works) |
 | 2027-01-01 | [送别](articles/81-essays-life/2027-01-01_mas0n_%E9%80%81%E5%88%AB/index.md) | mas0n | `81-essays-life` | [原链](https://mas0n.org/%E9%80%81%E5%88%AB-19a15b02565a4afda69d057e7874855c) |
 | 2027-01-01 | [谁能想到，电视遥控器竟成了 Vibe Coding 神器](articles/99-uncategorized/2027-01-01_sumsec_%E8%B0%81%E8%83%BD%E6%83%B3%E5%88%B0-%E7%94%B5%E8%A7%86%E9%81%A5%E6%8E%A7%E5%99%A8%E7%AB%9F%E6%88%90%E4%BA%86-Vibe-Coding-%E7%A5%9E%E5%99%A8/index.md) | sumsec | `99-uncategorized` | [原链](https://sumsec.me/2026/tv-remote-vibe-coding.html) |
 | 2027-01-01 | [论如何优雅注入 Java 内存马](articles/01-web-security/2027-01-01_sumsec_%E8%AE%BA%E5%A6%82%E4%BD%95%E4%BC%98%E9%9B%85%E6%B3%A8%E5%85%A5-Java-%E5%86%85%E5%AD%98%E9%A9%AC/index.md) | sumsec | `01-web-security` | [原链](https://sumsec.me/2022/java-memory-shell-injection.html) |
@@ -83,7 +82,8 @@
 | 2027-01-01 | [朋友圈](articles/10-ctf-writeups/2027-01-01_Yolo-Blog_%E6%9C%8B%E5%8F%8B%E5%9C%88/index.md) | Yolo の Blog | `10-ctf-writeups` | [原链](https://www.yo1o.top/circle) |
 | 2027-01-01 | [我的书架](articles/10-ctf-writeups/2027-01-01_Yolo-Blog_%E6%88%91%E7%9A%84%E4%B9%A6%E6%9E%B6/index.md) | Yolo の Blog | `10-ctf-writeups` | [原链](https://www.yo1o.top/books) |
 | 2027-01-01 | [影视与游戏](articles/10-ctf-writeups/2027-01-01_Yolo-Blog_%E5%BD%B1%E8%A7%86%E4%B8%8E%E6%B8%B8%E6%88%8F/index.md) | Yolo の Blog | `10-ctf-writeups` | [原链](https://www.yo1o.top/movies-games) |
-| 2027-01-01 | [当下](articles/80-dev-ops/2027-01-01_zgq_%E5%BD%93%E4%B8%8B/index.md) | zgq | `80-dev-ops` | [原链](https://zgq.me/now) |
+| 2027-01-01 | [在 AGI 降临前，先给 AI 开一条”脑内弹幕”通道](articles/03-binary-reverse/2027-01-01_sumsec_%E5%9C%A8-AGI-%E9%99%8D%E4%B8%B4%E5%89%8D-%E5%85%88%E7%BB%99-AI-%E5%BC%80%E4%B8%80%E6%9D%A1-%E8%84%91%E5%86%85%E5%BC%B9%E5%B9%95-%E9%80%9A%E9%81%93/index.md) | sumsec | `03-binary-reverse` | [原链](https://sumsec.me/2026/agi-inner-commentary-channel.html) |
+| 2027-01-01 | [去过的地方](articles/10-ctf-writeups/2027-01-01_Yolo-Blog_%E5%8E%BB%E8%BF%87%E7%9A%84%E5%9C%B0%E6%96%B9/index.md) | Yolo の Blog | `10-ctf-writeups` | [原链](https://www.yo1o.top/life/places) |
 <!-- RECENT:END -->
 
 ---

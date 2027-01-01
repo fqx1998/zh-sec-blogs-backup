@@ -7,7 +7,8 @@ source_url: https://blog.dujie.cc/post/144.html
 published_at: '2026-12-29'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' 独立开发'
 summary: 从一百万粒子的引力示例到 1.20 版的可微求解器，拆开 NVIDIA Warp 的仓库数据、安装门槛与最近修掉的确定性缺陷。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:0e82baaf850fcf6fbb03764a2284bb83e2d1fb8e718bb594e122d79ea104482c

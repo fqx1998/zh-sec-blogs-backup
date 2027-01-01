@@ -2,7 +2,7 @@
 
 > 本文件由 `scripts/build_index.py` 自动生成，请勿手动编辑。
 
-共收录 **200** 位独立安全博主、**8986** 篇原创技术文章。
+共收录 **200** 位独立安全博主、**8984** 篇原创技术文章。
 
 ## Monoceros406 — [The Blog of Monoceros406](https://monoceros406.github.io/)（330 篇）
 
@@ -8447,30 +8447,6 @@
 - `2025-03-24` [HTB-Dog](../articles/10-ctf-writeups/2025-03-24_xyaxxya_HTB-Dog/index.md)（`10-ctf-writeups`）
 - `2025-03-23` [HTB-Cypher](../articles/10-ctf-writeups/2025-03-23_xyaxxya_HTB-Cypher/index.md)（`10-ctf-writeups`）
 
-## zgq — [gq's blog](https://zgq.me/)（21 篇）
-
-- `2027-01-01` [项目 & 作品](../articles/80-dev-ops/2027-01-01_zgq_%E9%A1%B9%E7%9B%AE-%E4%BD%9C%E5%93%81/index.md)（`80-dev-ops`）
-- `2027-01-01` [当下](../articles/80-dev-ops/2027-01-01_zgq_%E5%BD%93%E4%B8%8B/index.md)（`80-dev-ops`）
-- `2026-12-23` [一次复杂预约系统的渐进式重构](../articles/80-dev-ops/2026-12-23_zgq_%E4%B8%80%E6%AC%A1%E5%A4%8D%E6%9D%82%E9%A2%84%E7%BA%A6%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%B8%90%E8%BF%9B%E5%BC%8F%E9%87%8D%E6%9E%84/index.md)（`80-dev-ops`）
-- `2026-07-21` [从知识管理到个人数字基建](../articles/80-dev-ops/2026-07-21_zgq_%E4%BB%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86%E5%88%B0%E4%B8%AA%E4%BA%BA%E6%95%B0%E5%AD%97%E5%9F%BA%E5%BB%BA/index.md)（`80-dev-ops`）
-- `2025-09-14` [基于 LLM 整理 Web 全栈工程师的能力模型与学习 Roadmap](../articles/80-dev-ops/2025-09-14_zgq_%E5%9F%BA%E4%BA%8E-LLM-%E6%95%B4%E7%90%86-Web-%E5%85%A8%E6%A0%88%E5%B7%A5%E7%A8%8B%E5%B8%88%E7%9A%84%E8%83%BD%E5%8A%9B%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%AD%A6%E4%B9%A0-Roadmap/index.md)（`80-dev-ops`）
-- `2025-05-05` [信任的锚点与链条：从“证书信任”到“人际协作”](../articles/80-dev-ops/2025-05-05_zgq_%E4%BF%A1%E4%BB%BB%E7%9A%84%E9%94%9A%E7%82%B9%E4%B8%8E%E9%93%BE%E6%9D%A1-%E4%BB%8E-%E8%AF%81%E4%B9%A6%E4%BF%A1%E4%BB%BB-%E5%88%B0-%E4%BA%BA%E9%99%85%E5%8D%8F%E4%BD%9C/index.md)（`80-dev-ops`）
-- `2025-02-16` [2024](../articles/80-dev-ops/2025-02-16_zgq_2024/index.md)（`80-dev-ops`）
-- `2024-11-01` [同理心：跨过理工科与人文社科艺术的桥梁](../articles/80-dev-ops/2024-11-01_zgq_%E5%90%8C%E7%90%86%E5%BF%83-%E8%B7%A8%E8%BF%87%E7%90%86%E5%B7%A5%E7%A7%91%E4%B8%8E%E4%BA%BA%E6%96%87%E7%A4%BE%E7%A7%91%E8%89%BA%E6%9C%AF%E7%9A%84%E6%A1%A5%E6%A2%81/index.md)（`80-dev-ops`）
-- `2024-10-26` [关于 React App 业务逻辑的组织](../articles/80-dev-ops/2024-10-26_zgq_%E5%85%B3%E4%BA%8E-React-App-%E4%B8%9A%E5%8A%A1%E9%80%BB%E8%BE%91%E7%9A%84%E7%BB%84%E7%BB%87/index.md)（`80-dev-ops`）
-- `2024-08-10` [浅谈 GUI 应用开发](../articles/80-dev-ops/2024-08-10_zgq_%E6%B5%85%E8%B0%88-GUI-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/index.md)（`80-dev-ops`）
-- `2024-07-25` [个人网站的再次重建](../articles/80-dev-ops/2024-07-25_zgq_%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%9A%84%E5%86%8D%E6%AC%A1%E9%87%8D%E5%BB%BA/index.md)（`80-dev-ops`）
-- `2024-01-06` [2023](../articles/80-dev-ops/2024-01-06_zgq_2023/index.md)（`80-dev-ops`）
-- `2023-12-21` [适合个人网站的云服务组合](../articles/80-dev-ops/2023-12-21_zgq_%E9%80%82%E5%90%88%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%9A%84%E4%BA%91%E6%9C%8D%E5%8A%A1%E7%BB%84%E5%90%88/index.md)（`80-dev-ops`）
-- `2023-11-16` [Web App: 从 HTML 到 Jamstack](../articles/80-dev-ops/2023-11-16_zgq_Web-App-%E4%BB%8E-HTML-%E5%88%B0-Jamstack/index.md)（`80-dev-ops`）
-- `2023-10-17` [对恋爱与婚姻的抽象观察](../articles/80-dev-ops/2023-10-17_zgq_%E5%AF%B9%E6%81%8B%E7%88%B1%E4%B8%8E%E5%A9%9A%E5%A7%BB%E7%9A%84%E6%8A%BD%E8%B1%A1%E8%A7%82%E5%AF%9F/index.md)（`80-dev-ops`）
-- `2023-06-09` [缓解 Flarum 图片加载时的布局偏移](../articles/80-dev-ops/2023-06-09_zgq_%E7%BC%93%E8%A7%A3-Flarum-%E5%9B%BE%E7%89%87%E5%8A%A0%E8%BD%BD%E6%97%B6%E7%9A%84%E5%B8%83%E5%B1%80%E5%81%8F%E7%A7%BB/index.md)（`80-dev-ops`）
-- `2023-04-22` [疫情后的一些思考](../articles/80-dev-ops/2023-04-22_zgq_%E7%96%AB%E6%83%85%E5%90%8E%E7%9A%84%E4%B8%80%E4%BA%9B%E6%80%9D%E8%80%83/index.md)（`80-dev-ops`）
-- `2023-03-08` [人生规划与体系搭建](../articles/80-dev-ops/2023-03-08_zgq_%E4%BA%BA%E7%94%9F%E8%A7%84%E5%88%92%E4%B8%8E%E4%BD%93%E7%B3%BB%E6%90%AD%E5%BB%BA/index.md)（`80-dev-ops`）
-- `2023-01-31` [Research & Development Engineer](../articles/80-dev-ops/2023-01-31_zgq_Research-Development-Engineer/index.md)（`80-dev-ops`）
-- `2022-12-04` [基于 Logseq 重构个人知识管理体系](../articles/80-dev-ops/2022-12-04_zgq_%E5%9F%BA%E4%BA%8E-Logseq-%E9%87%8D%E6%9E%84%E4%B8%AA%E4%BA%BA%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86%E4%BD%93%E7%B3%BB/index.md)（`80-dev-ops`）
-- `2022-09-07` [“毕业”与找工](../articles/80-dev-ops/2022-09-07_zgq_%E6%AF%95%E4%B8%9A-%E4%B8%8E%E6%89%BE%E5%B7%A5/index.md)（`80-dev-ops`）
-
 ## 凉墨 — [Liangmo_sec](https://liangmosec.github.io/)（21 篇）
 
 - `2025-05-21` [Parloo杯应急响应-畸形的爱](../articles/10-ctf-writeups/2025-05-21_%E5%87%89%E5%A2%A8_Parloo%E6%9D%AF%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94-%E7%95%B8%E5%BD%A2%E7%9A%84%E7%88%B1/index.md)（`10-ctf-writeups`）
@@ -8814,6 +8790,28 @@
 - `2026-02-12` [Java安全开发基础&原生反序列化&重写方法&链条分析&触发类&类加载](../articles/01-web-security/2026-02-12_RootReapers_Java%E5%AE%89%E5%85%A8%E5%BC%80%E5%8F%91%E5%9F%BA%E7%A1%80-%E5%8E%9F%E7%94%9F%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96-%E9%87%8D%E5%86%99%E6%96%B9%E6%B3%95-%E9%93%BE%E6%9D%A1%E5%88%86%E6%9E%90-%E8%A7%A6%E5%8F%91%E7%B1%BB-%E7%B1%BB%E5%8A%A0%E8%BD%BD/index.md)（`01-web-security`）
 - `2026-02-08` [Java安全开发基础&servlet路由技术&JDBC&Mybatis数据库&生命周期](../articles/01-web-security/2026-02-08_RootReapers_Java%E5%AE%89%E5%85%A8%E5%BC%80%E5%8F%91%E5%9F%BA%E7%A1%80-servlet%E8%B7%AF%E7%94%B1%E6%8A%80%E6%9C%AF-JDBC-Mybatis%E6%95%B0%E6%8D%AE%E5%BA%93-%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/index.md)（`01-web-security`）
 - `2026-02-04` [留校小记](../articles/10-ctf-writeups/2026-02-04_RootReapers_%E7%95%99%E6%A0%A1%E5%B0%8F%E8%AE%B0/index.md)（`10-ctf-writeups`）
+
+## zgq — [gq's blog](https://zgq.me/)（19 篇）
+
+- `2026-12-23` [一次复杂预约系统的渐进式重构](../articles/80-dev-ops/2026-12-23_zgq_%E4%B8%80%E6%AC%A1%E5%A4%8D%E6%9D%82%E9%A2%84%E7%BA%A6%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%B8%90%E8%BF%9B%E5%BC%8F%E9%87%8D%E6%9E%84/index.md)（`80-dev-ops`）
+- `2026-07-21` [从知识管理到个人数字基建](../articles/80-dev-ops/2026-07-21_zgq_%E4%BB%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86%E5%88%B0%E4%B8%AA%E4%BA%BA%E6%95%B0%E5%AD%97%E5%9F%BA%E5%BB%BA/index.md)（`80-dev-ops`）
+- `2025-09-14` [基于 LLM 整理 Web 全栈工程师的能力模型与学习 Roadmap](../articles/80-dev-ops/2025-09-14_zgq_%E5%9F%BA%E4%BA%8E-LLM-%E6%95%B4%E7%90%86-Web-%E5%85%A8%E6%A0%88%E5%B7%A5%E7%A8%8B%E5%B8%88%E7%9A%84%E8%83%BD%E5%8A%9B%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%AD%A6%E4%B9%A0-Roadmap/index.md)（`80-dev-ops`）
+- `2025-05-05` [信任的锚点与链条：从“证书信任”到“人际协作”](../articles/80-dev-ops/2025-05-05_zgq_%E4%BF%A1%E4%BB%BB%E7%9A%84%E9%94%9A%E7%82%B9%E4%B8%8E%E9%93%BE%E6%9D%A1-%E4%BB%8E-%E8%AF%81%E4%B9%A6%E4%BF%A1%E4%BB%BB-%E5%88%B0-%E4%BA%BA%E9%99%85%E5%8D%8F%E4%BD%9C/index.md)（`80-dev-ops`）
+- `2025-02-16` [2024](../articles/80-dev-ops/2025-02-16_zgq_2024/index.md)（`80-dev-ops`）
+- `2024-11-01` [同理心：跨过理工科与人文社科艺术的桥梁](../articles/80-dev-ops/2024-11-01_zgq_%E5%90%8C%E7%90%86%E5%BF%83-%E8%B7%A8%E8%BF%87%E7%90%86%E5%B7%A5%E7%A7%91%E4%B8%8E%E4%BA%BA%E6%96%87%E7%A4%BE%E7%A7%91%E8%89%BA%E6%9C%AF%E7%9A%84%E6%A1%A5%E6%A2%81/index.md)（`80-dev-ops`）
+- `2024-10-26` [关于 React App 业务逻辑的组织](../articles/80-dev-ops/2024-10-26_zgq_%E5%85%B3%E4%BA%8E-React-App-%E4%B8%9A%E5%8A%A1%E9%80%BB%E8%BE%91%E7%9A%84%E7%BB%84%E7%BB%87/index.md)（`80-dev-ops`）
+- `2024-08-10` [浅谈 GUI 应用开发](../articles/80-dev-ops/2024-08-10_zgq_%E6%B5%85%E8%B0%88-GUI-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/index.md)（`80-dev-ops`）
+- `2024-07-25` [个人网站的再次重建](../articles/80-dev-ops/2024-07-25_zgq_%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%9A%84%E5%86%8D%E6%AC%A1%E9%87%8D%E5%BB%BA/index.md)（`80-dev-ops`）
+- `2024-01-06` [2023](../articles/80-dev-ops/2024-01-06_zgq_2023/index.md)（`80-dev-ops`）
+- `2023-12-21` [适合个人网站的云服务组合](../articles/80-dev-ops/2023-12-21_zgq_%E9%80%82%E5%90%88%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%9A%84%E4%BA%91%E6%9C%8D%E5%8A%A1%E7%BB%84%E5%90%88/index.md)（`80-dev-ops`）
+- `2023-11-16` [Web App: 从 HTML 到 Jamstack](../articles/80-dev-ops/2023-11-16_zgq_Web-App-%E4%BB%8E-HTML-%E5%88%B0-Jamstack/index.md)（`80-dev-ops`）
+- `2023-10-17` [对恋爱与婚姻的抽象观察](../articles/80-dev-ops/2023-10-17_zgq_%E5%AF%B9%E6%81%8B%E7%88%B1%E4%B8%8E%E5%A9%9A%E5%A7%BB%E7%9A%84%E6%8A%BD%E8%B1%A1%E8%A7%82%E5%AF%9F/index.md)（`80-dev-ops`）
+- `2023-06-09` [缓解 Flarum 图片加载时的布局偏移](../articles/80-dev-ops/2023-06-09_zgq_%E7%BC%93%E8%A7%A3-Flarum-%E5%9B%BE%E7%89%87%E5%8A%A0%E8%BD%BD%E6%97%B6%E7%9A%84%E5%B8%83%E5%B1%80%E5%81%8F%E7%A7%BB/index.md)（`80-dev-ops`）
+- `2023-04-22` [疫情后的一些思考](../articles/80-dev-ops/2023-04-22_zgq_%E7%96%AB%E6%83%85%E5%90%8E%E7%9A%84%E4%B8%80%E4%BA%9B%E6%80%9D%E8%80%83/index.md)（`80-dev-ops`）
+- `2023-03-08` [人生规划与体系搭建](../articles/80-dev-ops/2023-03-08_zgq_%E4%BA%BA%E7%94%9F%E8%A7%84%E5%88%92%E4%B8%8E%E4%BD%93%E7%B3%BB%E6%90%AD%E5%BB%BA/index.md)（`80-dev-ops`）
+- `2023-01-31` [Research & Development Engineer](../articles/80-dev-ops/2023-01-31_zgq_Research-Development-Engineer/index.md)（`80-dev-ops`）
+- `2022-12-04` [基于 Logseq 重构个人知识管理体系](../articles/80-dev-ops/2022-12-04_zgq_%E5%9F%BA%E4%BA%8E-Logseq-%E9%87%8D%E6%9E%84%E4%B8%AA%E4%BA%BA%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86%E4%BD%93%E7%B3%BB/index.md)（`80-dev-ops`）
+- `2022-09-07` [“毕业”与找工](../articles/80-dev-ops/2022-09-07_zgq_%E6%AF%95%E4%B8%9A-%E4%B8%8E%E6%89%BE%E5%B7%A5/index.md)（`80-dev-ops`）
 
 ## ctf — [书鱼](https://ctf.org.cn/)（18 篇）
 

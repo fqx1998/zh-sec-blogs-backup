@@ -7,7 +7,12 @@ source_url: https://exp10it.io/posts/0xgame-2024-pwn-writeup
 published_at: '2024-11-06'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- Pwn
+- Shellcode
+- Stack Pivoting
+- Format String
+- ROP
 summary: 0xGame 2024 Pwn Writeup
 license: 版权归原作者所有
 content_hash: sha256:4e4c87ecd1bd03563e40db3c83d951aec2eb1a8acf8ca887ac35642651fe70c0

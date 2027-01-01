@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/46.html
 published_at: '2026-11-20'
 archived_at: '2027-01-01'
 category: 99-uncategorized
-tags: []
+tags:
+- ' AI'
+- ' 灵光'
+- ' 捕鱼大作战'
+- ' 调试'
 summary: 修两个小问题，结果变成点一次就卡，再改直接白屏。四次修改一次比一次烂，这篇讲怎么用数据分清真卡和假卡，还有啥时候必须停手。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:78e74a8d3871fcd58b3e5bc5571559dc2dbd8d9c24be6f5ae397cb11668e5454

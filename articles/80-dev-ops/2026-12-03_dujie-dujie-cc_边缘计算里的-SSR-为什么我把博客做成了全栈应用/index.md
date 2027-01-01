@@ -7,7 +7,12 @@ source_url: https://blog.dujie.cc/post/63.html
 published_at: '2026-12-03'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' D1'
+- ' 全栈'
+- ' Cloudflare Workers'
+- ' SSR'
+- ' 边缘计算'
 summary: 边缘计算里的 SSR 到底值不值得做。一个博客从三端静态同步迁到 Cloudflare Workers 全栈渲染的动因，D1 存文章、R2 放图音、Queue 处理发布任务，换来了哪些新麻烦。附真实的等待循环、回滚路径和缓存配置。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:33466aa0baf87a481421eab5bb6e598b5a44800587ffbc9a14224836d255bdbc

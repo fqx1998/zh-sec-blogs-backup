@@ -7,7 +7,10 @@ source_url: https://exp10it.io/posts/nctf-2024-web-writeup
 published_at: '2025-03-24'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- CTF
+- JDBC
+- XSLeaks
 summary: NCTF 2024 Web 出题小记
 license: 版权归原作者所有
 content_hash: sha256:2c6fa17de1c76e8ced5247dbb0e5def829c6c74e45eeb0325eaa02bc921a79cc

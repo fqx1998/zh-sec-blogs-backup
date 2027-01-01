@@ -7,7 +7,8 @@ source_url: https://blog.endlessparadox.com/posts/202405/%E6%8C%96%E6%8E%98%E7%9
 published_at: '2024-05-14'
 archived_at: '2027-01-01'
 category: 02-redteam-intranet
-tags: []
+tags:
+- v0.38.0
 summary: 背景 这两天想挖个64位的白文件自己用，结果发现个sohu的带签名的frp，对一些师傅可能有用，就决定分享出来，我的博客名气还比较小，应该能用好几年，当然指不定有公众号看到转了我的文章就被杀毒干掉了 签名情况 frp是一个高性能的内网穿透工具，由于它的高性能稳定经常被国内的红队渗透用于攻防演练，也导致了被很多杀毒加入病...
 license: 版权归原作者所有
 content_hash: sha256:24a8f6dd59570c71657861a94ef0f7105572891b6c71b82ab2882082014f5af4

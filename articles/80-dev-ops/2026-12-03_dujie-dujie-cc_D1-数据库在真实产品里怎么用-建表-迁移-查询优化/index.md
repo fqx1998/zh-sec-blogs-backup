@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/58.html
 published_at: '2026-12-03'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' Cloudflare'
+- ' D1'
+- ' SQLite'
+- ' 数据库'
 summary: D1 数据库实战，建表约束、migrations 迁移、batch 事务、批量读写、keyset 分页与冷启动优化，全部来自线上评论系统。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:11d5b1b6332d1b2e56821a642d23fc55bb9f1b00e9ac7f725122707b0de5d772

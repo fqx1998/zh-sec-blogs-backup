@@ -7,7 +7,9 @@ source_url: https://blog.akyuu.space/blog/gaylgame
 published_at: '2024-05-20'
 archived_at: '2027-01-01'
 category: 03-binary-reverse
-tags: []
+tags:
+- Pwn
+- Heap
 summary: 'Gaylgame - 第一次出题的尝试 题目连接 附件下载： site: PwnBase-Click2Download #站点名称 owner: AkyOI #管理员名字 url: https://platform.akyuu.space/MineProbs/Gaylgame.zip
   #站点网址 desc: Downl'
 license: 版权归原作者所有

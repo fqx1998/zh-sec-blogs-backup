@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/1.html
 published_at: '2026-10-20'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' SEO'
+- ' IndexNow'
+- ' 百度'
+- ' 结构化数据'
 summary: 承接 SEO 全流程，这篇只讲上线后的真事：IndexNow 18 条 URL 的提交记录、百度为什么不认 IndexNow、lastmod 与修订文章的矛盾、JSON-LD 静默失效——以及 Search Console 里三类信号各自的含义。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:df3591d911d15cd4da052304f08a7631f1e687557ae0f4c31a7af477a479c3ba

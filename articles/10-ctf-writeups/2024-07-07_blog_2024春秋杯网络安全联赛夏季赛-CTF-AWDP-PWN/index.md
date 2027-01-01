@@ -7,7 +7,10 @@ source_url: https://blog.akyuu.space/blog/2024cqgame1
 published_at: '2024-07-07'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- Pwn
+- WriteUp
+- Competitions
 summary: 2024春秋杯网络安全联赛夏季赛(CTF+AWDP) - PWN ？？？ 一件关于我比赛期间玩小南梁&老司机开车游戏（Rotaeno）导致比赛被杀然后赛后救赎（复盘）发现可以AK掉CTF-PWN和AWDP-Break-PWN的痛心事...
   ... :( QAQ :( 距CISCN2024全国决赛还有13天...已经开始
 license: 版权归原作者所有

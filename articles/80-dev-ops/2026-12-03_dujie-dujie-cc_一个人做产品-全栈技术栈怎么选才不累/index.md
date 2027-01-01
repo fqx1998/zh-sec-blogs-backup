@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/74.html
 published_at: '2026-12-03'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' Cloudflare'
+- ' 独立开发'
+- ' 全栈'
+- ' 技术选型'
 summary: 一个人做产品怎么选全栈技术栈。Cloudflare 对比 VPS、D1 对比 Postgres、自建评论对比 Giscus，从 9 个项目砍到 4 个的取舍，生成器替掉手写 HTML，还有域名下划线、软 404、git push
   吞退出码这些真踩过的坑。
 license: 版权归原作者所有（原站含禁止转载声明）

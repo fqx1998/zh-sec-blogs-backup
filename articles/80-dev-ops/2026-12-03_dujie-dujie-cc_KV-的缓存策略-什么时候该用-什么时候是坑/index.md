@@ -7,7 +7,11 @@ source_url: https://blog.dujie.cc/post/59.html
 published_at: '2026-12-03'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' Cloudflare'
+- ' KV'
+- ' 缓存'
+- ' 限流'
 summary: Cloudflare KV 缓存策略实战，最终一致性与 60 秒生效、限流计数、页面缓存、TTL 与主动清 key，讲清楚什么时候该用 KV、什么时候它会咬人。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:a4d2133248c4be09ee1c6dd038d141bc60c39d8f870dbe6b9de85a76688fa72f

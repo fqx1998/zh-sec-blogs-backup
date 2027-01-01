@@ -7,7 +7,10 @@ source_url: https://exp10it.io/posts/breaking-consensus-from-raft-leader-hijacki
 published_at: '2025-03-03'
 archived_at: '2027-01-01'
 category: 99-uncategorized
-tags: []
+tags:
+- Java
+- Raft
+- Deserialization
 summary: '击碎共识: 从 Raft Leader 劫持到分布式系统接管'
 license: 版权归原作者所有
 content_hash: sha256:c1ff686273335462ed9b5158166087d9201825faade233564efc8a253ab4859c

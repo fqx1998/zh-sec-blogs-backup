@@ -7,7 +7,10 @@ source_url: https://exp10it.io/posts/java-fuzzing-discover-nexus-repository-3-pa
 published_at: '2024-05-27'
 archived_at: '2027-01-01'
 category: 04-vuln-research
-tags: []
+tags:
+- Java
+- Fuzzing
+- Path Traversal
 summary: 通过 Java Fuzzing 挖掘 Nexus Repository 3 目录穿越漏洞 (CVE-2024-4956)
 license: 版权归原作者所有
 content_hash: sha256:31e29e093024192974155ed7f7be5410aa323ed7238207b247d2d0e79b0b508a

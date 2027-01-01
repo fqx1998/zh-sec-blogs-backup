@@ -7,7 +7,8 @@ source_url: https://the0n3.top/posts/php-tmp-file
 published_at: '2027-01-01'
 archived_at: '2027-01-01'
 category: 01-web-security
-tags: []
+tags:
+- php
 summary: 昨天在测试沫沫的靶机Phptmp时，一个无字母数字RCE漏洞的web入口，第一版很容易的通过取反的方案实现了rce打穿了，给作者反馈后，第二版上ban掉了异或取反等无字母数字的利用方案，引导选手往作者预期的“临时文件”利用方向去做。测试完后，有些意犹未尽，水篇文章来分析一下PHP临时文件的生成机制和利用方式。
   PHP场...
 license: 版权归原作者所有

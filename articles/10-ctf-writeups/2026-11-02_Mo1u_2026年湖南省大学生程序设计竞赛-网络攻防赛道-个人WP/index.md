@@ -7,7 +7,8 @@ source_url: https://blog.molulu.top/posts/hncpc-2026
 published_at: '2026-11-02'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- 比赛
 summary: 2026年湖南省大学生程序设计竞赛(网络攻防赛道)个人WP。
 license: 版权归原作者所有
 content_hash: sha256:efb96340d0a1eeb9336fca29e9c528142779bce41163274aef4afaec4b4c377d

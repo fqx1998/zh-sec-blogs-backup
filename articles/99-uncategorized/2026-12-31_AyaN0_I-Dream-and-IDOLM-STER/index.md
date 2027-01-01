@@ -7,7 +7,8 @@ source_url: https://ayan0.top/blog/idreamand-idolmster
 published_at: '2026-12-31'
 archived_at: '2027-01-01'
 category: 99-uncategorized
-tags: []
+tags:
+- 随笔
 summary: 回顾偶像大师企划在我大学以来陪我走过的一路，感谢你们塑造出这些真正的偶像，アイマス最高！👏🏻👏🏻👏🏻👏🏻👏🏻
 license: 版权归原作者所有
 content_hash: sha256:edc57bffb6a6231ee5f98c2214836cad2ae1ef6b2390de86dbc25f2d0d371082

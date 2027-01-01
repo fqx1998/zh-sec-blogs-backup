@@ -7,7 +7,11 @@ source_url: https://exp10it.io/posts/attack-surface-analysis-of-cursor
 published_at: '2026-01-22'
 archived_at: '2027-01-01'
 category: 04-vuln-research
-tags: []
+tags:
+- LLM
+- Cursor
+- MCP
+- Prompt Injection
 summary: Cursor 攻击面分析
 license: 版权归原作者所有
 content_hash: sha256:d18d99d96926b9f624e60eabf0c7c4a2e01204ae624bf17d823b727df38348a9

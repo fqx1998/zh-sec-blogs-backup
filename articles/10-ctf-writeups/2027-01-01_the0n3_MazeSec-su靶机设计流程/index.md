@@ -7,7 +7,9 @@ source_url: https://the0n3.top/posts/8ba570
 published_at: '2027-01-01'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- SUID
+- capabilities
 summary: 本文复盘了 MazeSec su靶机的设计流程。设计思路是通过web入口处首页展示静态内容，选手扫描web目录发现info.php，shell.php，根据info.php的phpinfo信息找到php session的存储路径，控制session文件名及文件内容执行命令反弹shell，在/var/tmp目录可以发现存...
 license: 版权归原作者所有
 content_hash: sha256:7fca94d8008f831de7525fe1fc9044e8057c9af42c1a174568a0edbc97f0be79

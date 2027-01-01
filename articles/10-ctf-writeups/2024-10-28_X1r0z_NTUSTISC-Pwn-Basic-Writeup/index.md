@@ -7,7 +7,10 @@ source_url: https://exp10it.io/posts/ntustisc-pwn-basic-writeup
 published_at: '2024-10-28'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- Pwn
+- Shellcode
+- ROP
 summary: NTUSTISC Pwn Basic Writeup
 license: 版权归原作者所有
 content_hash: sha256:4dca8670a0ba676b03daf5a6e2e0a740af4149665d61815f5d81564eb1b7c1e1

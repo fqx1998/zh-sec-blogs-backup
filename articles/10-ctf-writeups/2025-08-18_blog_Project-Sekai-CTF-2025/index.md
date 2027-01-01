@@ -7,7 +7,10 @@ source_url: https://blog.akyuu.space/blog/sekaictf2025
 published_at: '2025-08-18'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- Pwn
+- WriteUp
+- Competitions
 summary: Project Sekai CTF 2025 - PWN >README!!! > >Important!!! 在阅读本文章前，请确保自己已经大喊一声：Wonderhoy! 否则，没有否则... ... ... 玩家ID:7555014970674043682
   加我好友打歌喵 Wonderhoi! > Umiyuri
 license: 版权归原作者所有

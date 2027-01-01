@@ -7,7 +7,11 @@ source_url: https://exp10it.io/posts/dfjk-2024-preliminary-web-writeup
 published_at: '2024-08-22'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- CTF
+- SSTI
+- Java
+- Deserialization
 summary: 巅峰极客 2024 初赛 Web Writeup
 license: 版权归原作者所有
 content_hash: sha256:1904b90617b2d65b1927223bd878e8bcf186fb36de6e331c5049c78f3c9881d2

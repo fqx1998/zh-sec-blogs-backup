@@ -7,7 +7,10 @@ source_url: https://blog.dujie.cc/post/82.html
 published_at: '2026-12-12'
 archived_at: '2027-01-01'
 category: 80-dev-ops
-tags: []
+tags:
+- ' Cloudflare'
+- ' Hono'
+- ' 调试'
 summary: 看到 402 就翻 Cloudflare 文档，多半会扑空。402 是保留状态码，含义由发它的人自己定。这篇讲怎么在三步内定位 402 到底来自源站、边缘策略还是你自己的 Worker，再对症修。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:355207dbae1e068a5d56b358ef9e490c38920a3c580d90941b3aa4efbb232b8b

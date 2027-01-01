@@ -7,7 +7,10 @@ source_url: https://exp10it.io/posts/hitcon-training-pwn-writeup
 published_at: '2024-11-12'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- Pwn
+- ROP
+- Heap
 summary: HITCON Training Pwn Writeup
 license: 版权归原作者所有
 content_hash: sha256:c2434f7a5821c69c9c71f060001e1094b7c792eb4005932796070b8d0427f14e

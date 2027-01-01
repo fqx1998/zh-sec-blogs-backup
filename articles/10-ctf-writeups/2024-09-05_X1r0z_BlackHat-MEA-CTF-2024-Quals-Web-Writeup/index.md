@@ -7,7 +7,10 @@ source_url: https://exp10it.io/posts/blackhat-mea-ctf-2024-quals-web-writeup
 published_at: '2024-09-05'
 archived_at: '2027-01-01'
 category: 10-ctf-writeups
-tags: []
+tags:
+- CTF
+- PHP
+- SQLi
 summary: BlackHat MEA CTF 2024 Quals Web Writeup
 license: 版权归原作者所有
 content_hash: sha256:813ae73c8e23ed505e4d8b776dfbeebe17f855d132395cbf29c3f53fbf51d813

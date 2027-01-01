@@ -7,7 +7,10 @@ source_url: https://exp10it.io/posts/dotnet-new-deserialization-gadgets
 published_at: '2024-02-12'
 archived_at: '2027-01-01'
 category: 01-web-security
-tags: []
+tags:
+- dotnet
+- Deserialization
+- Bypass
 summary: dotnet New Deserialization Gadgets
 license: 版权归原作者所有
 content_hash: sha256:1eac403703e917b70515ca10779d82fb6282a7c65116c79c68d592ae450b7f1d

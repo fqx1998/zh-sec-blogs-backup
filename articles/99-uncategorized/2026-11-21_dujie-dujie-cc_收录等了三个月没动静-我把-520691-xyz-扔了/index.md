@@ -7,7 +7,8 @@ source_url: https://blog.dujie.cc/post/50.html
 published_at: '2026-11-21'
 archived_at: '2027-01-01'
 category: 99-uncategorized
-tags: []
+tags:
+- ' SEO'
 summary: 520691.xyz 用了大半年，Bing 和 Google 死活不收，IndexNow 推了、sitemap 交了、robots 也配了，就是进不去索引。这篇聊聊我为什么换到 dujie.cc、换之前盘算的几个事，以及换完一个月的真实收录数据。
 license: 版权归原作者所有（原站含禁止转载声明）
 content_hash: sha256:0a84f83b6d28224c5b31d69fc9e50479c8506b75be6c6673e321aba5dbcce8cd
