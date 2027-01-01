@@ -1,0 +1,150 @@
+---
+title: 油猴脚本：快速聚焦bilibili搜索框
+author: the0n3
+blog_name: the0n3
+blog_url: https://the0n3.top/
+source_url: https://the0n3.top/posts/bilibili-tampermonkey-focus-search
+published_at: '2027-01-01'
+archived_at: '2027-01-01'
+category: 99-uncategorized
+tags: []
+summary: bilibili油猴脚本，按 / 快速聚焦搜索框，按 Esc 取消聚焦，另外 https://www.bilibili.com/zh-Hans/ 这个路径访问 bilibili 似乎是专门给简中定制的界面，非常清新没有广告。
+  页面任意位置（非输入状态）按 / → 光标跳入顶部搜索框 搜索框聚焦时按 Esc → 失焦，面...
+license: 版权归原作者所有
+content_hash: sha256:24d4747ae67dce66a90caa05d2f81873dd6fd4f92e9ef2feeef1def2a69125a1
+---
+
+> **原文标题**：油猴脚本：快速聚焦bilibili搜索框
+> **作者 / 博客**：the0n3（[the0n3](https://the0n3.top/)）
+> **原文链接**：<https://the0n3.top/posts/bilibili-tampermonkey-focus-search>
+> **发布日期**：2027-01-01 ｜ **归档日期**：2027-01-01
+> **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。
+
+---
+
+发布于: 2026-10-22 23:42
+· 更新于: 2026-12-12 23:08
+
+bilibili油猴脚本，按 `/` 快速聚焦搜索框，按 `Esc` 取消聚焦，另外 <https://www.bilibili.com/zh-Hans/> 这个路径访问 bilibili 似乎是专门给简中定制的界面，非常清新没有广告。
+
+- 页面任意位置（非输入状态）按 `/` → 光标跳入顶部搜索框
+- 搜索框聚焦时按 `Esc` → 失焦，面板收起
+- 在评论框、弹幕框等输入区域按 `/` → 正常输入斜杠，不会跳走
+
+补充 url 清洗功能。
+
+```javascript
+// ==UserScript==
+// @name         Bilibili 视频强制走 /zh-Hans/ 播放 + 搜索框快捷键 + 清参
+// @namespace    http://tampermonkey.net/
+// @version      2.1
+// @description  点开的任何视频都落在 /zh-Hans/video/BVxxx 播放，顺带清追踪参数、/ 聚焦搜索框
+// @author       111
+// @run-at       document-start
+// @match        https://www.bilibili.com/*
+// @match        https://search.bilibili.com/*
+// @grant        none
+// ==/UserScript==
+
+(function () {
+    'use strict';
+
+    const PREFIX = '/zh-Hans';
+    const BV = /^\/(video|bangumi\/play|festival\/[^/]+\/part|list)\//;
+    const LOWER = PREFIX.toLowerCase();
+
+    function toClean(raw) {
+        let u;
+        try { u = new URL(String(raw), location.href); } catch (_) { return null; }
+        if (!/(^|\.)bilibili\.com$/.test(u.hostname)) return null;
+        if (/^wwwbilibili\.com$/i.test(u.hostname)) return 'https://www.bilibili.com' + PREFIX + u.pathname;
+
+        const p = u.pathname.replace(/\/+$/, '') || '/';
+        const pl = p.toLowerCase();
+
+        if (pl === LOWER || pl.startsWith(LOWER + '/')) return PREFIX + p.slice(PREFIX.length); // 已带前缀，只清参
+        if (p === '/' || pl === '/zh-hans') return PREFIX + '/video';                            // 干净壳
+        if (BV.test(p)) return PREFIX + p;                                                       // 视频/番剧/播单套前缀
+        return u.search || u.hash ? p : null;                                                    // 其它页只清参
+    }
+
+    // 开页自查：视频页没带前缀就原地换
+    (function () {
+        const p = location.pathname;
+        if (BV.test(p) && !p.toLowerCase().startsWith(LOWER + '/')) {
+            const next = toClean(location.href);
+            if (next && next !== p) location.replace(next);
+        }
+    })();
+
+    // 劫 history：SPA 切页推裸路径时补前缀
+    const rep = history.replaceState.bind(history);
+    const push = history.pushState.bind(history);
+    const fix = u => { if (!u) return u; const c = toClean(u); return c == null ? u : c; };
+    history.replaceState = (s, t, u) => rep(s, t, fix(u));
+    history.pushState = (s, t, u) => push(s, t, fix(u));
+
+    const recheck = () => {
+        const p = location.pathname;
+        if (BV.test(p) && !p.toLowerCase().startsWith(LOWER + '/')) {
+            const n = toClean(location.href);
+            if (n) rep(history.state, '', n);
+        }
+    };
+    window.addEventListener('popstate', recheck);
+    setInterval(recheck, 500);   // 兜住动态卡片
+
+    // 点击劫持：起跳前改好 href（关键一步）；logo/回首页也指过去
+    document.addEventListener('click', e => {
+        const a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        const href = a.getAttribute('href');
+        if (!href) return;
+        const bare = href.replace(/^[a-z]+:/i, '').replace(/^\/\/[^/]+/, '');
+        if (BV.test(bare) || BV.test(href)) {
+            const c = toClean(href);
+            if (c) a.setAttribute('href', c);
+        } else if (a.classList.contains('header-logo') || /^\/(index\.html)?$/.test(href)) {
+            a.setAttribute('href', PREFIX + '/video');
+        }
+    }, true);
+
+    // 搜索框：/ 聚焦，Esc 取消
+    const getSearchInput = () =>
+        document.querySelector('.nav-search-input')
+        || document.querySelector('#nav-searchform input.nav-search-input')
+        || document.querySelector('.search-input-wrap input.search-input-el')
+        || document.querySelector('input.search-input-el');
+
+    const isTyping = () => {
+        const el = document.activeElement;
+        if (!el) return false;
+        const t = el.tagName.toLowerCase();
+        return t === 'input' || t === 'textarea' || t === 'select' || el.isContentEditable;
+    };
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            const i = getSearchInput();
+            if (i && document.activeElement === i) {
+                e.preventDefault(); i.blur();
+                const p = document.querySelector('.nav-search-panel');
+                if (p) p.style.display = 'none';
+            }
+            return;
+        }
+        if (e.key !== '/' || e.ctrlKey || e.altKey || e.metaKey || isTyping()) return;
+        const i = getSearchInput(); if (!i) return;
+        e.preventDefault(); i.focus();
+        const L = i.value.length;
+        try { i.setSelectionRange(L, L); } catch (_) {}
+    }, true);
+})();
+```
+
+分类:
+[工具与效率](/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E6%95%88%E7%8E%87/)
+标签:
+[#油猴](/tags/%E6%B2%B9%E7%8C%B4/)
+
+推荐阅读

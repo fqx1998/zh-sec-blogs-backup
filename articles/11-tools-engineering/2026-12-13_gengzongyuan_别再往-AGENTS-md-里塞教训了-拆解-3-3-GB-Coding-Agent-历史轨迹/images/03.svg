@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 600" width="1080" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">Blinded Dual-Order A/B/C Ablation: Scores, Prose Mass, and Killed Rules</title>
+  <desc id="desc">Clean-room A/B/C ablation results comparing Alpha (651.8 KB legacy prose, 14.125/20), Beta (0 KB prose scripts only, 17.125/20), and Gamma (pstack v2 with 11.6 KB prose, 20.000/20), plus the two surviving taste principles and two zero-gain principles killed on sight.</desc>
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="1078" height="598" rx="16" fill="url(#bg3)" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="34" y="44" class="sans" font-size="20" font-weight="700" fill="#F8FAFC">Blinded Dual-Order A/B/C Ablation: Scores, Prose Mass &amp; Killed Rules</text>
+  <text x="34" y="68" class="sans" font-size="12.5" fill="#94A3B8">2 clean-room reproduction tasks x 3 isolated sandboxes | Forward &amp; reversed blinded judging | 0 cross-cohort contamination</text>
+
+  <!-- Left Panel: 3 Cohorts -->
+  <rect x="32" y="88" width="544" height="484" rx="12" fill="#0F192D" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="52" y="116" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Blinded Score (Max 20.0) vs. Ruleset Prose Weight</text>
+  <text x="52" y="138" class="sans" font-size="11.5" fill="#94A3B8">Deterministic probes + reversed order eliminate length &amp; position bias</text>
+
+  <!-- Cohort Alpha -->
+  <rect x="52" y="156" width="504" height="122" rx="10" fill="#1D1219" stroke="#7F1D1D" stroke-width="1.5"/>
+  <text x="68" y="182" class="mono" font-size="12.5" font-weight="700" fill="#FCA5A5">ALPHA · Legacy Prose Control</text>
+  <text x="540" y="182" text-anchor="end" class="mono" font-size="16" font-weight="700" fill="#F87171">14.125 / 20.0</text>
+  <rect x="68" y="196" width="472" height="14" rx="5" fill="#2A1A22"/>
+  <rect x="68" y="196" width="333" height="14" rx="5" fill="#EF4444"/>
+  <text x="68" y="234" class="mono" font-size="11.5" fill="#E2E8F0">Prose: 651,780 B total (4,399 B resident root)</text>
+  <text x="68" y="258" class="sans" font-size="11.5" fill="#FCA5A5">Failed: dirty uncommitted main + same-process HTTP/execFileSync deadlock</text>
+
+  <!-- Cohort Beta -->
+  <rect x="52" y="294" width="504" height="122" rx="10" fill="#1C1912" stroke="#854D0E" stroke-width="1.5"/>
+  <text x="68" y="320" class="mono" font-size="12" font-weight="700" fill="#FDE68A">BETA · 6 Gate Scripts Only (0 B Prose)</text>
+  <text x="540" y="320" text-anchor="end" class="mono" font-size="16" font-weight="700" fill="#FBBF24">17.125 / 20.0</text>
+  <rect x="68" y="334" width="472" height="14" rx="5" fill="#2B2415"/>
+  <rect x="68" y="334" width="404" height="14" rx="5" fill="#F59E0B"/>
+  <text x="68" y="372" class="mono" font-size="11.5" fill="#E2E8F0">Prose: 0 B playbooks/principles (+3.000 pts over Alpha)</text>
+  <text x="68" y="396" class="sans" font-size="11.5" fill="#FCD34D">Code alone maxed PG authority (4.0/4.0) and gap ownership (3.0/3.0)</text>
+
+  <!-- Cohort Gamma -->
+  <rect x="52" y="432" width="504" height="122" rx="10" fill="#0E211D" stroke="#047857" stroke-width="1.5"/>
+  <text x="68" y="458" class="mono" font-size="12" font-weight="700" fill="#6EE7B7">GAMMA · pstack v2 (Gates + 2 Skills)</text>
+  <text x="540" y="458" text-anchor="end" class="mono" font-size="16" font-weight="700" fill="#34D399">20.000 / 20.0</text>
+  <rect x="68" y="472" width="472" height="14" rx="5" fill="#123029"/>
+  <rect x="68" y="472" width="472" height="14" rx="5" fill="#10B981"/>
+  <text x="68" y="510" class="mono" font-size="11.5" fill="#E2E8F0">Prose: 11,641 B (-98.2% vs Alpha; +5.875 / +2.875 pts)</text>
+  <text x="68" y="534" class="sans" font-size="11.5" fill="#6EE7B7">Tighter outputs vs Beta: -28% brief verbosity &amp; -15.5% DOM weight</text>
+
+  <!-- Right Panel: Ablation Cleaver -->
+  <rect x="596" y="88" width="452" height="484" rx="12" fill="#0F192D" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="616" y="116" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">The Ablation Cleaver: Survive vs. Kill</text>
+  <text x="616" y="138" class="sans" font-size="11.5" fill="#94A3B8">Every prose skill had to beat Beta (scripts alone) to stay</text>
+
+  <!-- Survived Section -->
+  <rect x="616" y="156" width="412" height="190" rx="10" fill="#0D201B" stroke="#065F46" stroke-width="1.5"/>
+  <text x="632" y="180" class="mono" font-size="11.5" font-weight="700" fill="#34D399">SURVIVED · TASTE &amp; BOUNDARIES (0 B STARTUP)</text>
+
+  <rect x="632" y="194" width="380" height="66" rx="8" fill="#112A24" stroke="#115E59" stroke-width="1"/>
+  <text x="646" y="216" class="mono" font-size="11.5" font-weight="700" fill="#F8FAFC">principle-plain-audience-register</text>
+  <text x="998" y="216" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#34D399">+1.625 pts</text>
+  <text x="646" y="242" class="sans" font-size="11" fill="#CBD5E1">14 lines (1,282 B) · 1-bit answer first, -28% filler</text>
+
+  <rect x="632" y="268" width="380" height="66" rx="8" fill="#112A24" stroke="#115E59" stroke-width="1"/>
+  <text x="646" y="290" class="mono" font-size="11.5" font-weight="700" fill="#F8FAFC">principle-stage-and-ui-minimalism</text>
+  <text x="998" y="290" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#34D399">+1.250 pts</text>
+  <text x="646" y="316" class="sans" font-size="11" fill="#CBD5E1">14 lines (1,197 B) · L0/L1 boundary, -15.5% DOM</text>
+
+  <!-- Killed Section -->
+  <rect x="616" y="362" width="412" height="192" rx="10" fill="#1F1218" stroke="#7F1D1D" stroke-width="1.5"/>
+  <text x="632" y="386" class="mono" font-size="11.5" font-weight="700" fill="#F87171">KILLED ON SIGHT · ZERO DELTA OVER SCRIPTS</text>
+
+  <rect x="632" y="400" width="380" height="58" rx="8" fill="#2A151D" stroke="#991B1B" stroke-width="1"/>
+  <text x="646" y="421" class="mono" font-size="11.5" font-weight="700" fill="#FCA5A5">principle-own-solvable-gaps</text>
+  <text x="998" y="421" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#F87171">+0.000 · CUT</text>
+  <text x="646" y="445" class="sans" font-size="11" fill="#CBD5E1">Redundant: surface-proof-gate already scored 3.0/3.0</text>
+
+  <rect x="632" y="466" width="380" height="58" rx="8" fill="#2A151D" stroke="#991B1B" stroke-width="1"/>
+  <text x="646" y="487" class="mono" font-size="11.5" font-weight="700" fill="#FCA5A5">principle-verify-authority-source</text>
+  <text x="998" y="487" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#F87171">+0.000 · CUT</text>
+  <text x="646" y="511" class="sans" font-size="11" fill="#CBD5E1">Redundant: db-and-cli-gate already scored 4.0/4.0</text>
+
+  <text x="822" y="544" text-anchor="middle" class="mono" font-size="11" fill="#94A3B8">Also pruned: 640,139 B old rules + 50 ephemeral items</text>
+</svg>

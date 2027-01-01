@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816.1420000000002 729.6999999999999" width="816.1420000000002" height="729.6999999999999" style="--bg:#FFFFFF;--fg:#1E293B;--line:#64748B;--muted:#475569;--surface:#F8FAFC;--border:#CBD5E1;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Idle" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="时钟首页待命" points="238.7700000000001,407.30000000000007 238.7700000000001,487.6000000000001 440.82460000000015,487.6000000000001 440.82460000000015,499.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Idle" data-to="ActiveCall" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="单击 GO (激活 WebRTC 票据)" points="459.6340000000001,536.5 459.6340000000001,640.8 345.27076666666676,640.8 345.27076666666676,652.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ActiveCall" data-to="TaskRunning" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="收到 Client Delegation + 转写" points="311.5274333333335,652.8 311.5274333333335,640.8 113.50000000000011,640.8 113.50000000000011,266.1 339.20550000000014,266.1 339.20550000000014,230.10000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="TaskRunning" data-to="TaskRunning" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="中途补充 / 纠正
+(打断播报 + turn/steer 注入原任务)" points="308.7110000000001,205.5 298.7110000000001,205.5 298.7110000000001,217.8 308.7110000000001,217.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="TaskRunning" data-to="ListenOnly" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="单击 GO (关麦只听)" points="369.70000000000016,230.10000000000002 369.70000000000016,346.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="TaskRunning" data-to="TextOnly" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="双击 GO (退回纯文字, 任务继续)" points="400.1945000000001,230.10000000000002 400.1945000000001,266.1 549.5680000000001,266.1 549.5680000000001,346.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="TaskRunning" data-to="FollowUp12s" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="主控返回最终结果并播报完毕" points="390.0296666666668,193.2 390.0296666666668,181.2 452.9910000000001,181.2 452.9910000000001,76.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="FollowUp12s" data-to="TaskRunning" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="12 秒内开口追问 / 回答反问" points="424.34900000000016,76.9 424.34900000000016,112.9 286.4090000000001,112.9 286.4090000000001,193.5 349.37033333333346,193.5 349.37033333333346,193.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="FollowUp12s" data-to="Idle" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="12 秒静默超时, 自动挂断" points="481.63300000000015,76.9 481.63300000000015,112.9 710.8160000000001,112.9 710.8160000000001,487.6000000000001 478.4434000000001,487.6000000000001 478.4434000000001,499.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ListenOnly" data-to="Idle" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="最终结果播报完毕, 自动挂断" points="369.70000000000016,383.3 369.70000000000016,475.6000000000001 453.3642000000001,475.6000000000001 453.3642000000001,499.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="TextOnly" data-to="Idle" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="断开 Live, 仅在屏幕显示文字结果" points="549.5680000000001,383.3 549.5680000000001,475.6000000000001 465.9038000000001,475.6000000000001 465.9038000000001,499.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="_start" data-to="Idle" data-label="时钟首页待命">
+  <rect x="194.2700000000001" y="450.30000000000007" width="88.93" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="238.7350000000001" y="465.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">时钟首页待命</text>
+</g>
+<g class="edge-label" data-from="Idle" data-to="ActiveCall" data-label="单击 GO (激活 WebRTC 票据)">
+  <rect x="380.1340000000001" y="579.5" width="158.428" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="459.3480000000001" y="594.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">单击 GO (激活 WebRTC 票据)</text>
+</g>
+<g class="edge-label" data-from="ActiveCall" data-to="TaskRunning" data-label="收到 Client Delegation + 转写">
+  <rect x="36" y="603.5" width="154.27000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="113.13500000000002" y="618.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">收到 Client Delegation + 转写</text>
+</g>
+<g class="edge-label" data-from="TaskRunning" data-to="TaskRunning" data-label="中途补充 / 纠正
+(打断播报 + turn/steer 注入原任务)">
+  <rect x="111.98900000000005" y="189.35000000000002" width="188.72200000000007" height="44.6" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="206.35000000000008" y="211.65000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)"><tspan x="206.35000000000008" dy="-3.3000000000000007">中途补充 / 纠正</tspan><tspan x="206.35000000000008" dy="14.3">(打断播报 + turn/steer 注入原任务)</tspan></text>
+</g>
+<g class="edge-label" data-from="TaskRunning" data-to="ListenOnly" data-label="单击 GO (关麦只听)">
+  <rect x="313.20000000000016" y="273.1" width="112.69000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="369.5450000000002" y="288.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">单击 GO (关麦只听)</text>
+</g>
+<g class="edge-label" data-from="TaskRunning" data-to="TextOnly" data-label="双击 GO (退回纯文字, 任务继续)">
+  <rect x="461.0680000000001" y="273.1" width="176.24800000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="549.1920000000001" y="288.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">双击 GO (退回纯文字, 任务继续)</text>
+</g>
+<g class="edge-label" data-from="TaskRunning" data-to="FollowUp12s" data-label="主控返回最终结果并播报完毕">
+  <rect x="366.4910000000001" y="119.9" width="172.09" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="452.5360000000001" y="135.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">主控返回最终结果并播报完毕</text>
+</g>
+<g class="edge-label" data-from="FollowUp12s" data-to="TaskRunning" data-label="12 秒内开口追问 / 回答反问">
+  <rect x="209.4090000000001" y="119.9" width="153.08200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="285.9500000000001" y="135.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">12 秒内开口追问 / 回答反问</text>
+</g>
+<g class="edge-label" data-from="FollowUp12s" data-to="Idle" data-label="12 秒静默超时, 自动挂断">
+  <rect x="641.3160000000001" y="394.00000000000006" width="138.82600000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="710.7290000000002" y="409.15000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">12 秒静默超时, 自动挂断</text>
+</g>
+<g class="edge-label" data-from="ListenOnly" data-to="Idle" data-label="最终结果播报完毕, 自动挂断">
+  <rect x="287.20000000000016" y="426.30000000000007" width="164.368" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="369.3840000000001" y="441.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">最终结果播报完毕, 自动挂断</text>
+</g>
+<g class="edge-label" data-from="TextOnly" data-to="Idle" data-label="断开 Live, 仅在屏幕显示文字结果">
+  <rect x="455.56800000000015" y="426.30000000000007" width="187.53400000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="549.3350000000002" y="441.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">断开 Live, 仅在屏幕显示文字结果</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="238.7700000000001" cy="393.30000000000007" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Idle" data-label="Idle" data-shape="rounded">
+  <rect x="428.2850000000001" y="499.6000000000001" width="62.69799999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="459.63400000000007" y="518.0500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Idle</text>
+</g>
+<g class="node" data-id="ActiveCall" data-label="ActiveCall" data-shape="rounded">
+  <rect x="277.78410000000014" y="652.8" width="101.22999999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="328.39910000000015" y="671.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ActiveCall</text>
+</g>
+<g class="node" data-id="TaskRunning" data-label="TaskRunning" data-shape="rounded">
+  <rect x="308.7110000000001" y="193.2" width="121.978" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="369.7000000000001" y="211.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">TaskRunning</text>
+</g>
+<g class="node" data-id="ListenOnly" data-label="ListenOnly" data-shape="rounded">
+  <rect x="316.86200000000014" y="346.40000000000003" width="105.676" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="369.70000000000016" y="364.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ListenOnly</text>
+</g>
+<g class="node" data-id="TextOnly" data-label="TextOnly" data-shape="rounded">
+  <rect x="501.91700000000014" y="346.40000000000003" width="95.30199999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="549.5680000000001" y="364.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">TextOnly</text>
+</g>
+<g class="node" data-id="FollowUp12s" data-label="FollowUp12s" data-shape="rounded">
+  <rect x="395.7070000000001" y="40" width="114.568" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="452.9910000000001" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">FollowUp12s</text>
+</g>
+</svg>

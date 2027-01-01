@@ -336,6 +336,7 @@ _No response_
         art_file = self.tmp_dir / "articles" / "01-web-security" / "demo" / "index.md"
         art_file.parent.mkdir(parents=True, exist_ok=True)
         art_file.write_bytes(b"a" * 10_000)
+        baseline_working = get_repo_size_bytes(self.tmp_dir)["working_tree_bytes"]
 
         # Excluded scratch/env/venv files (500_000 bytes each)
         for rel in (
@@ -361,7 +362,8 @@ _No response_
             self.assertIn(key, sizes)
 
         self.assertGreater(sizes["git_bytes"], 0)
-        self.assertLess(sizes["working_tree_bytes"], 100_000)
+        self.assertGreater(sizes["working_tree_bytes"], 0)
+        self.assertEqual(sizes["working_tree_bytes"], baseline_working)
         self.assertEqual(sizes["uncommitted_articles_bytes"], 10_000)
         self.assertEqual(sizes["total_bytes"], sizes["git_bytes"] + sizes["working_tree_bytes"])
         self.assertEqual(

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1542.363 436.5" width="1542.363" height="436.5" style="--bg:#FFFFFF;--fg:#1E293B;--line:#64748B;--muted:#475569;--surface:#F8FAFC;--border:#CBD5E1;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="Entries" data-label="多端入口">
+  <rect x="40" y="64.51666666666665" width="227.337" height="325.40000000000003" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="64.51666666666665" width="227.337" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="52" y="78.51666666666665" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">多端入口</text>
+</g>
+<g class="subgraph" data-id="Bridge" data-label="本地控制层 · Christina Desk">
+  <rect x="456.267" y="46.583333333333314" width="831.377" height="225.05" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="456.267" y="46.583333333333314" width="831.377" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="468.267" y="60.583333333333314" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">本地控制层 · Christina Desk</text>
+</g>
+<g class="subgraph" data-id="Workers" data-label="独立上下文 · 长期专项 (Codex App Server)">
+  <rect x="1347.644" y="40" width="154.719" height="356.5" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1347.644" y="40" width="154.719" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1359.644" y="54" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">独立上下文 · 长期专项 (Codex App Server)</text>
+</g>
+<polyline class="edge" data-from="WX" data-to="D_CTRL" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="258.006,208.76666666666665 545.344,208.76666666666665 545.344,217.73333333333332 832.682,217.73333333333332" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="FS" data-to="D_CTRL" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="252.07799999999997,273.6666666666667 545.344,273.6666666666667 545.344,217.73333333333332 832.682,217.73333333333332" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CP" data-to="LIVE" data-style="solid" data-arrow-start="true" data-arrow-end="true" points="250.596,126.44999999999999 438.267,126.44999999999999 438.267,121.96666666666665 438.267,121.96666666666665 438.267,117.48333333333332 472.267,117.48333333333332" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="CP" data-to="C_CTRL" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="键盘直发文字" points="250.596,144.38333333333333 309.337,144.38333333333333 309.337,151.41666666666666 438.267,151.41666666666666 438.267,154.38333333333333 787.049,154.38333333333333 787.049,144.89999999999998 832.682,144.89999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CLI" data-to="DISP" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="244.668,347.01666666666665 1034.6055000000001,347.01666666666665 1034.6055000000001,217.73333333333332 1053.789,217.73333333333332" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DISP" data-to="W1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1247.644,217.73333333333332 1305.644,217.73333333333332 1305.644,102.45 1363.644,102.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DISP" data-to="W2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1247.644,217.73333333333332 1305.644,217.73333333333332 1305.644,167.35000000000002 1363.644,167.35000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DISP" data-to="W3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1247.644,217.73333333333332 1305.644,217.73333333333332 1305.644,232.25 1363.644,232.25" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DISP" data-to="W4" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1247.644,217.73333333333332 1305.644,217.73333333333332 1305.644,297.15000000000003 1363.644,297.15000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DISP" data-to="W5" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1247.644,217.73333333333332 1305.644,217.73333333333332 1305.644,362.05 1363.644,362.05" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="LIVE" data-to="C_CTRL" data-style="solid" data-arrow-start="true" data-arrow-end="true" points="775.049,117.48333333333332 787.049,117.48333333333332 787.049,126.96666666666664 832.682,126.96666666666664" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="D_CTRL" data-to="DISP" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="957.624,217.73333333333332 1034.6055000000001,217.73333333333332 1034.6055000000001,217.73333333333332 1053.789,217.73333333333332" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C_CTRL" data-to="DISP" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1015.422,135.9333333333333 1034.6055000000001,135.9333333333333 1034.6055000000001,217.73333333333332 1053.789,217.73333333333332" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="CP" data-to="C_CTRL" data-label="键盘直发文字">
+  <rect x="317.337" y="135.41666666666666" width="88.93" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="361.802" y="150.56666666666666" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">键盘直发文字</text>
+</g>
+<g class="node" data-id="WX" data-label="微信 (iLink 长轮询)" data-shape="rectangle">
+  <rect x="100.46" y="190.31666666666666" width="157.546" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="179.233" y="208.76666666666665" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">微信 (iLink 长轮询)</text>
+</g>
+<g class="node" data-id="FS" data-label="飞书 (WebSocket 长连接)" data-shape="rectangle">
+  <rect x="56.741" y="255.21666666666667" width="195.337" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="154.40949999999998" y="273.6666666666667" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">飞书 (WebSocket 长连接)</text>
+</g>
+<g class="node" data-id="CP" data-label="Cardputer Adv 卡片机
+(Wi-Fi TLS + 全双工音频)" data-shape="rectangle">
+  <rect x="56.741" y="108.51666666666665" width="193.855" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="153.6685" y="135.41666666666666" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="153.6685" dy="-3.9000000000000012">Cardputer Adv 卡片机</tspan><tspan x="153.6685" dy="16.900000000000002">(Wi-Fi TLS + 全双工音频)</tspan></text>
+</g>
+<g class="node" data-id="CLI" data-label="官方 Codex 终端
+(dispatch.cjs)" data-shape="rectangle">
+  <rect x="100.46" y="320.1166666666667" width="144.208" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="172.564" y="347.01666666666665" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="172.564" dy="-3.9000000000000012">官方 Codex 终端</tspan><tspan x="172.564" dy="16.900000000000002">(dispatch.cjs)</tspan></text>
+</g>
+<g class="node" data-id="LIVE" data-label="GPT-Live 语音前端
+(WebRTC Instant Connect + Client Delegation)" data-shape="rectangle">
+  <rect x="472.267" y="90.58333333333331" width="302.7819999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="623.6579999999999" y="117.48333333333332" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="623.6579999999999" dy="-3.9000000000000012">GPT-Live 语音前端</tspan><tspan x="623.6579999999999" dy="16.900000000000002">(WebRTC Instant Connect + Client Delegation)</tspan></text>
+</g>
+<g class="node" data-id="D_CTRL" data-label="Desk 主控
+(IM 共用会话)" data-shape="rectangle">
+  <rect x="832.682" y="190.83333333333331" width="124.942" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="895.153" y="217.73333333333332" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="895.153" dy="-3.9000000000000012">Desk 主控</tspan><tspan x="895.153" dy="16.900000000000002">(IM 共用会话)</tspan></text>
+</g>
+<g class="node" data-id="C_CTRL" data-label="卡片机主控
+(语音与键盘共用会话)" data-shape="rectangle">
+  <rect x="832.682" y="109.03333333333332" width="182.73999999999998" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="924.052" y="135.9333333333333" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="924.052" dy="-3.9000000000000012">卡片机主控</tspan><tspan x="924.052" dy="16.900000000000002">(语音与键盘共用会话)</tspan></text>
+</g>
+<g class="node" data-id="DISP" data-label="共享调度引擎
+(SpecialistHost / Dispatch)" data-shape="rectangle">
+  <rect x="1053.789" y="190.83333333333331" width="193.855" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1150.7165" y="217.73333333333332" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1150.7165" dy="-3.9000000000000012">共享调度引擎</tspan><tspan x="1150.7165" dy="16.900000000000002">(SpecialistHost / Dispatch)</tspan></text>
+</g>
+<g class="node" data-id="W1" data-label="platform" data-shape="rectangle">
+  <rect x="1363.644" y="84" width="87.892" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1407.59" y="102.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">platform</text>
+</g>
+<g class="node" data-id="W2" data-label="media-helper" data-shape="rectangle">
+  <rect x="1363.644" y="148.9" width="118.273" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1422.7805" y="167.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">media-helper</text>
+</g>
+<g class="node" data-id="W3" data-label="suishouji" data-shape="rectangle">
+  <rect x="1363.644" y="213.8" width="95.30199999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1411.295" y="232.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">suishouji</text>
+</g>
+<g class="node" data-id="W4" data-label="mijia" data-shape="rectangle">
+  <rect x="1363.644" y="278.70000000000005" width="67.14399999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1397.216" y="297.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">mijia</text>
+</g>
+<g class="node" data-id="W5" data-label="temp (一次性)" data-shape="rectangle">
+  <rect x="1363.644" y="343.6" width="122.719" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1425.0035" y="362.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">temp (一次性)</text>
+</g>
+</svg>

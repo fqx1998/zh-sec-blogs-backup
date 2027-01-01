@@ -1882,3 +1882,553 @@ blogs:
       - 网络安全
     license: 版权归原作者所有
     allow_archive: true
+  - domain: ctf.org.cn
+    author: ctf
+    blog_name: 书鱼
+    blog_url: https://ctf.org.cn/
+    rss: ''
+    sitemap: ''
+    archives_url: https://ctf.org.cn/archives/
+    framework: hexo
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: qanux.github.io
+    author: Qanux
+    blog_name: Qanux's space
+    blog_url: https://qanux.github.io/
+    rss: https://qanux.github.io/atom.xml
+    sitemap: https://qanux.github.io/sitemap.xml
+    archives_url: https://qanux.github.io/archives/
+    framework: hexo
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: gh0st.cn
+    author: gh0st
+    blog_name: Chen's Blog
+    blog_url: https://gh0st.cn/
+    rss: https://gh0st.cn/feed.xml
+    sitemap: https://gh0st.cn/sitemap.xml
+    archives_url: ''
+    framework: custom
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: huangx607087.online
+    author: huangx607087
+    blog_name: huangx607087's Blog
+    blog_url: https://huangx607087.online/
+    rss: ''
+    sitemap: ''
+    archives_url: https://huangx607087.online/archives/
+    framework: hexo-fluid
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: m0d1.top
+    author: 莫折眉
+    blog_name: 莫折眉的风暴枢纽 | M0D1.TOP
+    blog_url: https://m0d1.top/
+    rss: https://m0d1.top/atom.xml
+    sitemap: ''
+    archives_url: https://m0d1.top/archives/
+    framework: hexo-next
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: 3a0.top
+    author: Kwansh_RL
+    blog_name: Kwansh_RL's blog
+    blog_url: https://3a0.top/
+    rss: https://3a0.top/index.xml
+    sitemap: https://3a0.top/sitemap.xml
+    archives_url: https://3a0.top/archives/
+    framework: hugo
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: triodelzx.github.io
+    author: Triode
+    blog_name: Triode Field
+    blog_url: https://triodelzx.github.io/
+    rss: https://triodelzx.github.io/atom.xml
+    sitemap: ''
+    archives_url: https://triodelzx.github.io/archives/
+    framework: hexo-butterfly
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: buutt3rf1y.github.io
+    author: butt3rf1y
+    blog_name: (｡･ω･｡)Welcome~
+    blog_url: https://buutt3rf1y.github.io/
+    rss: ''
+    sitemap: ''
+    archives_url: https://buutt3rf1y.github.io/archives/
+    framework: hexo-fluid
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: y4tacker.github.io
+    author: Y4tacker
+    blog_name: Y4tacker:Hacking The World!
+    blog_url: https://y4tacker.github.io/
+    rss: https://y4tacker.github.io/atom.xml
+    sitemap: https://y4tacker.github.io/sitemap.xml
+    archives_url: https://y4tacker.github.io/archives/
+    framework: hexo
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: simple9656.github.io
+    author: joke
+    blog_name: joke的小世界
+    blog_url: https://simple9656.github.io/
+    rss: ''
+    sitemap: ''
+    archives_url: https://simple9656.github.io/archives/
+    framework: hexo-butterfly
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: zgq.me
+    author: zgq
+    blog_name: gq's blog
+    blog_url: https://zgq.me/
+    rss: https://zgq.me/feed.xml
+    sitemap: https://zgq.me/sitemap.xml
+    archives_url: ''
+    framework: typecho
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: yo1o.top
+    author: Yolo の Blog
+    blog_name: Yolo の Blog
+    blog_url: https://www.yo1o.top/
+    rss: https://yo1o.top/rss.xml
+    sitemap: ''
+    archives_url: ''
+    framework: vitepress
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: exp10it.io
+    author: X1r0z
+    blog_name: X1r0z Blog
+    blog_url: https://exp10it.io/
+    rss: https://exp10it.io/rss.xml
+    sitemap: ''
+    archives_url: https://exp10it.io/archives/
+    framework: custom
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: gendo.dpdns.org
+    author: Tianz
+    blog_name: Tianz's Blog
+    blog_url: https://gendo.dpdns.org/
+    rss: https://gendo.dpdns.org/atom.xml
+    sitemap: ''
+    archives_url: https://gendo.dpdns.org/archives/
+    framework: hexo-butterfly
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: miaotony.xyz
+    author: miaotony
+    blog_name: MiaoTony's小窝
+    blog_url: https://miaotony.xyz/
+    rss: https://miaotony.xyz/atom.xml
+    sitemap: ''
+    archives_url: https://miaotony.xyz/archives/
+    framework: hexo-next
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: mas0n.org
+    author: mas0n
+    blog_name: Mas0n's blog
+    blog_url: https://mas0n.org/
+    rss: https://mas0n.org/feed
+    sitemap: https://mas0n.org/sitemap.xml
+    archives_url: ''
+    framework: custom
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: ha2der.github.io
+    author: ha2der
+    blog_name: Harder's Blog
+    blog_url: https://ha2der.github.io/
+    rss: ''
+    sitemap: ''
+    archives_url: https://ha2der.github.io/archives/
+    framework: wordpress
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: bygeee.github.io
+    author: grand
+    blog_name: grand
+    blog_url: https://bygeee.github.io/
+    rss: ''
+    sitemap: ''
+    archives_url: https://bygeee.github.io/archives/
+    framework: hexo-next
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: fffffilm.top
+    author: fffffilm
+    blog_name: fffffilm's learning
+    blog_url: http://fffffilm.top/
+    rss: http://fffffilm.top/atom.xml
+    sitemap: ''
+    archives_url: http://fffffilm.top/archives/
+    framework: hexo-next
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: cossack9989.github.io
+    author: cossack9989
+    blog_name: C0ss4ck Blog
+    blog_url: https://cossack9989.github.io/
+    rss: https://cossack9989.github.io/feed.xml
+    sitemap: ''
+    archives_url: ''
+    framework: jekyll
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: o0xmuhe.github.io
+    author: muhe
+    blog_name: o0xmuhe's blog
+    blog_url: https://o0xmuhe.github.io/
+    rss: https://o0xmuhe.github.io/true
+    sitemap: https://o0xmuhe.github.io/sitemap.xml
+    archives_url: https://o0xmuhe.github.io/archives/
+    framework: hexo
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: tokameine.top
+    author: tokameine
+    blog_name: TokameinE - 雨声淅淅沥沥，犬吠永不止息
+    blog_url: https://tokameine.top/
+    rss: ''
+    sitemap: ''
+    archives_url: https://tokameine.top/archives/
+    framework: hexo-next
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: feowmaomr.github.io
+    author: Aomr
+    blog_name: Aomr's blog
+    blog_url: https://feowmaomr.github.io/
+    rss: ''
+    sitemap: ''
+    archives_url: https://feowmaomr.github.io/archives/
+    framework: hexo-butterfly
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: li1nk3.github.io
+    author: L1nk
+    blog_name: Ocarina of Time
+    blog_url: https://li1nk3.github.io/
+    rss: ''
+    sitemap: ''
+    archives_url: https://li1nk3.github.io/archives/
+    framework: hexo-butterfly
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: hackfun.org
+    author: hackfun
+    blog_name: Hackfun
+    blog_url: https://hackfun.org/
+    rss: https://hackfun.org/atom.xml
+    sitemap: https://hackfun.org/sitemap.xml
+    archives_url: https://hackfun.org/archives/
+    framework: hexo
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: liangmosec.github.io
+    author: 凉墨
+    blog_name: Liangmo_sec
+    blog_url: https://liangmosec.github.io/
+    rss: ''
+    sitemap: ''
+    archives_url: https://liangmosec.github.io/archives/
+    framework: hexo
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: csomepro.github.io
+    author: Csome
+    blog_name: Csome
+    blog_url: https://csomepro.github.io/
+    rss: https://blog.csome.cc/rss.xml
+    sitemap: ''
+    archives_url: ''
+    framework: custom
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: n0o0b.com
+    author: n0o0b
+    blog_name: n0o0b's blog - 程序可以逆向，人生可以吗
+    blog_url: https://www.n0o0b.com/
+    rss: ''
+    sitemap: https://www.n0o0b.com/sitemap.xml
+    archives_url: ''
+    framework: halo
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: viewofthai.link
+    author: viewofthai
+    blog_name: View of Thai – ththaiai的小站
+    blog_url: https://www.viewofthai.link/
+    rss: ''
+    sitemap: https://www.viewofthai.link/wp-sitemap.xml
+    archives_url: ''
+    framework: wordpress
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: himekawa.top
+    author: Himekawa
+    blog_name: Himekawaの小屋
+    blog_url: https://himekawa.top/
+    rss: ''
+    sitemap: https://himekawa.top/sitemap.xml
+    archives_url: https://himekawa.top/archives/
+    framework: hexo-butterfly
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: jjkk999.github.io
+    author: jjkk
+    blog_name: jjkk逆之作坊
+    blog_url: https://jjkk999.github.io/
+    rss: ''
+    sitemap: ''
+    archives_url: https://jjkk999.github.io/archives/
+    framework: hexo-butterfly
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: blog.zhheo.com
+    author: 张洪Heo
+    blog_name: 张洪Heo
+    blog_url: https://blog.zhheo.com/
+    rss: https://blog.zhheo.com/rss.xml
+    sitemap: https://blog.zhheo.com/sitemap.xml
+    archives_url: https://blog.zhheo.com/archives/
+    framework: hexo-next
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: blog.molulu.top
+    author: Mo1u
+    blog_name: Mo1u's blog
+    blog_url: https://blog.molulu.top/
+    rss: https://blog.molulu.top/rss.xml
+    sitemap: ''
+    archives_url: https://blog.molulu.top/archives/
+    framework: custom
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: rickliu.com
+    author: R1ck Liu
+    blog_name: R1ck's Portal
+    blog_url: https://rickliu.com/
+    rss: ''
+    sitemap: https://rickliu.com/sitemap.xml
+    archives_url: https://rickliu.com/archives/
+    framework: hexo-butterfly
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: blog.3amsara.com
+    author: Samsāra
+    blog_name: Samsāraのblog
+    blog_url: https://blog.3amsara.com/
+    rss: ''
+    sitemap: ''
+    archives_url: https://blog.3amsara.com/archives/
+    framework: hexo-butterfly
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: xyaxxya.github.io
+    author: xyaxxya
+    blog_name: Yiyi
+    blog_url: https://xyaxxya.github.io/
+    rss: https://xyaxxya.github.io/rss.xml
+    sitemap: https://xyaxxya.github.io/sitemap.xml
+    archives_url: https://xyaxxya.github.io/archives/
+    framework: custom
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: slsec.top
+    author: slsec
+    blog_name: SLsec 实验室
+    blog_url: https://slsec.top/
+    rss: https://slsec.top/atom.xml
+    sitemap: https://slsec.top/sitemap.xml
+    archives_url: ''
+    framework: custom
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: sumsec.me
+    author: sumsec
+    blog_name: 像清水一般清澈透明 · SUMSEC
+    blog_url: https://sumsec.me/
+    rss: ''
+    sitemap: ''
+    archives_url: ''
+    framework: jekyll
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: gengzongyuan.github.io
+    author: gengzongyuan
+    blog_name: BigTree (Zongyuan Geng) · AI Builder & Bilingual Engineering Notes
+    blog_url: https://gengzongyuan.github.io/
+    rss: https://gengzongyuan.github.io/rss.xml
+    sitemap: ''
+    archives_url: ''
+    framework: custom
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: codersec.net
+    author: leopardpan
+    blog_name: bsmali4的小窝
+    blog_url: http://www.codersec.net/
+    rss: http://www.codersec.net/feed.xml
+    sitemap: http://www.codersec.net/sitemap.xml
+    archives_url: ''
+    framework: custom
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: blog.eastonman.com
+    author: blog
+    blog_name: Easton Man's Blog
+    blog_url: https://blog.eastonman.com/
+    rss: https://blog.eastonman.com/rss.xml
+    sitemap: ''
+    archives_url: ''
+    framework: hexo-next
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: ruanx.net
+    author: ruanx
+    blog_name: Pion1eer
+    blog_url: https://www.ruanx.net/
+    rss: https://www.ruanx.net/rss/
+    sitemap: https://www.ruanx.net/sitemap.xml
+    archives_url: ''
+    framework: custom
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: blog.hanahime.online
+    author: blog
+    blog_name: 依凌的手册
+    blog_url: https://blog.hanahime.online/
+    rss: https://blog.hanahime.online/rss
+    sitemap: https://blog.hanahime.online/sitemap.xml
+    archives_url: ''
+    framework: custom
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: intmian.com
+    author: intmian
+    blog_name: mian的博客
+    blog_url: https://www.intmian.com/
+    rss: ''
+    sitemap: https://www.intmian.com/sitemap.xml
+    archives_url: ''
+    framework: hexo-next
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: blog.wohin.me
+    author: Bonan
+    blog_name: Fernweh
+    blog_url: https://blog.wohin.me/
+    rss: https://blog.wohin.me/index.xml
+    sitemap: https://blog.wohin.me/sitemap.xml
+    archives_url: ''
+    framework: hugo
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: ixout.github.io
+    author: ixout
+    blog_name: ixout's blog
+    blog_url: https://ixout.github.io/
+    rss: https://ixout.github.io/atom.xml
+    sitemap: https://ixout.github.io/sitemap.xml
+    archives_url: https://ixout.github.io/archives/
+    framework: hexo
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: blog.akyuu.space
+    author: blog
+    blog_name: 0xAkyOI's Blog
+    blog_url: https://blog.akyuu.space/
+    rss: https://blog.akyuu.space/rss.xml
+    sitemap: ''
+    archives_url: ''
+    framework: custom
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: blog.endlessparadox.com
+    author: Theme PaperMod
+    blog_name: EndlessParadox
+    blog_url: https://blog.endlessparadox.com/
+    rss: https://blog.endlessparadox.com/index.xml
+    sitemap: https://blog.endlessparadox.com/sitemap.xml
+    archives_url: https://blog.endlessparadox.com/archives/
+    framework: hugo-papermod
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: the0n3.top
+    author: the0n3
+    blog_name: the0n3
+    blog_url: https://the0n3.top/
+    rss: ''
+    sitemap: https://the0n3.top/sitemap.xml
+    archives_url: https://the0n3.top/archives/
+    framework: wordpress
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true
+  - domain: blog.lusyoe.com
+    author: 青萍叙事
+    blog_name: 青萍叙事
+    blog_url: https://blog.lusyoe.com/
+    rss: https://blog.lusyoe.com/rss/feed.xml
+    sitemap: https://blog.lusyoe.com/sitemap.xml
+    archives_url: https://blog.lusyoe.com/archives/
+    framework: hexo-next
+    focus: []
+    license: 版权归原作者所有
+    allow_archive: true

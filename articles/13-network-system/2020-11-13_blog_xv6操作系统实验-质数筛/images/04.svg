@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- 由 Microsoft Visio, SVG Export 生成 xv6-prime-filter.svg 页-1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events"
+		width="8.1906in" height="5.62412in" viewBox="0 0 589.723 404.937" xml:space="preserve" color-interpolation-filters="sRGB"
+		class="st12">
+	<style type="text/css">
+	<![CDATA[
+		.st1 {fill:#3c63ac;stroke:#31528f;stroke-width:0.75}
+		.st2 {fill:#feffff;font-family:微软雅黑;font-size:0.666664em}
+		.st3 {fill:#4672c4;stroke:#c8c8c8;stroke-width:0.25}
+		.st4 {font-family:Calibri;font-size:1em}
+		.st5 {marker-end:url(#mrkr4-17);stroke:#4672c4;stroke-linecap:round;stroke-linejoin:round;stroke-width:1}
+		.st6 {fill:#4672c4;fill-opacity:1;stroke:#4672c4;stroke-opacity:1;stroke-width:0.28409090909091}
+		.st7 {fill:#ffffff;stroke:none;stroke-linecap:butt;stroke-width:7.2}
+		.st8 {fill:#3c63ac;font-family:微软雅黑;font-size:0.666664em}
+		.st9 {font-size:1em}
+		.st10 {fill:#4672c4}
+		.st11 {stroke:#c8c8c8;stroke-width:0.25}
+		.st12 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+	]]>
+	</style>
+
+	<defs id="Markers">
+		<g id="lend4">
+			<path d="M 2 1 L 0 0 L 2 -1 L 2 1 " style="stroke:none"/>
+		</g>
+		<marker id="mrkr4-17" class="st6" refX="-7.04" orient="auto" markerUnits="strokeWidth" overflow="visible">
+			<use xlink:href="#lend4" transform="scale(-3.52,-3.52) "/>
+		</marker>
+	</defs>
+	<g>
+		<title>页-1</title>
+		<g id="shape1-1" transform="translate(0.75,-375.841)">
+			<title>开始/结束</title>
+			<desc>主进程</desc>
+			<path d="M14.17 404.94 L56.69 404.94 A14.1732 14.1732 -180 0 0 56.69 376.59 L14.17 376.59 A14.1732 14.1732 -180 1 0 14.17
+						 404.94 Z" class="st1"/>
+			<text x="23.43" y="393.19" class="st2">主进程</text>		</g>
+		<g id="shape2-4" transform="translate(0.75,-304.974)">
+			<title>流程</title>
+			<desc>创建Pipe</desc>
+			<rect x="0" y="362.417" width="70.8661" height="42.5197" class="st3"/>
+			<text x="20.36" y="386.11" class="st2">创建<tspan class="st4">Pipe</tspan></text>		</g>
+		<g id="shape5-8" transform="translate(213.348,-312.061)">
+			<title>开始/结束.5</title>
+			<desc>子进程1</desc>
+			<path d="M14.17 404.94 L56.69 404.94 A14.1732 14.1732 -180 0 0 56.69 376.59 L14.17 376.59 A14.1732 14.1732 -180 1 0 14.17
+						 404.94 Z" class="st1"/>
+			<text x="21.41" y="393.19" class="st2">子进程<tspan class="st4">1</tspan></text>		</g>
+		<g id="shape6-12" transform="translate(71.6161,-333.321)">
+			<title>动态连接线</title>
+			<desc>读端</desc>
+			<path d="M0 412.02 L134.69 412.02" class="st5"/>
+			<rect x="62.8662" y="407.165" width="15.9999" height="9.71658" class="st7"/>
+			<text x="62.87" y="414.45" class="st8">读端</text>		</g>
+		<g id="shape7-20" transform="translate(0.75,-212.848)">
+			<title>流程.7</title>
+			<desc>逐个发送 2-35 Int 类型</desc>
+			<rect x="0" y="362.417" width="70.8661" height="42.5197" class="st3"/>
+			<text x="19.43" y="376.45" class="st2">逐个发送 <tspan x="28.13" dy="1.204em" class="st4">2</tspan><tspan class="st4">-</tspan><tspan
+						class="st4">35 </tspan><tspan x="22.08" dy="1.211em" class="st4">Int </tspan>类型</text>		</g>
+		<g id="shape8-27" transform="translate(29.0965,-304.974)">
+			<title>动态连接线.8</title>
+			<desc>写端</desc>
+			<path d="M7.09 404.94 L7.09 447.5" class="st5"/>
+			<rect x="-0.913294" y="424.882" width="15.9999" height="9.71658" class="st7"/>
+			<text x="-0.91" y="432.17" class="st8">写端</text>		</g>
+		<g id="shape9-34" transform="translate(213.348,-212.848)">
+			<title>流程.9</title>
+			<desc>读第一个数 输出 设为base</desc>
+			<rect x="0" y="362.417" width="70.8661" height="42.5197" class="st3"/>
+			<text x="15.43" y="376.39" class="st2">读第一个数 <tspan x="27.43" dy="1.215em" class="st9">输出 </tspan><tspan x="19.86"
+						dy="1.215em" class="st9">设为</tspan><tspan class="st4">base</tspan></text>		</g>
+		<g id="shape10-40" transform="translate(241.695,-312.061)">
+			<title>动态连接线.10</title>
+			<path d="M7.09 404.94 L7.09 454.59" class="st5"/>
+		</g>
+		<g id="shape12-45" transform="translate(92.876,-212.848)">
+			<title>数据库</title>
+			<desc>管道</desc>
+			<path d="M5.31 362.42 L70.87 362.42 A45.1772 45.1772 0 0 1 70.87 404.94 L5.31 404.94 A45.1772 45.1772 0 0 1 5.31 362.42
+						 Z" class="st10"/>
+			<path d="M5.31 362.42 L70.87 362.42 A45.1772 45.1772 0 0 1 70.87 404.94 L5.31 404.94 A45.1772 45.1772 0 0 1 5.31 362.42"
+					class="st11"/>
+			<path d="M70.87 362.42 A45.1772 45.1772 -180 0 0 70.87 404.94" class="st11"/>
+			<text x="27.43" y="386.11" class="st2">管道</text>		</g>
+		<g id="shape13-50" transform="translate(71.6161,-227.022)">
+			<title>动态连接线.13</title>
+			<path d="M0 397.85 L14.22 397.85" class="st5"/>
+		</g>
+		<g id="shape14-55" transform="translate(163.742,-227.022)">
+			<title>动态连接线.14</title>
+			<path d="M0 397.85 L42.57 397.85" class="st5"/>
+		</g>
+		<g id="shape15-60" transform="translate(213.348,-127.809)">
+			<title>判定</title>
+			<desc>管道是否空</desc>
+			<path d="M0 383.68 L35.43 362.42 L70.87 383.68 L35.43 404.94 L0 383.68 Z" class="st1"/>
+			<text x="15.43" y="386.11" class="st2">管道是否空</text>		</g>
+		<g id="shape16-63" transform="translate(425.947,-312.061)">
+			<title>开始/结束.16</title>
+			<desc>新的子进程</desc>
+			<path d="M14.17 404.94 L56.69 404.94 A14.1732 14.1732 -180 0 0 56.69 376.59 L14.17 376.59 A14.1732 14.1732 -180 1 0 14.17
+						 404.94 Z" class="st1"/>
+			<text x="15.43" y="393.19" class="st2">新的子进程</text>		</g>
+		<g id="shape17-66" transform="translate(213.348,-0.25)">
+			<title>流程.17</title>
+			<desc>读取管道 若不能被base整除 发送给下一子进程</desc>
+			<rect x="0" y="362.417" width="70.8661" height="42.5197" class="st3"/>
+			<text x="19.43" y="376.39" class="st2">读取管道 <tspan x="3.86" dy="1.215em" class="st9">若不能被</tspan><tspan class="st4">base</tspan>整除 <tspan
+						x="3.43" dy="1.215em" class="st9">发送给下一子进程</tspan></text>		</g>
+		<g id="shape18-72" transform="translate(241.695,-212.848)">
+			<title>动态连接线.18</title>
+			<path d="M7.09 404.94 L7.09 440.42" class="st5"/>
+		</g>
+		<g id="shape20-77" transform="translate(163.742,-234.108)">
+			<title>动态连接线.20</title>
+			<path d="M0 404.94 L21.26 404.94 L21.26 617.54 L42.57 617.54" class="st5"/>
+		</g>
+		<g id="shape21-82" transform="translate(213.348,-64.0295)">
+			<title>流程.21</title>
+			<desc>创建管道</desc>
+			<rect x="0" y="362.417" width="70.8661" height="42.5197" class="st3"/>
+			<text x="19.43" y="386.11" class="st2">创建管道</text>		</g>
+		<g id="shape22-85" transform="translate(241.695,-127.809)">
+			<title>动态连接线.22</title>
+			<desc>否</desc>
+			<path d="M7.09 404.94 L7.09 419.16" class="st5"/>
+			<rect x="3.08655" y="410.709" width="7.99997" height="9.71658" class="st7"/>
+			<text x="3.09" y="418" class="st8">否</text>		</g>
+		<g id="shape23-92" transform="translate(241.695,-64.0295)">
+			<title>动态连接线.23</title>
+			<desc>写端</desc>
+			<path d="M7.09 404.94 L7.09 419.16" class="st5"/>
+			<rect x="-0.913294" y="410.709" width="15.9999" height="9.71658" class="st7"/>
+			<text x="-0.91" y="418" class="st8">写端</text>		</g>
+		<g id="shape24-99" transform="translate(284.215,-85.2894)">
+			<title>动态连接线.24</title>
+			<desc>读端 作为参数</desc>
+			<path d="M0 404.94 L99.21 404.94 L99.21 163.99 L134.69 163.99" class="st5"/>
+			<rect x="75.2128" y="232.228" width="47.9998" height="19.4332" class="st7"/>
+			<text x="91.21" y="239.52" class="st8">读端 <tspan x="75.21" dy="1.215em" class="st9">（</tspan>作为参数）</text>		</g>
+		<g id="shape25-107" transform="translate(425.947,-212.848)">
+			<title>流程.25</title>
+			<desc>读第一个数 输出 设为base</desc>
+			<rect x="0" y="362.417" width="70.8661" height="42.5197" class="st3"/>
+			<text x="15.43" y="376.39" class="st2">读第一个数 <tspan x="27.43" dy="1.215em" class="st9">输出 </tspan><tspan x="19.86"
+						dy="1.215em" class="st9">设为</tspan><tspan class="st4">base</tspan></text>		</g>
+		<g id="shape27-113" transform="translate(425.947,-127.809)">
+			<title>判定.27</title>
+			<desc>管道是否空</desc>
+			<path d="M0 383.68 L35.43 362.42 L70.87 383.68 L35.43 404.94 L0 383.68 Z" class="st1"/>
+			<text x="15.43" y="386.11" class="st2">管道是否空</text>		</g>
+		<g id="shape28-116" transform="translate(425.947,-64.0295)">
+			<title>流程.28</title>
+			<desc>创建管道</desc>
+			<rect x="0" y="362.417" width="70.8661" height="42.5197" class="st3"/>
+			<text x="19.43" y="386.11" class="st2">创建管道</text>		</g>
+		<g id="shape29-119" transform="translate(29.0965,-375.841)">
+			<title>动态连接线.29</title>
+			<path d="M7.09 404.94 L7.09 426.24" class="st5"/>
+		</g>
+		<g id="shape31-124" transform="translate(309.018,-0.25)">
+			<title>数据库.31</title>
+			<desc>管道</desc>
+			<path d="M5.31 362.42 L70.87 362.42 A45.1772 45.1772 0 0 1 70.87 404.94 L5.31 404.94 A45.1772 45.1772 0 0 1 5.31 362.42
+						 Z" class="st10"/>
+			<path d="M5.31 362.42 L70.87 362.42 A45.1772 45.1772 0 0 1 70.87 404.94 L5.31 404.94 A45.1772 45.1772 0 0 1 5.31 362.42"
+					class="st11"/>
+			<path d="M70.87 362.42 A45.1772 45.1772 -180 0 0 70.87 404.94" class="st11"/>
+			<text x="27.43" y="386.11" class="st2">管道</text>		</g>
+		<g id="shape32-129" transform="translate(284.215,-14.4232)">
+			<title>动态连接线.32</title>
+			<path d="M0 397.85 L17.76 397.85" class="st5"/>
+		</g>
+		<g id="shape33-134" transform="translate(379.884,-21.5098)">
+			<title>动态连接线.33</title>
+			<path d="M0 404.94 L31.89 404.94 L31.89 192.34 L39.02 192.34" class="st5"/>
+		</g>
+		<g id="shape34-139" transform="translate(454.293,-212.848)">
+			<title>动态连接线.34</title>
+			<path d="M7.09 404.94 L7.09 440.42" class="st5"/>
+		</g>
+		<g id="shape35-144" transform="translate(454.293,-127.809)">
+			<title>动态连接线.35</title>
+			<desc>否</desc>
+			<path d="M7.09 404.94 L7.09 419.16" class="st5"/>
+			<rect x="3.08655" y="410.709" width="7.99997" height="9.71658" class="st7"/>
+			<text x="3.09" y="418" class="st8">否</text>		</g>
+		<g id="shape36-151" transform="translate(454.293,-312.061)">
+			<title>动态连接线.36</title>
+			<path d="M7.09 404.94 L7.09 454.59" class="st5"/>
+		</g>
+		<g id="shape40-156" transform="translate(298.388,-134.896)">
+			<title>开始/结束.40</title>
+			<desc>退出 Exit</desc>
+			<path d="M14.17 404.94 L56.69 404.94 A14.1732 14.1732 -180 0 0 56.69 376.59 L14.17 376.59 A14.1732 14.1732 -180 1 0 14.17
+						 404.94 Z" class="st1"/>
+			<text x="27.43" y="388.39" class="st2">退出 <tspan x="29.49" dy="1.204em" class="st4">Exit</tspan></text>		</g>
+		<g id="shape41-160" transform="translate(284.215,-156.156)">
+			<title>动态连接线.41</title>
+			<path d="M0 412.02 L7.13 412.02" class="st5"/>
+		</g>
+		<g id="shape42-165" transform="translate(425.947,-0.25)">
+			<title>流程.42</title>
+			<desc>读取管道 若不能被base整除 发送给下一子进程</desc>
+			<rect x="0" y="362.417" width="70.8661" height="42.5197" class="st3"/>
+			<text x="19.43" y="376.39" class="st2">读取管道 <tspan x="3.86" dy="1.215em" class="st9">若不能被</tspan><tspan class="st4">base</tspan>整除 <tspan
+						x="3.43" dy="1.215em" class="st9">发送给下一子进程</tspan></text>		</g>
+		<g id="shape43-171" transform="translate(379.884,-14.4232)">
+			<title>动态连接线.43</title>
+			<path d="M0 397.85 L39.02 397.85" class="st5"/>
+		</g>
+		<g id="shape44-176" transform="translate(454.293,-64.0295)">
+			<title>动态连接线.44</title>
+			<path d="M7.09 404.94 L7.09 419.16" class="st5"/>
+		</g>
+		<g id="shape46-181" transform="translate(496.813,-78.2028)">
+			<title>动态连接线.46</title>
+			<path d="M0 397.85 L78 397.85" class="st5"/>
+		</g>
+	</g>
+</svg>

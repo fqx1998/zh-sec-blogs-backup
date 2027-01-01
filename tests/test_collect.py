@@ -773,6 +773,10 @@ class TestCollect(unittest.TestCase):
             "/2025/12/",
             "/atom",
             "/box/nav/index.html",
+            "/box/animation/index.html",
+            "/page/friends",
+            "/page/atom",
+            "/sponsor",
             "/page/cc",
             "/page/tools/MD5_BCrypt.html",
         )
