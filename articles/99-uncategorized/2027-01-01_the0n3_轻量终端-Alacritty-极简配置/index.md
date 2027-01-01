@@ -1,0 +1,129 @@
+---
+title: 轻量终端 Alacritty 极简配置
+author: the0n3
+blog_name: the0n3
+blog_url: https://the0n3.top/
+source_url: https://the0n3.top/posts/alacritty-minimal-config
+published_at: '2027-01-01'
+archived_at: '2027-01-01'
+category: 99-uncategorized
+tags: []
+summary: '前言 我很喜欢 Tabby 的终端风格，很清爽很干净，推荐一下Tabby github。今天我在用 Tabby 终端时发现ctrl+shift+v粘贴总是出现粘贴两次的效果，并在项目官方的issue中找到了该问题ctrl+shift+v
+  pastes twice #11706。 你的浏览器不支持 video 标签 过去...'
+license: 版权归原作者所有
+content_hash: sha256:a22bd84ec8c1fdee21257edfc74199dce541199cf5c47bd30a25859035368479
+---
+
+> **原文标题**：轻量终端 Alacritty 极简配置
+> **作者 / 博客**：the0n3（[the0n3](https://the0n3.top/)）
+> **原文链接**：<https://the0n3.top/posts/alacritty-minimal-config>
+> **发布日期**：2027-01-01 ｜ **归档日期**：2027-01-01
+> **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。
+
+---
+
+发布于: 2026-10-01 21:57
+· 更新于: 2026-11-23 19:58
+
+## 前言
+
+我很喜欢 Tabby 的终端风格，很清爽很干净，推荐一下[Tabby github](https://github.com/eugeny/tabby)。今天我在用 Tabby 终端时发现`ctrl+shift+v`粘贴总是出现粘贴两次的效果，并在项目官方的issue中找到了该问题[ctrl+shift+v pastes twice #11706](https://github.com/Eugeny/tabby/issues/11706)。
+
+[
+
+你的浏览器不支持 video 标签
+](/images/tabby2alacritty/demo.mp4)
+
+过去几周使用并为发现此问题，可能源于 tabby 的自动更新安装配置，在静默下帮我完成了新旧版本的切换。
+
+![Tabby自动更新安装](./images/01.webp)
+
+尝试下轻量化终端 [Alacritty github](https://github.com/alacritty/alacritty)，号称是速度最快的终端模拟器，合理的默认设置，支持丰富的自定义配置。
+
+![Alacritty效果图](./images/02.webp)
+
+## 安装
+
+Github release 页面下载[Alacritty release](https://github.com/alacritty/alacritty/releases)
+
+## 配置
+
+阅读官方配置项说明<https://alacritty.org/config-alacritty.html>
+
+Alacritty 默认不会自动创建配置文件，但它会在以下位置查找配置文件：
+
+- $XDG_CONFIG_HOME/alacritty/alacritty.toml
+- $XDG_CONFIG_HOME/alacritty.toml
+- $HOME/.config/alacritty/alacritty.toml
+- $HOME/.alacritty.toml
+- /etc/alacritty/alacritty.toml
+
+在 Windows 系统中，配置文件位于：%APPDATA%\alacritty\alacritty.toml
+
+在 tabby 里找到了终端主题的色彩，再追踪到这个主题`Brogrammer`的官网[Brogrammer](https://cmuxthemes.com/it/themes/brogrammer/)，现在，压力AI！让AI根据这个主题的配置色彩，生成一个简单好用的配置文件
+
+![Brogrammer主题](./images/03.webp)
+
+```toml
+[terminal]
+shell = { program = "pwsh", args = ["-NoLogo", "-NoExit", "-Command", "Set-Location $HOME"] }
+
+[window]
+title = "Terminal"
+dynamic_title = false
+startup_mode = "Maximized"
+opacity = 0.92
+
+[font]
+size = 16.0
+
+[colors.primary]
+background = "#131313"
+foreground = "#d6dbe5"
+
+[colors.cursor]
+text   = "#131313"
+cursor = "#b9b9b9"
+
+[colors.selection]
+text   = "#d6dbe5"
+background = "#3a3a3a"
+
+[colors.normal]
+black   = "#1f1f1f"
+red     = "#f81118"
+green   = "#2dc55e"
+yellow  = "#ecba0f"
+blue    = "#2a84d2"
+magenta = "#4e5ab7"
+cyan    = "#1081d6"
+white   = "#d6dbe5"
+
+[colors.bright]
+black   = "#d6dbe5"
+red     = "#de352e"
+green   = "#1dd361"
+yellow  = "#f3bd09"
+blue    = "#1081d6"
+magenta = "#5350b9"
+cyan    = "#0f7ddb"
+white   = "#ffffff"
+```
+
+看起来差不多，无痛切换
+
+![Alacritty效果图](./images/04.webp)
+
+## 参考链接
+
+- [Tabby GitHub](https://github.com/eugeny/tabby)
+- [ctrl+shift+v pastes twice #11706](https://github.com/Eugeny/tabby/issues/11706)
+- [Alacritty GitHub](https://github.com/alacritty/alacritty)
+- [Alacritty 官方配置文档](https://alacritty.org/config-alacritty.html)
+- [Alacritty Releases](https://github.com/alacritty/alacritty/releases)
+- [Brogrammer 主题](https://cmuxthemes.com/it/themes/brogrammer/)
+
+分类:
+[工具与效率](/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E6%95%88%E7%8E%87/)
+
+推荐阅读

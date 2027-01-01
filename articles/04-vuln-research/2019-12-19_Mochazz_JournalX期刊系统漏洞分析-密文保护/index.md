@@ -1,0 +1,31 @@
+---
+title: JournalX期刊系统漏洞分析(密文保护)
+author: Mochazz
+blog_name: 七月火 | Mochazz's blog
+blog_url: https://mochazz.github.io/
+source_url: https://mochazz.github.io/2019/12/19/JournalX%E6%9C%9F%E5%88%8A%E7%B3%BB%E7%BB%9F%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90
+published_at: '2019-12-19'
+archived_at: '2027-01-02'
+category: 04-vuln-research
+tags:
+- JournalX
+summary: JournalX期刊系统漏洞分析(密文保护)
+license: 版权归原作者所有
+content_hash: sha256:cc12221856bc2a120cf811cce17c68929cd50b1dab7bed5911eacf9cc941d956
+---
+
+> **原文标题**：JournalX期刊系统漏洞分析(密文保护)
+> **作者 / 博客**：Mochazz（[七月火 | Mochazz's blog](https://mochazz.github.io/)）
+> **原文链接**：<https://mochazz.github.io/2019/12/19/JournalX%E6%9C%9F%E5%88%8A%E7%B3%BB%E7%BB%9F%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90>
+> **发布日期**：2019-12-19 ｜ **归档日期**：2027-01-02
+> **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。
+
+---
+
+This post is encryped.
+
+Incorrect Password!
+
+No content to display!
+
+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
