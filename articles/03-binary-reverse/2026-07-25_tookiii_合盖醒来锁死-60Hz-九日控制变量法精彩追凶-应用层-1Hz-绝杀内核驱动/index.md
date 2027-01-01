@@ -1,0 +1,537 @@
+---
+title: 合盖醒来锁死 60Hz ？九日控制变量法精彩追凶，应用层 1Hz 绝杀内核驱动 !
+author: tookiii
+blog_name: 千里山中
+blog_url: https://tookiii.me/
+source_url: https://tookiii.me/posts/windows-60hz-sleep-lock-debugging
+published_at: '2026-07-25'
+archived_at: '2027-01-01'
+category: 03-binary-reverse
+tags: []
+summary: 一台 300Hz 高刷屏的机械革命蛟龙 + RTX 5060，每次合盖唤醒后高刷模式表凭空蒸发只剩 60Hz，历时九天、写双计划任务竞速抓包、剥离五个伪嫌疑人、比对 EDID SHA-256，最终用一条 299Hz 自定义分辨率在应用层漂亮绕过底层驱动枚举
+  Bug
+license: 版权归原作者所有
+content_hash: sha256:acd849783522acacf41fa9cc7244a83fe0a18d3e620d6cf2c435a4a4f6cbbf40
+---
+
+> **原文标题**：合盖醒来锁死 60Hz ？九日控制变量法精彩追凶，应用层 1Hz 绝杀内核驱动 !
+> **作者 / 博客**：tookiii（[千里山中](https://tookiii.me/)）
+> **原文链接**：<https://tookiii.me/posts/windows-60hz-sleep-lock-debugging>
+> **发布日期**：2026-07-25 ｜ **归档日期**：2027-01-01
+> **版权声明**：本文归档仅用于网络安全技术学习与防原链接失效备份，版权归原作者所有。如原作者不希望被收录，请提交 Issue，我们将第一时间移除。
+
+---
+
+>_📂 知识库目录树 (46)▸
+
+>_KNOWLEDGE
+
+展开/收起
+
+[📚全部知识库索引46](/posts)
+
+🚩CTF 安全笔记41
+
+🌱入门历程9
+
+[Python 入门与 C 对比小记](/posts/from-c-to-python-first-reverse-scripts "Python 学习：和 C 对比领悟到的一点小看法和这周的进度")[IDA 刷题入门与迷宫踩坑](/posts/ida-beginner-pitfalls-and-maze-extraction "这周刷了几道入门逆向题，顺便被 IDA 插件和迷宫折腾麻了")[安卓初见、Base64、TEA 与 RC4 动调](/posts/reverse-toolbox-upx-base64-rc4-android "这周开了不少新地图：安卓初见、UPX、Base64、TEA 倒灌和 RC4 动态调试")[去符号函数识别与数独逆向](/posts/stripped-binary-function-recognition "遇到一道去符号的题被震撼到了：靠代码骨架盲认常见函数，外加一道数独逆向")[手动 Patch、E8 偏移与 IDA 快捷键](/posts/ida-patching-e8-offset-and-shortcuts "被一道难度 1 的题按着摩擦了一整周：小端序、手动 Patch 机器码和我的 IDA 快捷键表")[ISCTF 复盘：PyInstaller 与 ESP 脱壳](/posts/isctf-pyinstaller-and-esp-unpacking "打完 ISCTF 坐牢一周的小复盘：PyInstaller 解包和 ESP 定律脱壳初体验")[输入缓冲区、大整数与 Z3 入门](/posts/z3-solver-and-input-buffer-notes "寒假第一周小记：getchar 输入缓冲区、大整数转十六进制和 Z3 求解器入门")[初识栈帧、SMC 与多线程逆向](/posts/week8-stack-frame-smc-and-cpp-reverse "开始刷攻防世界难度 2 了：初识栈帧、第一次 C++ 逆向、静态拆 SMC 和多线程消元")[8086 汇编起步与 secret-galaxy](/posts/week9-8086-asm-start-and-secret-galaxy "正式开始啃 8086 汇编基础，外加 secret-galaxy-300 和三道每日杂项")
+
+🎯逆向体系13
+
+[王爽《汇编语言》内存形状与主线](/posts/wangshuang-asm-memory-shape-and-core "先把内存的形状立起来：王爽《汇编语言》整书主线与底层速查笔记")[王爽汇编（一）：内存、段与栈](/posts/wangshuang-asm-part1-memory-segments-stack "王爽《汇编语言》笔记（一）：总线、分段内存形状、栈与多段程序")[王爽汇编（二）：寻址、调用与标志位](/posts/wangshuang-asm-part2-addressing-jmp-call-flags "王爽《汇编语言》笔记（二）：灵活寻址、转移原理、CALL/RET 与标志寄存器")[王爽汇编（三）：中断、端口与定址表](/posts/wangshuang-asm-part3-interrupts-ports-bios "王爽《汇编语言》笔记（三）：中断向量表、端口 CMOS、外中断与直接定址表")[学完汇编重看调试器与断点策略](/posts/relearning-debugger-after-assembly "学完了汇编，觉得得重新认识一下调试器：寄存器、常用指令与三类断点怎么选")[SMC、脱壳修 IAT 与反调试绕过](/posts/reverse-smc-unpack-iat-antidebug "逆向进阶整理（上）：SMC 自修改代码、脱壳修 IAT 与常规反调试绕过")[SEH、Shellcode 与 VM 骨架初探](/posts/reverse-seh-shellcode-and-vm-intro "逆向进阶整理（下）：SEH 异常隐藏控制流、Shellcode 与 VM 保护骨架")[VM 虚拟机保护逆向进阶](/posts/vm-protection-reverse-deep-dive "VM 虚拟机保护逆向进阶：手写极简栈 VM、Handler 混淆与追踪分析思路")[Android 正向开发与逆向视角](/posts/android-dev-to-reverse-notes "正向写了点 Android 之后回头看逆向：三层项目骨架与踩坑整理")[C++ 反汇编笔记（上）](/posts/cpp-assembly-data-types-and-memory "C++ 反汇编笔记（上）：数据类型、启动函数、流程控制与栈帧")[C++ 反汇编（中）：数组、结构体与 x64](/posts/cpp-assembly-scope-arrays-structs-x64 "C++ 反汇编笔记（中）：变量作用域、数组寻址、结构体对齐与 x64 调用约定")[C++ 反汇编（下）：对象与虚表](/posts/cpp-assembly-oop-this-vtable "C++ 反汇编笔记（下）：对象内存布局、this 指针、构造析构与虚表")
+
+🛠️逆向实践1
+
+[NW.js 整合包卡密验证分析](/posts/nwjs-key-vault-verification-analysis "一次真实的逆向排查：Princess Synergy 整合包卡密验证层的启动链溯源")
+
+🔐密码学5
+
+[密码算法逆向识别总纲](/posts/crypto-algorithm-recognition-guide "逆向里的密码算法识别总纲：先认轮廓，再抓魔改")[AES 与 DES：分组密码原理与逆向识别](/posts/aes-des "AES 与 DES：分组密码原理与逆向识别")[RC4 / ARC4 算法原理与逆向拆解](/posts/rc4 "RC4 / ARC4 算法原理与逆向拆解")[SM4 国密分组算法整理与逆向定位](/posts/sm4 "SM4 国密分组算法整理与逆向定位")[TEA 家族：TEA / XTEA / XXTEA 原理与逆向识别](/posts/tea-family "TEA 家族：TEA / XTEA / XXTEA 原理与逆向识别")
+
+🌐Web 与杂项4
+
+[日志指纹与 SSRF 流量分析实战](/posts/week8-forensics-logs-and-ssrf-pcap "寒假每日杂项与流量分析记：Apache 浏览器指纹、Brainfuck、图片修复和 SSRF 时间盲注")[Web 安全（上）：协议与信息收集](/posts/web-security-protocols-and-recon "Web 安全入门笔记（上）：HTTP/HTTPS 协议、基础靶场技巧与信息收集")[Web 安全（下）：SQL 注入与靶场复盘](/posts/web-security-sqli-and-xway-wp "Web 安全入门笔记（下）：SQL 注入核心原理、无回显思维与 XWAY 靶场复盘")[Wireshark 与 TCP/HTTP 抓包拆解](/posts/wireshark-tcp-http-packet-analysis "Wireshark 抓包实战拆解：从 DNS 解析到 TCP 握手、HTTP 响应与四次挥手")
+
+🤖AI 安全1
+
+[玩酒馆摸到的 AI 安全与协议逆向](/posts/llm-security-from-sillytavern "玩 AI 酒馆顺手摸到的安全边界：LLM 三大漏洞、生成参数与协议逆向")
+
+🏆比赛与刷题 WP3
+
+[4.15 特长班赛 CTF Writeup](/posts/wp-2026-04-special-class-ctf "4.15 校内特长班赛 WP 复盘：逆向回老家、双网关路由分流与 Misc 杂项")[初夏五道逆向实战 WP](/posts/wp-2026-06-five-reverse-challenges "初夏五道逆向实战 WP：ez_tea、de_Shell、brainfrick、v.AppImage 与 ezaim")[长城杯 2026 RE 题解](/posts/wp-2026-12-ccb-ciscn-prelim-reverse "2026 长城杯初赛 Reverse 题解：七道逆向与一扇差点推开的迷宫门")
+
+✍️招新与命题官解4
+
+[ZYPC×ADCTF 新生赛 RE & Mobile](/posts/wp-2026-freshman-reverse-mobile "ZYPC × ADCTF 2026 新生赛 Reverse & Mobile 官解与原理讲解")[ZYPC×ADCTF 新生赛 Misc & 音频](/posts/wp-2026-freshman-misc-audio "ZYPC × ADCTF 2026 新生赛 Misc 与音频隐写官解与格式讲解")[ZYPC-SEC 2026 一面官解](/posts/wp-2026-09-lab-first-interview "ZYPC-SEC 2026 招新「一面」完整官解与知识点讲解")[ZYPC-SEC 2026 二面官解](/posts/wp-2026-10-lab-second-interview "ZYPC-SEC 2026 招新「二面」逆向三题官解与 PE 原理讲解")
+
+📚附录与速查2
+
+[逆向速查：机器码与 ASCII 表](/posts/appendix-reverse-cheatsheet-ascii-opcodes "逆向常用速查表：x86 机器码、文件魔数、脚本随手记与完整 ASCII 表")[汇编一页速查卡](/posts/appendix-8086-x86-assembly-quickref "8086 / x86 汇编一页速查卡：公式、寄存器、条件跳转与中断端口")
+
+🛠️开发与折腾5
+
+⚡建站与工程1
+
+[从零重造「千里山中」：一次推倒重来的建站、逆向与骨骼精修实录](/posts/building-senrizan-blog "从零重造「千里山中」：一次推倒重来的建站、逆向与骨骼精修实录")
+
+🎧AI 音频翻唱2
+
+[让喜多郁代开口唱歌：MSST、RVC 与 GPT-SoVITS 音频工作流折腾记](/posts/msst-rvc-gpt-sovits-audio-pipeline "让喜多郁代开口唱歌：MSST、RVC 与 GPT-SoVITS 音频工作流折腾记")[把 56.5GB 翻唱工作室搬上云端：Colab GPU 踩坑、波形破案与跨代 PK Seed-VC 实录](/posts/colab-cloud-rvc-msst-seedvc-debugging "把 56.5GB 翻唱工作室搬上云端：Colab GPU 踩坑、波形破案与跨代 PK Seed-VC 实录")
+
+✨AI Agent & Bot1
+
+[养一只会看气氛的「强化版喜多郁代」：我的 QQ AI Bot 半年架构演进记](/posts/qq-ai-bot-kita-evolution "养一只会看气氛的「强化版喜多郁代」：我的 QQ AI Bot 半年架构演进记")
+
+🔧系统与驱动排障1
+
+[合盖醒来锁死 60Hz ？九日控制变量法精彩追凶，应用层 1Hz 绝杀内核驱动 !](/posts/windows-60hz-sleep-lock-debugging "合盖醒来锁死 60Hz ？九日控制变量法精彩追凶，应用层 1Hz 绝杀内核驱动 !")
+
+>_📑 本篇目录 (15)▸
+
+- [案发现场与硬件基线](#案发现场与硬件基线)
+- [第一幕：撕开表象，先毙掉三个“长得最像凶手”的替罪羊](#第一幕撕开表象先毙掉三个长得最像凶手的替罪羊)
+- [嫌疑人 1：机械革命控制中心偷偷锁了 60Hz？](#嫌疑人-1机械革命控制中心偷偷锁了-60hz)
+- [嫌疑人 2：虚拟显示驱动污染拓扑 + 旧 Studio 驱动残留？](#嫌疑人-2虚拟显示驱动污染拓扑--旧-studio-驱动残留)
+- [嫌疑人 3：Modern Standby（S0 低电量待机）的锅，改真休眠就行？](#嫌疑人-3modern-standbys0-低电量待机的锅改真休眠就行)
+- [关键止血突破：两行 pnputil 划清病灶边界](#关键止血突破两行-pnputil-划清病灶边界)
+- [第二幕：SleepStudy 拆包与一场顶级的控制变量实验！](#第二幕sleepstudy-拆包与一场顶级的控制变量实验)
+- [第三幕：双任务竞速抓活口，一串 SHA-256 彻底掀翻底牌](#第三幕双任务竞速抓活口一串-sha-256-彻底掀翻底牌)
+- [第四幕：真的已经……穷途末路了吗？用 1Hz 在应用层绝杀内核层 Bug！](#第四幕真的已经穷途末路了吗用-1hz-在应用层绝杀内核层-bug)
+- [破局：应用层 1Hz 的顶级博弈](#破局应用层-1hz-的顶级博弈)
+- [终章：给同样中招的难友一份实操急救包](#终章给同样中招的难友一份实操急救包)
+- [第一步：先区分是“被切成了 60”，还是“高刷模式表丢了”](#第一步先区分是被切成了-60还是高刷模式表丢了)
+- [第二步：首选零副作用方案——最大刷新率 - 1Hz 自定义分辨率](#第二步首选零副作用方案最大刷新率---1hz-自定义分辨率)
+- [第三步：兜底方案——如果无法建自定义分辨率，用计划任务按需软重启显卡](#第三步兜底方案如果无法建自定义分辨率用计划任务按需软重启显卡)
+- [侧身西望长咨嗟啊](#侧身西望长咨嗟啊)
+[← POSTS](/posts)/[🛠️开发与折腾](/posts?cat=dev)/[🔧系统与驱动排障](/posts?cat=dev%2Fdebug)
+
+![合盖醒来锁死 60Hz ？九日控制变量法精彩追凶，应用层 1Hz 绝杀内核驱动 !](./images/01.webp)
+
+开发与折腾 / 系统与驱动排障·2026-07-25·约 30 分钟阅读
+
+一台 300Hz 高刷屏的机械革命蛟龙 + RTX 5060，每次合盖唤醒后高刷模式表凭空蒸发只剩 60Hz，历时九天、写双计划任务竞速抓包、剥离五个伪嫌疑人、比对 EDID SHA-256，最终用一条 299Hz 自定义分辨率在应用层漂亮绕过底层驱动枚举 Bug
+
+[#Windows](/posts?tag=Windows)[#调试](/posts?tag=%E8%B0%83%E8%AF%95)
+
+话说事情是这样的，前几天我发现我花大价钱置办的 2.5K 300Hz 高刷屏的笔记本每次合上盖子放一会儿之后再按电源键唤醒就会狠狠把我恶搞到，只见鼠标指针在桌面上拖出一串肉眼可见的残影，看得我浑身难受——点开高级显示器设置一看，原本的 `240 Hz` 和 `300 Hz` 凭空蒸发，下拉菜单里光秃秃只剩一个 **`60 Hz`**，只能整机重启或者重装驱动才能救回来，而且合个盖过几小时照样复发……
+
+~~机革ntm…我就知道我早晚会中招的~~
+
+没事啊，不是都说网上的十几年前的贴吧老哥啥都能解决吗？那我上网一搜不就完了，诶！确实有一大堆同样中招的难友在发帖求助，但底下的回答几乎清一色是复读机三件套：“重装显卡驱动”“DDU 清一下”“把省电模式/离电降刷关了”，她喵的有用我还来查甚么？？？
+
+行，既然全网没人给出真正靠谱的答案，那干脆自己把这只躲在 Windows 和显卡驱动底层的鬼揪出来，从 7 月中旬第一次爆发到 7 月 25 日晚上彻底破局，我拉上 Codex 当自动化排障工具人（负责写 PowerShell 探针、扒注册表和事件通道、拆睡眠诊断报告），自己负责提假设、设计控制变量实验、合盖蹲点复现——整整追查了九天，排掉了五个看起来像极了真凶的替罪羊，最后靠着一个极其离谱但优雅到极致的思路，**用 1Hz 之差，在应用层绝杀了内核驱动层的枚举 Bug**
+
+**为之四顾！为之踌躇满志！善键盘而藏之！**
+
+现在，我把这场九天捉虫记完整记下来，既是给自己留档爽一爽，也希望能帮到后面搜到这篇文章的朋友们
+
+---
+
+## 案发现场与硬件基线
+
+那么首先呢，把出事的环境摆在桌面上，方便同款机型或同代显卡对照：
+
+| 组件 | 具体规格 / 版本 |
+| --- | --- |
+| 机型与主板 | 机械革命蛟龙 16 Pro（`JIAOLONG Series-X6xR55xK-B2`） |
+| BIOS | `N.1.16MRO14`（`2025-06-06`） |
+| 操作系统 | Windows 11 `25H2`（Build `26200`） |
+| 显卡拓扑 | **独显直连（dGPU Direct）**，内屏直接挂在 `NVIDIA GeForce RTX 5060 Laptop GPU` 下（核显为 `AMD Radeon 610M`） |
+| 驱动状态 | 事发前在 `7 月 10 日` 从 Game Ready 切过一次 NVIDIA Studio 驱动，随后 DDU 清理并换回 Game Ready `610.74`（`32.0.16.1074` / `oem92.inf`），问题依旧 |
+| 内屏面板 | 京东方 `BOE0D55 / NE160QDM-NZL`（原生 `2560×1600 @ 300Hz`，eDP 1.4 HBR3） |
+
+现象很稳定，也很阴间：**冷启动和重启后 100% 正常（`60 / 240 / 300 Hz` 全在），只要合盖放一段时间再唤醒，高刷选项直接从系统里消失，只剩 `60 Hz` 焊死在脸上**
+
+---
+
+## 第一幕：撕开表象，先毙掉三个“长得最像凶手”的替罪羊
+
+排查这种系统玄学，最忌讳一上来就凭感觉瞎重装，7 月 17 日晚上开局，我先让 Codex 做了一轮纯只读体检——把显卡枚举、显示器 EDID、电源方案、驱动包残留、OEM 控制中心日志全拉出来摊平看
+
+这一看，立刻先否掉了一个最常见的误区：**这不是游戏帧率上限，也不是谁偷偷把系统设置从 300Hz 改成了 60Hz**
+
+我们在机械革命控制中心目录里翻出了它底层管显示刷新率的命令行工具 `displayUtil.exe`（哦~？控制中心日志里给它起的包装方法名竟然叫 `LaunchVampireHunterD`，一股微妙的中二味），在锁帧现场直接跑一次查询：
+
+```json
+{
+  "monitor": "NE160QDM-NZL",
+  "is_internal": true,
+  "active signal refresh rate": "60.00 Hz",
+  "variable refresh rate": "unsupported",
+  "refresh rates": [[0, "60.00 Hz"]]
+}
+```
+
+Windows 原生 `EnumDisplaySettings` 返回的同样光秃秃只有一条 `2560x1600 @ 60Hz`，也就是说，**不是高刷被切走了，而是操作系统和上层软件根本“看不见” 240Hz 和 300Hz 这两个模式了**——模式表本身退化成了 60Hz-only
+
+顺着这条线索，现场一下子跳出来三个嫌疑拉满的目标：
+
+### 嫌疑人 1：机械革命控制中心偷偷锁了 60Hz？
+
+一打开它的配置文件 `GPUPowerSavingSettings.json`，里面赫然写着 `"currentHZ": 60`、`"currentHZList": ["60"]`，而且在唤醒瞬间日志里狂刷 `SystemEvents_DisplaySettingsChanged`，一开始我差点直接定罪，但把 `C:\ProgramData\ControlCenter` 当天的完整日志翻到底一看——反转了：唤醒点附近控制中心**只调用了 `displayUtil get`，压根没有调用过一次 `set --refresh-rate` 或 `GPU_HZSETTING`**，它不是凶手，它只是个在显示模式崩掉后被动去查了一遍、顺手把坏结果写进缓存的倒霉受害者
+
+**嘛，果然没那么好解决**
+
+### 嫌疑人 2：虚拟显示驱动污染拓扑 + 旧 Studio 驱动残留？
+
+设备管理器展开隐藏设备后，现场看着确实挺脏：
+
+- 活动设备里挂着向日葵虚拟显示驱动 `OrayIddDriver Device`（`oem78.inf`），系统日志里还伴随 `WUDFRd` 加载失败；
+- 隐藏设备里躺着一个 `vvd Device`（`oem89.inf`）和一个挂在 AMD 路径下的旧内屏幽灵实例；
+- DriverStore 里除了当前绑定的 `oem92.inf`（Game Ready `610.74`），还残留着 Studio 旧包 `oem51.inf`（`nvtfsi.inf`）和旧版 GRD `oem90.inf`
+
+更诱人的是，我们顺手解析了注册表里的内屏 EDID：
+
+- **基础 EDID（Block 0）** 的第一条详细时序（DTD）写的是 `2560×1600 @ 60Hz`，而 `240Hz / 300Hz` 这种高刷时序藏在后面的 **扩展块（Extension Block）** 里；
+- 活动内屏（NVIDIA 路径 `ACPI(...EDP1)`）读出 512 字节 EDID，而 AMD 幽灵内屏是 640 字节
+
+到这里我一开始以为破案就在眼前了：十有八九是虚拟显示驱动和残留包把唤醒后的显示拓扑/EDID 重建搅乱了！
+
+7 月 18 日早上我先把向日葵禁用、卸掉幽灵设备重启——当时还冒出一个极具迷惑性的烟雾弹：重启进桌面后居然先停在 60Hz，但下拉菜单里 **`300Hz` 回来了，能手动调回去**！我当时还挺激动，心想有门儿，结果当天合盖放了一白天，晚上 22:26 打开盖子一看：**又锁死了，模式表再次只剩 `60.00 Hz`**
+
+当晚索性一不做二不休，直接用 `pnputil` 把那四个未绑定的残留驱动包（`oem78/89/51/90.inf`）清得干干净净，验证 `Win32_VideoController` 只剩干净的 AMD 610M + NVIDIA RTX 5060，结果第三天晚上（7 月 19 日）照样准时复发
+
+**嫌疑人 2，排除**
+
+### 嫌疑人 3：Modern Standby（S0 低电量待机）的锅，改真休眠就行？
+
+翻 `powercfg /a` 时，机器只支持 `S0 低电量待机`，不支持传统 S3 睡眠，很容易让人顺手把锅扣给臭名昭著的 Modern Standby，给出“开启 Hibernate、把合盖动作改成休眠”的常规方案
+
+但这条路在我这里直接被亲身经历否决了：**我之前合盖设置的就是真休眠，一样锁 60Hz！** 甚至是我自己怀疑休眠恢复读写有问题，才在找 Codex 前一天晚上手动把休眠关掉换 S0 测的——结果休眠和 S0 待机一个都没跑掉
+
+**nmd居然还不对，哈哈哈哈哈哈哈，ok，小病毒，你成功地激怒了，一头迪克！！！！**
+
+---
+
+## 关键止血突破：两行 `pnputil` 划清病灶边界
+
+虽然前三个嫌疑人都洗清了，我也是非常不服输地撂下了狠话，但 7 月 18 日晚仍**锁死在坠入 60Hz 的无解残局**
+
+至此，当前论坛上常见的症结已经悉数用尽，情况，似乎陷入了僵局
+
+正当我一筹莫展之际……我忽然垂死病中惊坐起！！
+
+非常关键的分层重启实验神兵天降！——不重启整机，从最轻的显示设备往底层一层层软重启：
+
+1. **第一层：只重启内屏监视器 PnP 设备**
+
+   ```powershell
+   pnputil /restart-device "DISPLAY\BOE0D55\<instance-id>"
+   ```
+
+   结果：**纹丝不动**，面板枚举还是光秃秃一个 `60.00 Hz`，（后面 7 月 21 日我们还专门复测过连续两次重启 Monitor 设备，依然全军覆没）
+2. **第二层：软重启 NVIDIA 显示适配器**
+
+   ```powershell
+   pnputil /restart-device "PCI\VEN_10DE&DEV_2D19&..."
+   ```
+
+   屏幕黑了两秒再亮起来，马上跑 `displayUtil get --json`：
+
+   ```json
+   {
+     "monitor": "NE160QDM-NZL",
+     "is_internal": true,
+     "active signal refresh rate": "300.00 Hz",
+     "refresh rates": [[0, "60.00 Hz"], [1, "240.00 Hz"], [2, "300.00 Hz"]]
+   }
+   ```
+
+   **秒回 300Hz！**
+
+这一步直接把问题从“屏幕/线缆/系统设置”精确切到了 **NVIDIA 显示适配器（WDDM Display Miniport / 显示输出链）的唤醒恢复状态！**
+
+为了先不用每天手动重启，我让 Codex 写了个保守的自动恢复脚本 `Fix-InternalDisplayRefresh.ps1`，挂成高权限计划任务 `CodexDisplayRefreshRecovery`，监听唤醒事件（`Kernel-Power 507` / `Power-Troubleshooter 1`）：平时是 300Hz 就直接退出，只有检测到模式表真丢了，才触发一次显卡软重启，（中途还踩了个让人哭笑不得的 Windows PowerShell 5.1 编码坑：UTF-8 无 BOM 脚本里硬编码的中文路径 `机械革命控制中心` 被读成了 `鏈烘闈╁懡鎺у埗涓績`，后来改成动态扫描 `displayUtil.exe` 全 ASCII 才彻底稳住）
+
+7 月 19 日晚上第三天复发时，计划任务果然在十几秒内闪一下屏，直接把 300Hz 救回来了
+
+但我没打算停在这里，自动重启显卡终究是个会闪屏、可能打断后台 GPU 任务的止血带
+
+**我会把真凶查到底！彻底修好！揪出这个阴暗的cs！顺便把完整排查写成文章帮别人！！！（红温ing）**
+
+---
+
+## 第二幕：SleepStudy 拆包与一场顶级的控制变量实验！
+
+7 月 19 日晚上，我拉出 Windows 的现代待机诊断报告（`powercfg /sleepstudy`），把 HTML 里嵌着的 `LocalSprData` 数据拆出来按时间戳一排，居然撞见了一个让我后背一凉的巧合——**连续两天，合盖长待机都不是一口气睡到晚上的：**
+
+```
+[7 月 19 日时间线]
+12:13  Lid 合盖进入 Modern Standby
+17:06  被 PDC Task Client: Maintenance Scheduler 无人唤醒（仅亮后台 3 秒，未点亮屏幕）
+17:06  再次回到 Modern Standby
+21:15  我按电源键唤醒（显示器上电耗时 1337ms） -> 模式表瞬间变成 [60.00 Hz]
+```
+
+7 月 20 日上午复现时，我们刚给恢复脚本加上了“小黑盒”快照（`Write-IncidentSnapshot`，坏态触发前先留一份 10KB 的系统/显卡/控制中心日志切片），抓到的时间线更邪门：
+
+- `03:07` 进入待机；
+- `10:42 ~ 10:45` Windows 自动维护多次唤醒/重睡——**但这期间脚本自检时，内屏依然是 `300Hz`！**
+- `10:55:02` 我按电源键真正点亮屏幕；
+- `10:55:18` 模式表崩成 60Hz-only！
+
+这长得也太像“自动维护中途唤醒把 S0 状态弄歪了，导致下一次人工点亮屏幕时显卡枚举翻车”了吧？！
+
+捏嘿~难道说……？
+
+咳咳……但排障最怕把“相关性”当“因果性”，我决定做一次**严格的单变量对照实验**：
+
+- 备份注册表，写入 `MaintenanceDisabled = 1` 临时禁用 Windows 自动维护；
+- 怕自己忘改回来把系统折腾坏，还特意上了双保险：写好回滚脚本，外加一个 24 小时后自动恢复原状的定时计划任务
+
+结果当晚 `19:48`，检验时刻到了——**确认 `MaintenanceDisabled = 1` 生效，事件日志里零维护任务参与，我按电源键唤醒，照样精准复现 60Hz-only！**
+
+立刻把自动维护还原回原状，**嫌疑人 4（Windows 自动维护），干脆利落排除**
+
+此时还有个经典验证分支摆在面前：把独显直连切成混合显卡模式（MS Hybrid），让 AMD 核显接管内屏做对照，我直接否决了把它当长期方案的可能——之前实测过，切混合模式玩《严阵以待》帧率直接从 `100 FPS` 腰斩掉到 `45 FPS`（性能白白损失一半多），本来配置就不算富裕，为了绕一个唤醒 Bug 砍掉一半帧率，绝对不能忍（简直像我向这个 bug 低头了一样……爱音生气.jpg）
+
+*(补充一个底层背景：`eDP 1.4a/1.4b HBR3` 链路带宽 25.92 Gbps 要推满 `2560×1600@300Hz` 必须依赖 **DSC 显示流压缩**，而 DSC 模式协商正是 50 系显卡唤醒后高刷表蒸发的常见导火索)*
+
+---
+
+## 第三幕：双任务竞速抓活口，一串 SHA-256 彻底掀翻底牌
+
+7 月 20 日深夜，既然外部嫌疑人快被扫空了，那就把显微镜架到内核与驱动接口上，看看**坏态发生的那几十秒里，系统底层到底丢了什么、什么又没丢**
+
+我们把之前的单脚本改造成了**“法医 + 救火队”双计划任务竞速架构**：
+
+- **法医（`CodexDisplayRefreshMonitor`）**：纯只读、绝不重启显卡，在 `Kernel-Power 507` 唤醒后 **2 秒**立刻抢跑，每 2 秒轮询一次，持续记录 WMI 刷新率、`displayUtil get --json` 完整模式表、注册表内屏 EDID 原文及 **SHA-256 哈希**、Monitor WMI 接口状态以及 `nvidia-smi` 输出，全部落盘 `samples.jsonl`
+- **救火队（`CodexDisplayRefreshRecovery`）**：刻意把触发延迟拉长到 **30 秒**，给法医留足近半分钟的纯净坏态取证窗口，抓完活口再动手把 300Hz 救回来
+
+核心的 EDID 哈希与状态采集逻辑大概长这样：
+
+```powershell
+# 读取活动内屏注册表 EDID 并计算 SHA-256，校验坏态与正常态是否字节级一致
+$edidBytes = (Get-ItemProperty -Path $regPath -Name 'EDID' -ErrorAction SilentlyContinue).EDID
+$edidHash = if ($edidBytes) {
+  $sha = [System.Security.Cryptography.SHA256]::Create()
+  try { -join ($sha.ComputeHash($edidBytes) | ForEach-Object { $_.ToString('x2') }) }
+  finally { $sha.Dispose() }
+} else { $null }
+
+# 同步采集 displayUtil 模式表、WMI 刷新率、nvidia-smi 与 Monitor WMI 能力
+$du = (& $DisplayUtil get --json 2>&1 | Out-String).Trim() | ConvertFrom-Json
+$smi = (& $NvidiaSmi --query-gpu=name,driver_version,vbios_version,display_active --format=csv,noheader 2>&1 | Out-String).Trim()
+```
+
+7 月 21 日一天之内，这套探针连续抓到了两次对比样本——**直接把牌山掀了个底朝天！**：
+
+| 观测维度 | 正常态（`07-20 23:10` / 恢复后） | 坏态样本 A（`07-21 08:59:01`） | 坏态样本 B（`07-21 16:20:20~48` 连续半分钟） |
+| --- | --- | --- | --- |
+| WMI 当前刷新率 | `300 Hz` | `60 Hz` | `60 Hz` |
+| `displayUtil` 模式表 | `[60.00, 240.00, 300.00 Hz]` | 仅 `[60.00 Hz]` | 仅 `[60.00 Hz]` |
+| PnP 显卡设备状态 | `OK`（Problem=0） | **`OK`**（表面完全正常） | **`OK`**（表面完全正常） |
+| `nvidia-smi` / NVML | 正常（`610.74` / Display Active） | **报错：无法与 NVIDIA driver 通信** | **正常**（`610.74` / Display Active） |
+| Monitor WMI 接口 | 正常读出 `NE160QDM-NZL` | 报 **“不支持”** | **正常**读出面板信息 |
+| **注册表 EDID SHA-256** | `78652ea0951f73d6...3db5622`（512B） | **`78652ea0951f73d6...3db5622`**（完全一致） | **`78652ea0951f73d6...3db5622`**（完全一致） |
+
+请停下来欣赏这组数据里的两个暴击：
+
+1. **EDID 哈希从头到尾一个 bit 都没变！** 无论是坏态还是 300Hz 正常态，注册表里缓存的 512 字节内屏 EDID 的 SHA-256 都是 `78652ea0951f73d61628fe844dfe61cec4071d39583584f15a9242b8f3db5622`，这就排除了“系统注册表里的 EDID 缓存数据被改写/损坏”（注：仍不能单凭此条排除唤醒瞬间物理 AUX/DDC 重读失败）
+2. **两次坏态的对比，反倒把病灶精度提高了一个量级**，早上 08:59 那次，坏态时连 `nvidia-smi` 都和驱动失联、Monitor WMI 罢工，像整个显示栈半挂了；可下午 16:20 连续抓取半分钟的样本证明，`nvidia-smi` 和 Monitor WMI 哪怕全部活着，驱动交给 Windows 的**内屏刷新率模式表照样退化成 60Hz-only**，而且系统事件里没有任何 `nvlddmkm` 崩溃或 WHEA 硬件报错——这是一场**极其隐蔽的静默模式枚举丢失**
+
+> **一个差点把我吓出心脏病的小插曲**：7 月 21 日上午我打了一把 CS2，画面突然变得一顿一顿的，心里瞬间咯噔一下：“坏了，不会是这几天反复重启显卡把硬件折腾出内伤了吧？！”
+> 赶紧让 Codex 查 09:35 前后的日志——显卡温度 61°C、零驱动崩溃、零恢复脚本触发，结果一扒机械革命控制中心日志，笑出声：09:37 它不知道哪根筋搭错了，连切了几次性能档，顺手调用 `SetGpuWhisperModeStatus true` 把 **NVIDIA Whisper Mode** 打开了，并疯狂写入 `WhisperModeMinFps_QUIETER: 30`……合着不是显卡伤了，是控制中心贴心地帮我给 CS2 锁了 30 帧静音省电，虚惊一场！
+
+最后，顺着我“7 月 10 日切 Studio 驱动后开始出事”的回忆，我们翻 NVIDIA 安装日志复原了精确的驱动切换史：
+
+- `2026-07-06`：Game Ready `610.62`（`grd` / `nvtfi.inf`）
+- `2026-07-10`：切换为 Studio `610.62`（`crd` / `nvtfsi.inf`，同底包号不同通道 INF）
+- `2026-07-11`：换回 Game Ready `610.74`（`grd` / `nvtfi.inf`）
+
+为了验证是不是 `610.74` 单版本翻车，7 月 22~24 日我亲手回退回了 `610.62`（`oem89.inf`），结果 7 月 23 日 `14:59` 和 `23:20`，**照样精准复现**，与此同时我们也查到了公开社区里几乎一模一样的同类案例：Windows 11 25H2 + RTX 5060 Laptop，从某批 59x/61x 驱动分支开始，合盖唤醒后原生高刷模式表直接消失，只剩 60Hz
+
+到这里，五个嫌疑人全部清零，真相彻底钉死：
+**硬件没坏，屏幕没坏，EDID 没坏，这是 Windows 11 25H2 + RTX 5060 独显直连 + Modern Standby 唤醒时，NVIDIA 内核/显示驱动栈在恢复阶段把内屏原生高刷模式表（EDID 扩展块时序）静默枚举丢了的底层 Bug**
+
+---
+
+## 第四幕：真的已经……穷途末路了吗？用 1Hz 在应用层绝杀内核层 Bug！
+
+走到 7 月 24 日晚上，看着回退 `610.62` 后照样复发的日志，我其实都有点泄气了，顺口跟 Codex 说“没招了的话就把高频监控日志关了吧”
+
+震惊瘫坐椅子上双手无力地搭在扶手两侧面如死灰——————
+
+按常规逻辑看，前面确实像一堵死墙：
+
+- NVIDIA 驱动是闭源内核模块，我改不了 `nvlddmkm` 的 resume 代码；
+- 切混合显卡掉一半多帧率（100→45 FPS），绝对不干；
+- 自动重启显卡脚本虽然有效（此时已把延迟改成 `PT0S`、移除无效的 Monitor 重启、关掉大快照），但每次唤醒要黑屏闪两秒，万一挂着 GPU 程序还会被打断，总觉得差一口气
+
+我已经……没招了……
+
+……
+
+……
+
+……
+
+等等……
+
+**真的无路可走了吗？**
+
+耳内惊雷振响之间，我的眼前灵光闪现——
+
+银瓶乍破水浆迸，铁骑突出刀枪鸣！！！
+
+把这九天拿到的所有证据重新串成一条规则链，突然就冒出一个极度逆向思维的切入点：
+
+1. 坏态下真正丢掉的东西，是**驱动从内屏原生 EDID 扩展块里枚举出来的那两条原生高刷模式（`240Hz` 和 `300Hz`）**；
+2. 屏幕物理链路（eDP 1.4 HBR3）和像素时钟带宽本身压根没坏；
+3. 那么在 Windows 显示架构里，除了“驱动程序自动枚举原生 EDID”之外，**还有哪条路径能往可用模式表里塞进一条高刷模式？**
+
+**NVIDIA 控制面板的「自定义分辨率」！**
+
+自定义分辨率不是唤醒时临时从面板 EDID 扩展块里现算出来的，而是**持久化写在 NVIDIA 用户/驱动配置表里的额外模式项**，如果唤醒时驱动只把“原生枚举出的高刷”弄丢了，那我亲手塞进配置表里的自定义模式，会不会像打了一根钢钉一样，稳稳钉在模式表里不掉？！
+
+说干就干，7 月 24 日晚 22:42，打开 **NVIDIA 控制面板 → 显示 → 更改分辨率 → 自定义 → 创建自定义分辨率**，老老实实填上原厂规格：
+
+- 水平像素：`2560`，垂直扫描线：`1600`
+- 刷新率：**`300 Hz`**
+- 扫描类型：`逐行`，色彩深度：`32 bpp`
+- 计时标准：`自动`（像素时钟约 `1387.2000 MHz`，前后沿和同步极性全不动）
+
+点下“测试”——结果弹窗直接把我拦在门外：**“自定义分辨率重复存在”**
+
+原来系统当前正处于 300Hz 正常态，NVIDIA 认为模式表里已经有一条一模一样的 `2560×1600 @ 300Hz` 原生模式，拒绝让你建重复项
+
+盯着那个 `300`，我脑子里灵光一闪，随口抛出了整场九日捉虫记里最神来的一笔：
+
+> **“重复存在了，要不要改成 `299Hz`？”**
+
+就改一个数字：`300` → **`299`**，其余全部保持自动，点下「测试」——
+
+屏幕闪烁……
+
+屏幕熄灭…………
+
+**屏幕稳稳点亮！！！**
+
+没黑没花！立刻保存、勾选、应用，把桌面刷新率切到自定义的 **`2560×1600 @ 299Hz`**
+
+为了验证这招是不是切实可以绕过bug，7 月 25 日下午，我让 Codex 把之前挂在任务计划程序里的 `CodexDisplayRefreshRecovery`（自动重启显卡）和 `CodexDisplayRefreshMonitor`（高频监控）**全部注销关闭**，没有任何后台进程，没有任何自动重启显卡，纯裸奔合盖待机，等命运宣判
+
+7 月 25 日晚上 `21:55`，打开盖子、按下电源键
+
+激动的心,颤抖的手,奔腾的血液我涕泗横流!
+
+亮屏的瞬间我立刻拉动了鼠标-------流畅!!!
+
+立刻点开 Windows 高级显示器设置确认到底是不是这次运气好没掉所以是300Hz
+
+惊天捷报闪耀在我的面前 , 面板原生的 `240 Hz` 和 `300 Hz` 又一次凭空蒸发
+
+**但是！刷新率下拉框里不再是光秃秃的 `60 Hz`，而是稳稳挂着两行字：`60 Hz` 和 `299 Hz`！而且屏幕依然丝滑地跑在 `299 Hz` 上，黑屏没有，卡顿没有，重启更不需要！**
+
+**单兵破局！一击制胜！兵来将挡！水来土掩！**
+
+那一刻是真的差点从椅子上跳起来：
+
+> “我靠，真的有用！现在复现之后变成剩下 60Hz 和 299Hz 了，太好了！”
+
+从原理上回头看，这一击帅得让人头皮发麻：
+
+```
+[唤醒后的原生路径]  eDP 唤醒 -> NVIDIA 内核驱动静默丢弃原生 EDID 扩展块高刷 -> 240Hz / 300Hz 消失，仅剩基础块 60Hz
+[我们的应用层绕过]  NVIDIA 控制面板自定义模式表（持久化配置） -> 2560×1600 @ 299Hz 避开原生冲突 -> 唤醒后模式表幸存 [60Hz, 299Hz]
+```
+
+不切混合模式（保住满血独显直连帧率）、不靠常驻脚本（零黑屏打断、零后台资源）、不盲目刷 BIOS 赌命，**仅仅牺牲肉眼完全无法感知的 1Hz，在应用层给内核驱动层的 Bug 打了一记教科书级别的绕过绝杀！**
+
+## 破局：应用层 1Hz 的顶级博弈
+
+**哈哈哈哈哈哈哈哈哈哈哈哈哈哈，这就是，一头真正的迪克！！的顶级博弈！！！！！！**
+
+---
+
+## 终章：给同样中招的难友一份实操急救包
+
+如果你也遇到了“高刷笔记本合盖/睡眠唤醒后锁死 60Hz，重启才能好”的阴间问题，别急着反复 DDU 重装系统，按下面三步排查就能省下我这九天的弯路：
+
+### 第一步：先区分是“被切成了 60”，还是“高刷模式表丢了”
+
+唤醒锁 60Hz 时，先点开 `设置 → 系统 → 屏幕 → 高级显示器设置 → 选择刷新率`：
+
+- 如果下拉框里 **还有 165/240/300Hz，只是当前被切成了 60Hz**：那多半是 OEM 控制中心（如离电降刷 `DC_HZ`）或 Windows 动态刷新率改的，去控制中心关掉对应省电策略即可
+- 如果下拉框里 **只剩 60Hz 一个选项，高刷凭空消失**，且重启后恢复：恭喜，你踩中了同款底层显示模式枚举丢失 Bug
+
+### 第二步：首选零副作用方案——`最大刷新率 - 1Hz` 自定义分辨率
+
+前提是你的内屏当前处于**独显直连**（NVIDIA 控制面板里有「显示 → 更改分辨率」菜单）：
+
+1. 重启一次，先回到正常高刷状态；
+2. 打开 **NVIDIA 控制面板 → 显示 → 更改分辨率 → 点击「自定义…」**；
+3. 勾选「启用显示器未公开的分辨率」，点击「创建自定义分辨率」；
+4. 分辨率填面板原生值（如 `2560 × 1600`），**刷新率填 `原生最高刷 - 1`**（例如 300Hz 填 **`299`**，240Hz 填 **`239`**，165Hz 填 **`164`**），计时标准保持「自动」不要乱改时序参数；
+5. 点击「测试」（万一黑屏不要乱按，等 15 秒会自动回退）→ 保存 → 在分辨率列表里选中这条自定义模式并应用
+
+之后照常合盖测试，只要唤醒后列表里依然稳稳保留着 `299Hz`（或你的 `N-1 Hz`），就大功告成了
+
+### 第三步：兜底方案——如果无法建自定义分辨率，用计划任务按需软重启显卡
+
+如果某些机型在混合模式下没有自定义分辨率入口，又实在不想每次整机重启，可以用下面的最小 PowerShell 思路挂到 Windows 任务计划程序里，触发器绑定系统日志事件 `Microsoft-Windows-Kernel-Power` 的 Event ID `507`（退出 Modern Standby）和 `Microsoft-Windows-Power-Troubleshooter` 的 Event ID `1`（睡眠恢复），以最高权限运行：
+
+```powershell
+# 1. 先查你的 NVIDIA 显示适配器实例 ID（在管理员 PowerShell 中运行一次记录下来）
+Get-PnpDevice -Class Display | Where-Object { $_.FriendlyName -match 'NVIDIA' } | Select-Object FriendlyName, InstanceId
+
+# 2. 唤醒触发脚本核心逻辑（仅在当前刷新率有效且低于 MinHz 时才动手，避免 $null 误判）
+param(
+  [int]$Width = 2560,
+  [int]$Height = 1600,
+  [int]$MinHz = 120,
+  [string]$InstanceId = "<替换为你的 NVIDIA Display InstanceId>"
+)
+
+$video = Get-CimInstance Win32_VideoController |
+  Where-Object {
+    $_.CurrentHorizontalResolution -eq $Width -and
+    $_.CurrentVerticalResolution -eq $Height -and
+    $null -ne $_.CurrentRefreshRate -and
+    [int]$_.CurrentRefreshRate -gt 0
+  } | Select-Object -First 1
+
+if ($video -and [int]$video.CurrentRefreshRate -lt $MinHz) {
+  pnputil /restart-device $InstanceId
+}
+```
+
+*(注：`Win32_VideoController` 的刷新率读数偶尔会滞后，若追求最严谨的实时校验，建议改调 Win32 API `EnumDisplaySettings`)*
+
+这个方案不会损伤硬件，只是等效于在设备管理器里“禁用再启用显卡”，唯一代价是坏态触发时屏幕会黑闪两秒，适合作为自定义分辨率不可用时的自动止血带
+
+---
+
+## 侧身西望长咨嗟啊
+
+写完这篇博客，呼出一口浊气，荡气回肠，余韵徐歇
+
+复盘这九天，最让我上头的甚至不是最后拿回高刷的那一下，而是中间**一点点把模糊的“电脑抽风了”拆解成确定性系统规则**的过程：
+
+从怀疑 Studio 驱动、怀疑控制中心、清理虚拟显示、拆 `SleepStudy` JSON 甚至给 Windows 自动维护做双保险控制变量实验，再到写双计划任务竞速抓包、盯着那一串一字不差的 EDID SHA-256 彻底推翻“EDID 损坏”假说——每一次走弯路都没有白走，因为每一条被证伪的支线，都在帮我把真正的问题逼进死角
+
+直到退无可退的时候才发现，既然绕不开内核驱动那堵闭源高墙，那就退回应用层，用 **1Hz** 在墙边悄悄凿出一道只属于自己的后门
+
+**游戏结束，Tooki, win!!!**
+
+[← PREV
+
+养一只会看气氛的「强化版喜多郁代」：我的 QQ AI Bot 半年架构演进记](/posts/qq-ai-bot-kita-evolution)
+
+## >_RELATED NOTES
+
+[AI 音频翻唱12-16
+
+把 56.5GB 翻唱工作室搬上云端：Colab GPU 踩坑、波形破案与跨代 PK Seed-VC 实录
+
+#调试](/posts/colab-cloud-rvc-msst-seedvc-debugging "把 56.5GB 翻唱工作室搬上云端：Colab GPU 踩坑、波形破案与跨代 PK Seed-VC 实录")[附录与速查04-16
+
+汇编一页速查卡
+
+#调试](/posts/appendix-8086-x86-assembly-quickref "8086 / x86 汇编一页速查卡：公式、寄存器、条件跳转与中断端口")[比赛与刷题 WP04-15
+
+4.15 特长班赛 CTF Writeup
+
+#Windows](/posts/wp-2026-04-special-class-ctf "4.15 校内特长班赛 WP 复盘：逆向回老家、双网关路由分流与 Misc 杂项")
+
+## >_COMMENTS
