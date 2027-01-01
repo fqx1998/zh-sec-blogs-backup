@@ -9,9 +9,9 @@
 ## 收录概览
 
 <!-- STATS:START -->
-- **已归档文章**：12543 篇
-- **已收录独立博主**：320 位
-- **覆盖技术标签**：3716 个
+- **已归档文章**：12713 篇
+- **已收录独立博主**：469 位
+- **覆盖技术标签**：3844 个
 - **索引更新时间**：2027-01-02
 <!-- STATS:END -->
 
@@ -33,28 +33,28 @@
 
 | 分类目录 | 安全领域 | 收录篇数 | 覆盖范围 |
 | :--- | :--- | :---: | :--- |
-| [`01-web-security`](articles/01-web-security/) | Web 安全 | 1561 | 通用 Web 漏洞原理、Java/PHP/Python/Node 安全、反序列化利用链、WAF 绕过、内存马 |
-| [`02-redteam-intranet`](articles/02-redteam-intranet/) | 红队与内网渗透 | 803 | AD 域渗透、ATT&CK 攻击技术、Metasploit、横向移动、权限维持、免杀 Bypass AV/EDR、C2 与代理隧道 |
-| [`03-binary-reverse`](articles/03-binary-reverse/) | 二进制与逆向工程 | 1184 | Pwn、Windows/Linux 逆向、恶意样本分析、内核安全与提权、IDA/GDB/ROP/堆利用 |
-| [`04-vuln-research`](articles/04-vuln-research/) | 漏洞挖掘与分析 | 602 | 具体 CVE/Nday/0day 漏洞复现与根因分析、Fuzzing、中间件/组件/浏览器漏洞 |
-| [`05-code-audit`](articles/05-code-audit/) | 代码审计 | 151 | 完整 CMS/框架/开源项目的系统性源码审计方法论与实战案例 |
+| [`01-web-security`](articles/01-web-security/) | Web 安全 | 1580 | 通用 Web 漏洞原理、Java/PHP/Python/Node 安全、反序列化利用链、WAF 绕过、内存马 |
+| [`02-redteam-intranet`](articles/02-redteam-intranet/) | 红队与内网渗透 | 807 | AD 域渗透、ATT&CK 攻击技术、Metasploit、横向移动、权限维持、免杀 Bypass AV/EDR、C2 与代理隧道 |
+| [`03-binary-reverse`](articles/03-binary-reverse/) | 二进制与逆向工程 | 1203 | Pwn、Windows/Linux 逆向、恶意样本分析、内核安全与提权、IDA/GDB/ROP/堆利用 |
+| [`04-vuln-research`](articles/04-vuln-research/) | 漏洞挖掘与分析 | 619 | 具体 CVE/Nday/0day 漏洞复现与根因分析、Fuzzing、中间件/组件/浏览器漏洞 |
+| [`05-code-audit`](articles/05-code-audit/) | 代码审计 | 153 | 完整 CMS/框架/开源项目的系统性源码审计方法论与实战案例 |
 | [`06-cloud-container`](articles/06-cloud-container/) | 云原生与基础设施 | 39 | K8s/Docker 容器逃逸、云 IAM/AK 利用、虚拟化与供应链投毒（需明确安全攻防上下文） |
-| [`07-blueteam-defense`](articles/07-blueteam-defense/) | 蓝队防守与应急响应 | 111 | 溯源取证、威胁狩猎、YARA/Sigma 检测规则、HIDS/WAF/SIEM 与入侵排查 |
-| [`08-mobile-security`](articles/08-mobile-security/) | 移动安全 | 275 | Android/iOS/小程序/App 逆向与安全、Frida/Xposed/脱壳 |
-| [`09-ai-llm-security`](articles/09-ai-llm-security/) | AI 与大模型安全 | 26 | Prompt 注入、Agent 安全、MCP/RAG 安全、越狱与 AI 辅助攻防 |
-| [`10-ctf-writeups`](articles/10-ctf-writeups/) | CTF 与靶场实战 | 4102 | 明确竞赛/靶场（XXCTF/HTB/OSCP/CTFShow 等）解题 Writeup 与靶机复盘 |
-| [`11-tools-engineering`](articles/11-tools-engineering/) | 安全开发与工具 | 51 | 自研安全工具设计、扫描器/代理原理、Burp/Yakit 插件、自动化攻防工程 |
-| [`12-cryptography`](articles/12-cryptography/) | 密码学与安全算法 | 216 | 非 CTF 密码学理论、RSA/AES/ECC/格密码/ZKP/国密算法与可证明安全 |
-| [`13-network-system`](articles/13-network-system/) | 网络协议与系统底层 | 236 | TCP/IP、TLS/HTTPS、DNS/DNSSEC、路由代理与 Windows/Linux/macOS 系统底层机制 |
-| [`14-hardware-iot-ics`](articles/14-hardware-iot-ics/) | 硬件、IoT 与无线/工控安全 | 93 | 固件提取分析、路由器、SDR/USRP/4G/5G/Wi-Fi 破解、蓝牙、车联网、嵌入式与工控安全 |
+| [`07-blueteam-defense`](articles/07-blueteam-defense/) | 蓝队防守与应急响应 | 113 | 溯源取证、威胁狩猎、YARA/Sigma 检测规则、HIDS/WAF/SIEM 与入侵排查 |
+| [`08-mobile-security`](articles/08-mobile-security/) | 移动安全 | 285 | Android/iOS/小程序/App 逆向与安全、Frida/Xposed/脱壳 |
+| [`09-ai-llm-security`](articles/09-ai-llm-security/) | AI 与大模型安全 | 28 | Prompt 注入、Agent 安全、MCP/RAG 安全、越狱与 AI 辅助攻防 |
+| [`10-ctf-writeups`](articles/10-ctf-writeups/) | CTF 与靶场实战 | 4141 | 明确竞赛/靶场（XXCTF/HTB/OSCP/CTFShow 等）解题 Writeup 与靶机复盘 |
+| [`11-tools-engineering`](articles/11-tools-engineering/) | 安全开发与工具 | 52 | 自研安全工具设计、扫描器/代理原理、Burp/Yakit 插件、自动化攻防工程 |
+| [`12-cryptography`](articles/12-cryptography/) | 密码学与安全算法 | 220 | 非 CTF 密码学理论、RSA/AES/ECC/格密码/ZKP/国密算法与可证明安全 |
+| [`13-network-system`](articles/13-network-system/) | 网络协议与系统底层 | 237 | TCP/IP、TLS/HTTPS、DNS/DNSSEC、路由代理与 Windows/Linux/macOS 系统底层机制 |
+| [`14-hardware-iot-ics`](articles/14-hardware-iot-ics/) | 硬件、IoT 与无线/工控安全 | 95 | 固件提取分析、路由器、SDR/USRP/4G/5G/Wi-Fi 破解、蓝牙、车联网、嵌入式与工控安全 |
 
 ### 通用开发、随笔与兜底 (80–81, 99)
 
 | 分类目录 | 分类名称 | 收录篇数 | 覆盖范围 |
 | :--- | :--- | :---: | :--- |
-| [`80-dev-ops`](articles/80-dev-ops/) | 通用开发与运维 | 1443 | 编程语言、算法刷题/数据结构、前后端/数据库、日常 Linux/Docker 运维、博客搭建（Hexo/Hugo/图床） |
-| [`81-essays-life`](articles/81-essays-life/) | 随笔总结与行业思考 | 444 | 年度总结、学习路线、面试/SRC 感悟、读书笔记、游记生活、智能家居折腾 |
-| [`99-uncategorized`](articles/99-uncategorized/) | 待整理 / 跨领域兜底 | 1206 | 跨领域难以单一归类或置信度不足的兜底文章池 |
+| [`80-dev-ops`](articles/80-dev-ops/) | 通用开发与运维 | 1459 | 编程语言、算法刷题/数据结构、前后端/数据库、日常 Linux/Docker 运维、博客搭建（Hexo/Hugo/图床） |
+| [`81-essays-life`](articles/81-essays-life/) | 随笔总结与行业思考 | 453 | 年度总结、学习路线、面试/SRC 感悟、读书笔记、游记生活、智能家居折腾 |
+| [`99-uncategorized`](articles/99-uncategorized/) | 待整理 / 跨领域兜底 | 1229 | 跨领域难以单一归类或置信度不足的兜底文章池 |
 <!-- CATEGORIES:END -->
 
 ---
